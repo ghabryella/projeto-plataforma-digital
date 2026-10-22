@@ -41,15 +41,3 @@ create table appointments
     created_at   timestamp                                                             not null default now(),
     updated_at   timestamp                                                             not null default now()
 );
-
-create table reset_code
-(
-    id         serial primary key,
-    user_id    integer    not null references users (id) on delete cascade,
-    code       varchar(6) not null,
-    expires_at timestamp  not null,
-    used       boolean    not null default false,
-    created_at timestamp  not null default now()
-);
-
-
