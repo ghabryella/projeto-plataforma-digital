@@ -1,0 +1,60 @@
+package com.petvida.backend.service;
+
+import com.petvida.backend.model.Pet;
+import com.petvida.backend.repository.PetRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+
+@RequiredArgsConstructor
+
+@Service
+public class PetService {
+
+    private final PetRepository petRepository;
+
+    public Pet createPet(Pet petAdd) {
+        petAdd.setCreatedAt(LocalDateTime.now());
+        petAdd.setUpdatedAt(LocalDateTime.now());
+        Pet pet = petRepository.save(petAdd);
+        return pet;
+    }
+
+    public List<Pet> getPet() {
+        List<Pet> listedPet = petRepository.findAll();
+        return listedPet;
+    }
+
+    public Pet upgradePet(Pet pet, Integer id) {
+        Optional<Pet> updatedPet = petRepository.findById(id);
+
+        if (updatedPet.isPresent()) {
+            Pet existingPet = updatedPet.get();
+
+            existingPet.setName(pet.getName());
+            existingPet.setSpecie(pet.getSpecie());
+            existingPet.setGender(pet.getGender());
+            existingPet.setRace(pet.getRace());
+            existingPet.setWeight(pet.getWeight());
+            existingPet.setDateOfBirth(pet.getDateOfBirth());
+            existingPet.setObservation(pet.getObservation());
+            existingPet.setCastrated(pet.getCastrated());
+
+            if (pet.getUser() != null) {
+                existingPet.setUser(pet.getUser());
+            }
+            return petRepository.save(existingPet);
+        } else {
+            return null;
+
+        }
+    }
+
+    public void deletePet(Integer id) {
+        petRepository.deleteById(id);
+    }
+
+}

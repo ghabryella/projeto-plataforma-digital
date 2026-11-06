@@ -1,0 +1,42 @@
+package com.petvida.backend.controller;
+
+import com.petvida.backend.model.Pet;
+import com.petvida.backend.service.PetService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RequiredArgsConstructor
+
+@RestController
+@RequestMapping("/pets")
+
+public class PetController {
+
+    private final PetService petService;
+
+    @PostMapping
+    ResponseEntity<Pet> createPet(@RequestBody Pet petAdd) {
+        Pet petCreated = petService.createPet(petAdd);
+        return ResponseEntity.ok(petCreated);
+    }
+
+    @GetMapping
+    List<Pet> getPet() {
+        return petService.getPet();
+    }
+
+    @PutMapping("/{id}")
+    Pet upgradePet(@RequestBody Pet pet, @PathVariable Integer id) {
+        return petService.upgradePet(pet, id);
+    }
+
+    @DeleteMapping("/{id}")
+    void deletePet(@PathVariable Integer id) {
+        petService.deletePet(id);
+    }
+
+}
+

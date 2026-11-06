@@ -1,47 +1,38 @@
 package com.petvida.backend.service;
 
-import com.petvida.backend.dto.RegisterRequest;
+import com.petvida.backend.dto.RegisterDto;
 import com.petvida.backend.model.User;
 import com.petvida.backend.repository.UserRepository;
-import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
-import org.springframework.security.crypto.password.PasswordEncoder;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDateTime;
+
+@AllArgsConstructor
 @Service
-@RequiredArgsConstructor
 public class UserService {
-
     private final UserRepository userRepository;
 
-    private final PasswordEncoder passwordEncoder;
+    public User register(RegisterDto dto) {
+        User newUser = new User();
+
+        newUser.setCpf(dto.getCpf());
+        newUser.setPhone(dto.getPhone());
+        newUser.setName(dto.getName());
+        newUser.setLastName(dto.getLastName());
+        newUser.setEmail(dto.getEmail());
+        newUser.setCep(dto.getCep());
+        newUser.setRoad(dto.getRoad());
+        newUser.setHouseNumber(dto.getHouseNumber());
+        newUser.setComplement(dto.getComplement());
+        newUser.setPasswordHash(dto.getPasswordHash());
+        newUser.setCadunico(dto.getCadunico());
+
+        newUser.setCreatedAt(LocalDateTime.now());
+        newUser.setUpdatedAt(LocalDateTime.now());
+
+        return userRepository.save(newUser);
 
 
-    public void register(RegisterRequest request) {
-        if (userRepository.existsByCpf(request.cpf())) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Já existe um cadastro com este CPF.");
-        }
-        if (userRepository.existsByEmail(request.email())) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Já existe um cadastro com este E-mail.");
-        }
-        if (userRepository.existsByCadunico(request.cadunico())) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Já existe um cadastro com este CadÚnico.");
-        }
-        if (userRepository.existsByPhone(request.phone())) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Já existe um cadastro com este Telefone.");
-        }
-        User user = new User();
-
-        user.setCpf(request.cpf());
-        user.setPhone(request.phone());
-        user.setName(request.name());
-        user.setLastName(request.lastName());
-        user.setEmail(request.email());
-        user.setCep(request.cep());
-        user.setRoad(request.road());
-        user.setHouseNumber(request.houseNumber());
-        user.setComplement(request.complement());
-        user.setCadunico(request.cadunico());
     }
 }
