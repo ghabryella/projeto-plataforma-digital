@@ -25,8 +25,8 @@ public class PetController {
     }
 
     @GetMapping
-    List<Pet> getPet() {
-        return petService.getPet();
+    List<Pet> getPet(UserAuth user) {
+        return petService.getPet(user);
     }
 
     @PutMapping("/{id}")

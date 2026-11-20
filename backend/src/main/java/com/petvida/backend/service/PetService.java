@@ -28,8 +28,8 @@ public class PetService {
         return pet;
     }
 
-    public List<Pet> getPet() {
-        List<Pet> listedPet = petRepository.findAll();
+    public List<Pet> getPet(UserAuth user) {
+        List<Pet> listedPet = petRepository.findPetByUserId(user.id());
         return listedPet;
     }
 
