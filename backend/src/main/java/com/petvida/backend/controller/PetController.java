@@ -30,8 +30,8 @@ public class PetController {
     }
 
     @PutMapping("/{id}")
-    Pet upgradePet(@RequestBody Pet pet, @PathVariable Integer id) {
-        return petService.upgradePet(pet, id);
+    Pet upgradePet(UserAuth user, @RequestBody Pet pet, @PathVariable Integer id) {
+        return petService.upgradePet(user, pet, id);
     }
 
     @DeleteMapping("/{id}")

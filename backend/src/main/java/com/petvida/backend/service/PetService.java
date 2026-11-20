@@ -33,10 +33,16 @@ public class PetService {
         return listedPet;
     }
 
-    public Pet upgradePet(Pet pet, Integer id) {
+    public Pet upgradePet(UserAuth user, Pet pet, Integer id) {
         Optional<Pet> updatedPet = petRepository.findById(id);
 
         if (updatedPet.isPresent()) {
+
+            Boolean isOwner = pet.getUser().getId() == user.id();
+            if (isOwner == false) {
+                throw new RuntimeException("Este pet não pertence a este usuário");
+            }
+
             Pet existingPet = updatedPet.get();
 
             existingPet.setName(pet.getName());
