@@ -1,5 +1,7 @@
 package com.petvida.backend.controller;
 
+import com.petvida.backend.dto.AppointmentDto;
+import com.petvida.backend.dto.UserAuth;
 import com.petvida.backend.model.Appointment;
 import com.petvida.backend.service.AppointmentService;
 import lombok.RequiredArgsConstructor;
@@ -19,8 +21,8 @@ public class AppointmentController {
 
     //criar agendamento
     @PostMapping
-    ResponseEntity<Appointment> createAppointment(@RequestBody Appointment newAppointment) {
-        Appointment appointmentCreated = appointmentService.createAppointment(newAppointment);
+    ResponseEntity<Appointment> createAppointment(UserAuth user, @RequestBody Appointment newAppointment) {
+        Appointment appointmentCreated = appointmentService.createAppointment(user, newAppointment);
         return ResponseEntity.ok(appointmentCreated);
     }
 
@@ -33,13 +35,13 @@ public class AppointmentController {
 
     //para filtrar os que nao sao meus e os horarios ocupados
     @GetMapping
-    List<Appointment> listFilledAppointments(@RequestParam("date") LocalDate date) {
+    List<AppointmentDto> listFilledAppointments(@RequestParam("date") LocalDate date) {
         return appointmentService.listFilledAppointments(date);
     }
 
     @DeleteMapping
-    void deleteAppointment (@PathVariable Integer id) {
-        appointmentService.deleteAppoitment(id);
+    void deleteAppointment (UserAuth user, @PathVariable Integer id) {
+        appointmentService.deleteAppoitment(user, id);
     }
 
 }

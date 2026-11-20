@@ -19,6 +19,11 @@ public class PetService {
     private final PetRepository petRepository;
     private final UserService userService;
 
+    public Pet findById(Integer id) {
+        Pet pet = petRepository.findById(id).orElseThrow(() -> new RuntimeException("Pet não encontrado"));
+        return pet;
+    }
+
     public Pet createPet(Pet petAdd, UserAuth user) {
         User userPet = userService.findById(user.id());
         petAdd.setUser(userPet);
@@ -78,4 +83,7 @@ public class PetService {
 
     }
 
+    public List<Pet> findPetByUserId(Integer userId) {
+        return petRepository.findPetByUserId(userId);
+    }
 }
