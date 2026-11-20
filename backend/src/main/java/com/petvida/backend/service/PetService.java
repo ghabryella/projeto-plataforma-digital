@@ -64,8 +64,18 @@ public class PetService {
         }
     }
 
-    public void deletePet(Integer id) {
-        petRepository.deleteById(id);
+    public void deletePet(UserAuth user, Integer id) {
+        Optional<Pet> pet = petRepository.findById(id);
+
+        if (pet.isPresent()) {
+
+            Boolean isOwner = pet.get().getUser().getId() == user.id();
+            if (isOwner == false) {
+                throw new RuntimeException("Este pet não pertence a este usuário");
+            }
+            petRepository.deleteById(id);
+        }
+
     }
 
 }

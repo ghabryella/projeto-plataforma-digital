@@ -35,8 +35,8 @@ public class PetController {
     }
 
     @DeleteMapping("/{id}")
-    void deletePet(@PathVariable Integer id) {
-        petService.deletePet(id);
+    void deletePet(UserAuth user, @PathVariable Integer id) {
+        petService.deletePet(user, id);
     }
 
 }
