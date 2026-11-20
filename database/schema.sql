@@ -13,7 +13,8 @@ create table users
     password_hash varchar(100)        not null,
     cadunico      varchar(11) unique  not null,
     created_at    timestamp           not null default now(),
-    updated_at    timestamp           not null default now()
+    updated_at    timestamp           not null default now(),
+    role          varchar(30)         default('USER')
 );
 
 create table pets

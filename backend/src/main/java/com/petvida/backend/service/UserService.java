@@ -3,10 +3,12 @@ package com.petvida.backend.service;
 import com.petvida.backend.dto.RegisterDto;
 import com.petvida.backend.model.User;
 import com.petvida.backend.repository.UserRepository;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.Optional;
 
 @AllArgsConstructor
 @Service
@@ -27,12 +29,17 @@ public class UserService {
         newUser.setComplement(dto.getComplement());
         newUser.setPasswordHash(dto.getPasswordHash());
         newUser.setCadunico(dto.getCadunico());
-
         newUser.setCreatedAt(LocalDateTime.now());
         newUser.setUpdatedAt(LocalDateTime.now());
 
         return userRepository.save(newUser);
+    }
 
+    public boolean existsByCpf(String cpf) {
+        return userRepository.existsByCpf(cpf);
+    }
 
+    public Optional<User> findByCpf(@NotBlank String cpf) {
+        return userRepository.findByCpf(cpf);
     }
 }
