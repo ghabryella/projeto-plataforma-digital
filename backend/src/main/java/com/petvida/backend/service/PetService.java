@@ -1,6 +1,8 @@
 package com.petvida.backend.service;
 
+import com.petvida.backend.dto.UserAuth;
 import com.petvida.backend.model.Pet;
+import com.petvida.backend.model.User;
 import com.petvida.backend.repository.PetRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -15,8 +17,11 @@ import java.util.Optional;
 public class PetService {
 
     private final PetRepository petRepository;
+    private final UserService userService;
 
-    public Pet createPet(Pet petAdd) {
+    public Pet createPet(Pet petAdd, UserAuth user) {
+        User userPet = userService.findById(user.id());
+        petAdd.setUser(userPet);
         petAdd.setCreatedAt(LocalDateTime.now());
         petAdd.setUpdatedAt(LocalDateTime.now());
         Pet pet = petRepository.save(petAdd);

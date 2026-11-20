@@ -42,4 +42,8 @@ public class UserService {
     public Optional<User> findByCpf(@NotBlank String cpf) {
         return userRepository.findByCpf(cpf);
     }
+
+    public User findById(Integer id) {
+        return userRepository.findById(id).orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+    }
 }

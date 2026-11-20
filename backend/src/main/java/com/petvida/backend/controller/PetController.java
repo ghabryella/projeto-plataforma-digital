@@ -1,5 +1,6 @@
 package com.petvida.backend.controller;
 
+import com.petvida.backend.dto.UserAuth;
 import com.petvida.backend.model.Pet;
 import com.petvida.backend.service.PetService;
 import lombok.RequiredArgsConstructor;
@@ -18,8 +19,8 @@ public class PetController {
     private final PetService petService;
 
     @PostMapping
-    ResponseEntity<Pet> createPet(@RequestBody Pet petAdd) {
-        Pet petCreated = petService.createPet(petAdd);
+    ResponseEntity<Pet> createPet(UserAuth user, @RequestBody Pet petAdd) {
+        Pet petCreated = petService.createPet(petAdd, user);
         return ResponseEntity.ok(petCreated);
     }
 
