@@ -1,7 +1,13 @@
 package com.petvida.backend.dto;
 
-import jakarta.validation.constraints.NotBlank;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-public record LoginDto(@NotBlank String cpf, @NotBlank String password) {
-
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class LoginDto {
+    private String cpf;
+    private String password;
 }

@@ -32,8 +32,8 @@ public class LoginController {
 
     @PostMapping("/login")
     public TokenDto login(@Valid @RequestBody LoginDto req) {
-        User user = userService.findByCpf(req.cpf())
-                .filter(u -> encoder.matches(req.password(), u.getPasswordHash()))
+        User user = userService.findByCpf(req.getCpf())
+                .filter(u -> encoder.matches(req.getPassword(), u.getPasswordHash()))
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.UNAUTHORIZED, "CPF ou senha inválidos"));
         return new TokenDto(jwtService.generate(user));

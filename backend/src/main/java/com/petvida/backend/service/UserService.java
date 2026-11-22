@@ -72,8 +72,8 @@ public class UserService {
     }
 
     public void recovery(LoginDto loginDto) {
-        User user = findByCpf(loginDto.cpf()).orElseThrow(() -> new RuntimeException("CPF não cadastrado"));
-        user.setPasswordHash(loginDto.password());
+        User user = findByCpf(loginDto.getCpf()).orElseThrow(() -> new RuntimeException("CPF não cadastrado"));
+        user.setPasswordHash(loginDto.getPassword());
         userRepository.save(user);
     }
 }
