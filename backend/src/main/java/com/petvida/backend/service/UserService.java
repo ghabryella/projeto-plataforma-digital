@@ -1,6 +1,8 @@
 package com.petvida.backend.service;
 
+import com.petvida.backend.dto.EditRegisterDto;
 import com.petvida.backend.dto.RegisterDto;
+import com.petvida.backend.dto.UserAuth;
 import com.petvida.backend.model.User;
 import com.petvida.backend.repository.UserRepository;
 import jakarta.validation.constraints.NotBlank;
@@ -45,5 +47,20 @@ public class UserService {
 
     public User findById(Integer id) {
         return userRepository.findById(id).orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+    }
+
+    //
+    public EditRegisterDto editUser(UserAuth user, EditRegisterDto newData) {
+        User actualData = findById(user.id());
+        actualData.setPhone(newData.getPhone());
+        actualData.setEmail(newData.getEmail());
+        actualData.setCep(newData.getCep());
+        actualData.setRoad(newData.getRoad());
+        actualData.setHouseNumber(newData.getHouseNumber());
+        actualData.setComplement(newData.getComplement());
+        actualData.setEmail(newData.getEmail());
+        actualData.setPasswordHash(newData.getPasswordHash());
+        userRepository.save(actualData);
+        return newData;
     }
 }

@@ -1,19 +1,14 @@
 package com.petvida.backend.controller;
 
 import com.petvida.backend.auth.JwtService;
-import com.petvida.backend.dto.LoginDto;
-import com.petvida.backend.dto.RegisterDto;
-import com.petvida.backend.dto.TokenDto;
+import com.petvida.backend.dto.*;
 import com.petvida.backend.model.User;
 import com.petvida.backend.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 @RequiredArgsConstructor
@@ -42,5 +37,11 @@ public class LoginController {
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.UNAUTHORIZED, "CPF ou senha inválidos"));
         return new TokenDto(jwtService.generate(user));
+    }
+
+    @PutMapping("/user/edit")
+    public EditRegisterDto editUser (UserAuth user, @RequestBody EditRegisterDto userUpdate) {
+        userUpdate.setPasswordHash(encoder.encode(userUpdate.getPasswordHash()));
+        return userService.editUser(user, userUpdate);
     }
 }
