@@ -40,8 +40,18 @@ public class LoginController {
     }
 
     @PutMapping("/user/edit")
-    public EditRegisterDto editUser (UserAuth user, @RequestBody EditRegisterDto userUpdate) {
+    public EditRegisterDto editUser(UserAuth user, @RequestBody EditRegisterDto userUpdate) {
         userUpdate.setPasswordHash(encoder.encode(userUpdate.getPasswordHash()));
         return userService.editUser(user, userUpdate);
+    }
+
+    @GetMapping("/user")
+    public User dataUser(UserAuth user) {
+        return userService.dataUser(user);
+    }
+
+    @PutMapping("/user/recovery")
+    public void recovery (@RequestBody LoginDto loginDto) {
+        userService.recovery(loginDto);
     }
 }

@@ -1,6 +1,7 @@
 package com.petvida.backend.service;
 
 import com.petvida.backend.dto.EditRegisterDto;
+import com.petvida.backend.dto.LoginDto;
 import com.petvida.backend.dto.RegisterDto;
 import com.petvida.backend.dto.UserAuth;
 import com.petvida.backend.model.User;
@@ -62,5 +63,17 @@ public class UserService {
         actualData.setPasswordHash(newData.getPasswordHash());
         userRepository.save(actualData);
         return newData;
+    }
+
+    public User dataUser(UserAuth user) {
+        User data = findById(user.id());
+        data.setPasswordHash(null);
+        return data;
+    }
+
+    public void recovery(LoginDto loginDto) {
+        User user = findByCpf(loginDto.cpf()).orElseThrow(() -> new RuntimeException("CPF não cadastrado"));
+        user.setPasswordHash(loginDto.password());
+        userRepository.save(user);
     }
 }
