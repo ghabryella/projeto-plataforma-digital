@@ -1,0 +1,149 @@
+@host = http://localhost:8080
+
+### Registrar usuario
+# @no-log
+POST {{host}}/register
+Content-Type: application/json
+
+{
+  "cpf": "22222222222",
+  "phone": "51977777777",
+  "name": "Marta",
+  "lastName": "Silva",
+  "email": "marta@email.com",
+  "cep": "90000000",
+  "road": "Ipiranga",
+  "houseNumber": "450",
+  "complement": "apto 12",
+  "passwordHash": "1234",
+  "cadunico": "22222222222"
+}
+
+### Login
+# @no-log
+# @name login
+POST {{host}}/login
+Content-Type: application/json
+
+{
+  "cpf": "00000000000",
+  "password": "1234"
+}
+
+### Editar usuario
+PUT {{host}}/user/edit
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "phone": "51999999999",
+  "email": "neymar@email.com",
+  "cep": "00000000",
+  "road": "Santos",
+  "houseNumber": "22",
+  "complement": "Belmiro",
+  "passwordHash": "1234"
+}
+
+### Dados do usuario logado
+GET {{host}}/user
+Authorization: Bearer {{login.response.body.token}}
+
+### Recuperar senha
+PUT {{host}}/user/recovery
+Content-Type: application/json
+
+{
+  "cpf": "00000000000",
+  "password": "novaSenha123"
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Criar pet
+POST {{host}}/pets
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "name": "Rex",
+  "specie": "Cachorro",
+  "gender": "Macho",
+  "race": "Labrador",
+  "weight": 28.5,
+  "dateOfBirth": "2022-03-15",
+  "observation": "Alergia a frango",
+  "castrated": true
+}
+
+### Listar meus pets
+GET {{host}}/pets
+Authorization: Bearer {{login.response.body.token}}
+
+### Atualizar pet
+PUT {{host}}/pets/1
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "name": "Rex",
+  "specie": "Cachorro",
+  "gender": "Macho",
+  "race": "Labrador",
+  "weight": 30.0,
+  "dateOfBirth": "2022-03-15",
+  "observation": "Alergia a frango",
+  "castrated": true
+}
+
+### Remover pet
+DELETE {{host}}/pets/1
+Authorization: Bearer {{login.response.body.token}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Criar agendamento
+POST {{host}}/appointments
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "pet": {
+    "id": 1
+  },
+  "scheduledAt": "2026-12-01T14:00:00",
+  "status": "Agendado"
+}
+
+### Listar meus agendamentos
+GET {{host}}/appointments/my
+Authorization: Bearer {{login.response.body.token}}
+
+### Listar horarios ocupados por data
+GET {{host}}/appointments?date=2026-12-01
+Authorization: Bearer {{login.response.body.token}}
+
+### Cancelar agendamento
+DELETE {{host}}/appointments/1
+Authorization: Bearer {{login.response.body.token}}

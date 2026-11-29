@@ -39,7 +39,7 @@ public class AppointmentController {
         return appointmentService.listFilledAppointments(date);
     }
 
-    @DeleteMapping
+    @DeleteMapping("/{id}")
     void deleteAppointment (UserAuth user, @PathVariable Integer id) {
         appointmentService.deleteAppoitment(user, id);
     }
