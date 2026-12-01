@@ -7,6 +7,7 @@ import com.petvida.backend.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -40,18 +41,22 @@ public class LoginController {
     }
 
     @PutMapping("/user/edit")
-    public EditRegisterDto editUser(UserAuth user, @RequestBody EditRegisterDto userUpdate) {
-        userUpdate.setPasswordHash(encoder.encode(userUpdate.getPasswordHash()));
+    public EditRegisterDto editUser(@AuthenticationPrincipal UserAuth user, @RequestBody EditRegisterDto userUpdate) {
+        if (userUpdate.getPasswordHash() != null) {
+            userUpdate.setPasswordHash(encoder.encode(userUpdate.getPasswordHash()));
+        }
+
         return userService.editUser(user, userUpdate);
     }
 
     @GetMapping("/user")
-    public User dataUser(UserAuth user) {
+    public User dataUser(@AuthenticationPrincipal UserAuth user) {
         return userService.dataUser(user);
     }
 
     @PutMapping("/user/recovery")
-    public void recovery (@RequestBody LoginDto loginDto) {
+    public void recovery(@RequestBody LoginDto loginDto) {
+        loginDto.setPassword(encoder.encode(loginDto.getPassword()));
         userService.recovery(loginDto);
     }
 }

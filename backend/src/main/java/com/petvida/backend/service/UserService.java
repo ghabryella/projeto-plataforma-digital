@@ -60,7 +60,10 @@ public class UserService {
         actualData.setHouseNumber(newData.getHouseNumber());
         actualData.setComplement(newData.getComplement());
         actualData.setEmail(newData.getEmail());
-        actualData.setPasswordHash(newData.getPasswordHash());
+        if (newData.getPasswordHash() != null) {
+            actualData.setPasswordHash(newData.getPasswordHash());
+        }
+
         userRepository.save(actualData);
         return newData;
     }

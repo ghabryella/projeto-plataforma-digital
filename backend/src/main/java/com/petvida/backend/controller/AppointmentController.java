@@ -6,6 +6,7 @@ import com.petvida.backend.model.Appointment;
 import com.petvida.backend.service.AppointmentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -21,16 +22,15 @@ public class AppointmentController {
 
     //criar agendamento
     @PostMapping
-    ResponseEntity<Appointment> createAppointment(UserAuth user, @RequestBody Appointment newAppointment) {
+    ResponseEntity<Appointment> createAppointment(@AuthenticationPrincipal UserAuth user, @RequestBody Appointment newAppointment) {
         Appointment appointmentCreated = appointmentService.createAppointment(user, newAppointment);
         return ResponseEntity.ok(appointmentCreated);
     }
 
 
     @GetMapping("/my")
-    List<Appointment> listMyAppointments() {
-        Integer userId = 1;
-        return appointmentService.listMyAppointments(userId);
+    List<Appointment> listMyAppointments(@AuthenticationPrincipal UserAuth user) {
+        return appointmentService.listMyAppointments(user.id());
     }
 
     //para filtrar os que nao sao meus e os horarios ocupados
@@ -40,7 +40,7 @@ public class AppointmentController {
     }
 
     @DeleteMapping("/{id}")
-    void deleteAppointment (UserAuth user, @PathVariable Integer id) {
+    void deleteAppointment(@AuthenticationPrincipal UserAuth user, @PathVariable Integer id) {
         appointmentService.deleteAppoitment(user, id);
     }
 

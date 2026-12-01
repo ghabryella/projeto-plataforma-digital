@@ -5,11 +5,12 @@ import com.petvida.backend.model.Pet;
 import com.petvida.backend.model.User;
 import com.petvida.backend.repository.PetRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 
 @RequiredArgsConstructor
 
@@ -39,51 +40,46 @@ public class PetService {
     }
 
     public Pet upgradePet(UserAuth user, Pet pet, Integer id) {
-        Optional<Pet> updatedPet = petRepository.findById(id);
+        Pet existingPet = petRepository.findById(id).orElseThrow(() -> new RuntimeException("Pet não encontrado"));
 
-        if (updatedPet.isPresent()) {
-
-            Boolean isOwner = pet.getUser().getId() == user.id();
-            if (isOwner == false) {
-                throw new RuntimeException("Este pet não pertence a este usuário");
-            }
-
-            Pet existingPet = updatedPet.get();
-
-            existingPet.setName(pet.getName());
-            existingPet.setSpecie(pet.getSpecie());
-            existingPet.setGender(pet.getGender());
-            existingPet.setRace(pet.getRace());
-            existingPet.setWeight(pet.getWeight());
-            existingPet.setDateOfBirth(pet.getDateOfBirth());
-            existingPet.setObservation(pet.getObservation());
-            existingPet.setCastrated(pet.getCastrated());
-
-            if (pet.getUser() != null) {
-                existingPet.setUser(pet.getUser());
-            }
-            return petRepository.save(existingPet);
-        } else {
-            return null;
-
+        Boolean isOwner = existingPet.getUser().getId().equals(user.id());
+        if (isOwner == false) {
+            throw new RuntimeException("Este pet não pertence a este usuário");
         }
+
+        existingPet.setName(pet.getName());
+        existingPet.setSpecie(pet.getSpecie());
+        existingPet.setGender(pet.getGender());
+        existingPet.setRace(pet.getRace());
+        existingPet.setWeight(pet.getWeight());
+        existingPet.setDateOfBirth(pet.getDateOfBirth());
+        existingPet.setObservation(pet.getObservation());
+        existingPet.setCastrated(pet.getCastrated());
+
+        return petRepository.save(existingPet);
     }
 
     public void deletePet(UserAuth user, Integer id) {
-        Optional<Pet> pet = petRepository.findById(id);
+        Pet pet = petRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Pet não encontrado"
+                ));
 
-        if (pet.isPresent()) {
-
-            Boolean isOwner = pet.get().getUser().getId() == user.id();
-            if (isOwner == false) {
-                throw new RuntimeException("Este pet não pertence a este usuário");
-            }
-            petRepository.deleteById(id);
+        Boolean isOwner = pet.getUser().getId().equals(user.id());
+        if (isOwner == false) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Este pet não pertence a este usuário"
+            );
         }
-
+        petRepository.deleteById(id);
     }
 
     public List<Pet> findPetByUserId(Integer userId) {
         return petRepository.findPetByUserId(userId);
     }
+
 }
+
+

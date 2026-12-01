@@ -4,9 +4,12 @@ import com.petvida.backend.dto.AppointmentDto;
 import com.petvida.backend.dto.UserAuth;
 import com.petvida.backend.model.Appointment;
 import com.petvida.backend.model.Pet;
+import com.petvida.backend.model.enums.Status;
 import com.petvida.backend.repository.AppointmentRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -21,8 +24,18 @@ public class AppointmentService {
 
     public Appointment createAppointment(UserAuth user, Appointment addAppointment) {
         Pet appointed = petService.findById(addAppointment.getPet().getId());
-        if (appointed.getUser().getId() != user.id()) {
+        if (!appointed.getUser().getId().equals(user.id())) {
             throw new RuntimeException("Pet não pertence a este usuário");
+        }
+        if (Boolean.TRUE.equals(appointed.getCastrated())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Não é possível agendar: o pet já foi castrado");
+        }
+        if (appointmentRepository.findByPetId(appointed.getId()) != null) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Pet já possui um agendamento");
+        }
+        if (appointmentRepository.existsByScheduledAtAndStatusNot(addAppointment.getScheduledAt(), Status.Cancelado)) {
+
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Horário já ocupado");
         }
         addAppointment.setCreatedAt(LocalDateTime.now());
         addAppointment.setUpdatedAt(LocalDateTime.now());
@@ -43,7 +56,7 @@ public class AppointmentService {
     public void deleteAppoitment(UserAuth user, Integer id) {
         Appointment appointment = appointmentRepository.findById(id).orElseThrow(() -> new RuntimeException("Agendamento não encontrado"));
         Pet pet = petService.findById(appointment.getPet().getId());
-        if (pet.getUser().getId() != user.id()) {
+        if (!pet.getUser().getId().equals(user.id())) {
             throw new RuntimeException("Pet não pertence a este usuário");
         }
         appointmentRepository.deleteById(id);
