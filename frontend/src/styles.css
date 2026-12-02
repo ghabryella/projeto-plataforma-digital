@@ -1,1 +1,42 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  /* Principal */
+  --color-brand-primary: #754aae;
+
+  /* Fundos */
+  --color-background-base: #f3effb;
+  --color-background-subtle: #f8f9fc;
+  --color-background-calendar: #ede9fe;
+
+  /* Sucesso */
+  --color-status-success-background: #cef9d6;
+  --color-status-success-text: #226f2a;
+
+  /* Pendente */
+  --color-status-warning-background: #fef3c7;
+  --color-status-warning-text: #b45309;
+
+  /* Textos */
+  --color-text-muted: #6b7280;
+  --color-text-subtle: #94a3b8;
+
+  /* Status de castração */
+  --color-status-castrated-background: #d4e9f6;
+  --color-status-castrated-text: #0369a1;
+
+  /* Exclusão */
+  --color-status-danger-text: #dc2626;
+
+  /* Ações */
+  --color-action-logout-background: rgb(255 233 233 / 60%);
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--color-background-subtle);
+  font-family: 'Inter', Arial, sans-serif;
+}
