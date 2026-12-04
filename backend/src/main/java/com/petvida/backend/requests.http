@@ -1,149 +1,130 @@
 @host = http://localhost:8080
 
-### Registrar usuario
+@token = eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJwZXR2aWRhIiwic3ViIjoiMTAiLCJleHAiOjE3OTYwNjIwMDgsImlhdCI6MTc5NjAwMjA2OCwiZW1haWwiOiJhbmRyZW9AZW1haWwuY29tIiwicm9sZXMiOlsiVVNFUiJdfQ.Od8lf4RP0i9DUY4gOBTxjoIMFbVkpzJXorA9j8hN-vA
+
+
+### Passo 1: Registrar usuario
 # @no-log
 POST {{host}}/register
 Content-Type: application/json
 
 {
-  "cpf": "22222222222",
-  "phone": "51977777777",
+  "cpf": "123456789",
+  "phone": "519961564",
   "name": "Marta",
   "lastName": "Silva",
-  "email": "marta@email.com",
+  "email": "andreo@email.com",
   "cep": "90000000",
   "road": "Ipiranga",
   "houseNumber": "450",
   "complement": "apto 12",
   "passwordHash": "1234",
-  "cadunico": "22222222222"
+  "cadunico": "86444035"
 }
 
-### Login
+### Passo 2: Login
 # @no-log
 # @name login
 POST {{host}}/login
 Content-Type: application/json
 
 {
-  "cpf": "00000000000",
-  "password": "1234"
-}
-
-### Editar usuario
-PUT {{host}}/user/edit
-Authorization: Bearer {{login.response.body.token}}
-Content-Type: application/json
-
-{
-  "phone": "51999999999",
-  "email": "neymar@email.com",
-  "cep": "00000000",
-  "road": "Santos",
-  "houseNumber": "22",
-  "complement": "Belmiro",
-  "passwordHash": "1234"
-}
-
-### Dados do usuario logado
-GET {{host}}/user
-Authorization: Bearer {{login.response.body.token}}
-
-### Recuperar senha
-PUT {{host}}/user/recovery
-Content-Type: application/json
-
-{
-  "cpf": "00000000000",
+  "cpf": "22222222222",
   "password": "novaSenha123"
 }
 
+### Passo 3: Dados do usuario logado
+GET {{host}}/user
+Authorization: Bearer {{token}}
 
+### Passo 4: Editar usuario /
+PUT {{host}}/user/edit
+Authorization: Bearer {{token}}
+Content-Type: application/json
 
+{
+  "phone": "5199615642",
+  "email": "andreo@email.com",
+  "cep": "90000000",
+  "road": "Ipiranga",
+  "houseNumber": "450",
+  "complement": "nao tem complemento",
+  "passwordHash": "1234"
+}
 
-
-
-
-
-
-
-
-
-
-
-### Criar pet
+### Passo 5: Criar pet
 POST {{host}}/pets
-Authorization: Bearer {{login.response.body.token}}
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "name": "Rex",
-  "specie": "Cachorro",
+  "name": "Floki",
+  "specie": "Gato",
   "gender": "Macho",
-  "race": "Labrador",
-  "weight": 28.5,
-  "dateOfBirth": "2022-03-15",
-  "observation": "Alergia a frango",
+  "race": "Sem raça",
+  "weight": 5.0,
+  "dateOfBirth": "2015-05-10",
+  "observation": null,
   "castrated": true
 }
 
-### Listar meus pets
+### Passo 6: Listar meus pets (conferir o id do pet criado)
+# @no-log
 GET {{host}}/pets
-Authorization: Bearer {{login.response.body.token}}
+Authorization: Bearer {{token}}
 
-### Atualizar pet
-PUT {{host}}/pets/1
-Authorization: Bearer {{login.response.body.token}}
+### Passo 7: Atualizar pet (ajustar o id na URL)
+PUT {{host}}/pets/40
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "name": "Rex",
-  "specie": "Cachorro",
-  "gender": "Macho",
-  "race": "Labrador",
-  "weight": 30.0,
-  "dateOfBirth": "2022-03-15",
-  "observation": "Alergia a frango",
+  "name": "Safira",
+  "specie": "Gato",
+  "gender": "Fêmea",
+  "race": "Sem raça",
+  "weight": 3.2,
+  "dateOfBirth": "2020-12-08",
+  "observation": "Gata rajada",
   "castrated": true
 }
 
-### Remover pet
-DELETE {{host}}/pets/1
-Authorization: Bearer {{login.response.body.token}}
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Criar agendamento
+### Passo 8: Criar agendamento (ajustar o id do pet)
+# @no-log
 POST {{host}}/appointments
-Authorization: Bearer {{login.response.body.token}}
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
   "pet": {
-    "id": 1
+    "id": 40
   },
-  "scheduledAt": "2026-12-01T14:00:00",
+  "scheduledAt": "2026-12-01T14:18:00",
   "status": "Agendado"
 }
 
-### Listar meus agendamentos
+### Passo 9: Listar meus agendamentos /
 GET {{host}}/appointments/my
-Authorization: Bearer {{login.response.body.token}}
+Authorization: Bearer {{token}}
 
-### Listar horarios ocupados por data
+### Passo 10: Listar horarios ocupados por data
 GET {{host}}/appointments?date=2026-12-01
-Authorization: Bearer {{login.response.body.token}}
+Authorization: Bearer {{token}}
 
-### Cancelar agendamento
-DELETE {{host}}/appointments/1
-Authorization: Bearer {{login.response.body.token}}
+### Passo 11: Cancelar agendamento (ajustar o id)
+DELETE {{host}}/appointments/5
+Authorization: Bearer {{token}}
+
+### Passo 12: Remover pet (ajustar o id)
+DELETE {{host}}/pets/40
+Authorization: Bearer {{token}}
+
+### Passo 13: Recuperar senha
+PUT {{host}}/user/recovery
+Content-Type: application/json
+
+{
+  "cpf": "22222222222",
+  "password": "novaSenha123"
+}
+
