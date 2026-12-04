@@ -149,17 +149,6 @@
   place-items: center;
 }
 
-.icon-circle::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('/images/home/ellipse1.svg') center / contain no-repeat;
-}
-
-.benefit:nth-child(3) .icon-circle::before {
-  background-image: url('/images/home/ellipse3.svg');
-}
-
 .icon-circle img {
   position: relative;
   z-index: 1;
