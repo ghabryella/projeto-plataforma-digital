@@ -5,7 +5,7 @@
   /* Fundos */
   --color-background-base: #f3effb;
   --color-background-subtle: #f8f9fc;
-  --color-background-calendar: #ede9fe;
+  --color-brand-soft: #ede9fe;
 
   /* Sucesso */
   --color-status-success-background: #cef9d6;
@@ -32,11 +32,18 @@
 
 html,
 body {
+  width: 100%;
+  height: 100%;
   margin: 0;
-  min-height: 100%;
 }
 
 body {
   background: var(--color-background-subtle);
   font-family: 'Inter', Arial, sans-serif;
+}
+
+app-root {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
