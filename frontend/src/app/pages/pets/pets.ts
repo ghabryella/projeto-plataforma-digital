@@ -4,6 +4,8 @@ import {FormsModule} from '@angular/forms';
 import {RouterLink} from '@angular/router';
 import {RouterLinkActive} from '@angular/router';
 
+type PetStatus = 'Aguardando agendamento' | 'Agendado' | 'Castrado';
+
 interface Pet {
   id?: number;
   name: string;
@@ -14,6 +16,9 @@ interface Pet {
   dateOfBirth: string;
   observation: string;
   castrated: boolean;
+  status: PetStatus;
+  appointmentDate: string | null;
+  appointmentTime: string | null;
 }
 
 @Component({
@@ -38,7 +43,10 @@ export class Pets {
       weight: null,
       dateOfBirth: '',
       observation: '',
-      castrated: false
+      castrated: false,
+      status: 'Aguardando agendamento',
+      appointmentDate: null,
+      appointmentTime: null
     };
   }
 
@@ -49,7 +57,7 @@ export class Pets {
 
   selectPet(pet: Pet): void {
     this.selectedPet = pet;
-    this.petForm = { ...pet };
+    this.petForm = {...pet};
   }
 
   updateDateOfBirth(value: string): void {
@@ -70,7 +78,11 @@ export class Pets {
   }
 
   calculateAge(): string {
-    const date = this.petForm.dateOfBirth.split('/');
+    return this.calculatePetAge(this.petForm.dateOfBirth);
+  }
+
+  calculatePetAge(dateOfBirth: string): string {
+    const date = dateOfBirth.split('/');
 
     if (
       date.length !== 3 ||
@@ -113,7 +125,7 @@ export class Pets {
       months += 12;
     }
 
-    const age = [];
+    const age: string[] = [];
 
     if (years > 0) {
       age.push(years + (years === 1 ? ' ano' : ' anos'));
@@ -126,8 +138,18 @@ export class Pets {
     return age.length > 0 ? age.join(' e ') : 'Menos de 1 mês';
   }
 
+  updatePetStatus(pet: Pet): void {
+    if (pet.castrated) {
+      pet.status = 'Castrado';
+    } else if (pet.appointmentDate && pet.appointmentTime) {
+      pet.status = 'Agendado';
+    } else {
+      pet.status = 'Aguardando agendamento';
+    }
+  }
+
   savePet(): void {
-    const savedPet = { ...this.petForm };
+    const savedPet = {...this.petForm};
 
     if (
       !savedPet.dateOfBirth ||
@@ -138,6 +160,8 @@ export class Pets {
     ) {
       return;
     }
+
+    this.updatePetStatus(savedPet);
 
     if (this.selectedPet) {
       const index = this.pets.indexOf(this.selectedPet);
