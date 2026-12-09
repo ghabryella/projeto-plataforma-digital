@@ -1,0 +1,246 @@
+<main class="page">
+
+  <header class="header">
+
+    <a routerLink="/" class="brand">
+      <img class="logo" src="/images/home/logo.png" alt="PetVida">
+
+      <div class="brand-text">
+        <h1>Pet<span>Vida</span></h1>
+        <p>Castração responsável</p>
+      </div>
+    </a>
+
+    <nav class="navigation">
+      <a routerLink="/">Home</a>
+      <a routerLink="/agendamentos">Agendamentos</a>
+      <a routerLink="/pets">Pets</a>
+      <a routerLink="/perfil" routerLinkActive="active">Perfil</a>
+    </nav>
+
+  </header>
+
+  <section class="content">
+
+    <div class="top">
+      <div>
+        <h2 class="page-title">Meu perfil</h2>
+        <p class="page-text">Visualize e edite suas informações pessoais.</p>
+      </div>
+    </div>
+
+    <form class="profile-form" (ngSubmit)="saveProfile()">
+
+      <section class="profile-card">
+
+        <h3 class="section-title">Dados pessoais</h3>
+
+        <div class="personal-row-three">
+
+          <div class="field">
+            <label for="first-name">Nome <span>*</span></label>
+
+            <input
+              type="text"
+              id="first-name"
+              name="firstName"
+              [(ngModel)]="profile.firstName"
+              (ngModelChange)="profileSaved = false"
+              placeholder="Maria"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="last-name">Sobrenome <span>*</span></label>
+
+            <input
+              type="text"
+              id="last-name"
+              name="lastName"
+              [(ngModel)]="profile.lastName"
+              (ngModelChange)="profileSaved = false"
+              placeholder="Oliveira"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="cpf">CPF <span>*</span></label>
+
+            <input
+              type="text"
+              id="cpf"
+              name="cpf"
+              [(ngModel)]="profile.cpf"
+              (ngModelChange)="profileSaved = false"
+              placeholder="123.456.789-00"
+              required
+            >
+          </div>
+
+        </div>
+
+        <div class="personal-row-two">
+
+          <div class="field">
+            <label for="email">E-mail <span>*</span></label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              [(ngModel)]="profile.email"
+              (ngModelChange)="profileSaved = false"
+              placeholder="maria.oliveira@email.com"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="phone">Telefone <span>*</span></label>
+
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              [(ngModel)]="profile.phone"
+              (ngModelChange)="profileSaved = false"
+              placeholder="(51) 98765-4321"
+              required
+            >
+          </div>
+
+        </div>
+
+      </section>
+
+      <section class="profile-card">
+
+        <h3 class="section-title">Endereço</h3>
+
+        <div class="address-row">
+
+          <div class="field">
+            <label for="cep">CEP <span>*</span></label>
+
+            <input
+              type="text"
+              id="cep"
+              name="cep"
+              [(ngModel)]="profile.cep"
+              (ngModelChange)="profileSaved = false"
+              placeholder="91330-000"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="street">Rua <span>*</span></label>
+
+            <input
+              type="text"
+              id="street"
+              name="street"
+              [(ngModel)]="profile.street"
+              (ngModelChange)="profileSaved = false"
+              placeholder="Rua das Flores"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="number">Número <span>*</span></label>
+
+            <input
+              type="text"
+              id="number"
+              name="number"
+              [(ngModel)]="profile.number"
+              (ngModelChange)="profileSaved = false"
+              placeholder="250"
+              required
+            >
+          </div>
+
+        </div>
+
+        <div class="complement-field">
+          <div class="field">
+            <label for="complement">Complemento</label>
+
+            <input
+              type="text"
+              id="complement"
+              name="complement"
+              [(ngModel)]="profile.complement"
+              (ngModelChange)="profileSaved = false"
+              placeholder="Apto, bloco, casa, etc. (opcional)"
+            >
+          </div>
+        </div>
+
+      </section>
+
+      <section class="profile-card account-card">
+
+        <h3 class="section-title">Ações da conta</h3>
+
+        <div class="account-actions">
+
+          <a
+            routerLink="/forgot-password"
+            class="account-action password-action"
+          >
+            <span class="action-icon" aria-hidden="true">↗</span>
+
+            <span class="action-text">
+              <strong>Alterar senha</strong>
+              <small>Defina uma nova senha para sua conta</small>
+            </span>
+
+            <span class="action-arrow">›</span>
+          </a>
+
+          <a
+            routerLink="/login"
+            class="account-action logout-action"
+          >
+            <span class="action-icon" aria-hidden="true">⇥</span>
+
+            <span class="action-text">
+              <strong>Sair da conta</strong>
+              <small>Encerrar sessão neste dispositivo</small>
+            </span>
+
+            <span class="action-arrow">›</span>
+          </a>
+
+          <button type="submit" class="save-button">
+
+            <span class="action-icon" aria-hidden="true">⇩</span>
+
+            <span class="action-text">
+              <strong>Salvar alterações</strong>
+              <small>Atualize suas informações</small>
+            </span>
+
+          </button>
+
+        </div>
+
+        <p class="save-message" *ngIf="profileSaved">
+          Alterações atualizadas nesta sessão.
+        </p>
+
+      </section>
+
+    </form>
+
+    <footer class="footer">
+      © 2026 PetVida. Todos os direitos reservados.
+    </footer>
+
+  </section>
+
+</main>
