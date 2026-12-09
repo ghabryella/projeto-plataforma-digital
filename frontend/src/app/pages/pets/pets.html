@@ -71,13 +71,13 @@
             <div class="pet-details">
 
               <p class="pet-detail">
-                <img src="/images/home/calendar.svg" alt="">
+                <img src="/images/pets/calendarioPet.svg" alt="">
                 {{ calculatePetAge(pet.dateOfBirth) }}
               </p>
 
               <p class="pet-detail">
                 <img src="/images/pets/peso.svg" alt="">
-                {{ pet.weight !== null ? pet.weight + ' kg' : 'Peso não informado' }}
+                {{ pet.weight !== null ? pet.weight.toLocaleString('pt-BR') + ' kg' : 'Peso não informado' }}
               </p>
 
             </div>
