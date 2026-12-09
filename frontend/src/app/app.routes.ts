@@ -5,6 +5,7 @@ import {Register} from './pages/register/register';
 import {ForgotPassword} from './pages/forgot-password/forgot-password';
 import {ConfirmPassword} from './pages/forgot-password/confirm-password/confirm-password';
 import {Pets} from './pages/pets/pets';
+import {Profile} from './pages/profile/profile';
 
 export const routes: Routes = [
   {
@@ -24,14 +25,18 @@ export const routes: Routes = [
 
   {
     path: 'forgot-password',
-    component: ForgotPassword
+    component: ForgotPassword,
   },
   {
     path: 'confirm-password',
-    component: ConfirmPassword
+    component: ConfirmPassword,
   },
   {
     path: 'pets',
-    component: Pets
+    component: Pets,
+  },
+  {
+    path: 'profile',
+    component: Profile,
   },
 ];
