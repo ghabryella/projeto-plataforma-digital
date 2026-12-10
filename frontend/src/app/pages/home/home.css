@@ -1,10 +1,6 @@
 :host {
   display: flow-root;
-  width: 100%;
   color: black;
-  font-family: 'Inter', Arial, sans-serif;
-  background: var(--color-brand-soft);
-  min-height: 100%;
 }
 
 * {
@@ -27,37 +23,10 @@
   text-decoration: none;
 }
 
-
-.brand-text h1 {
-  margin: 0;
-  font-size: 45px;
-  line-height: 1;
-  font-weight: 700;
-}
-
-.brand-text h1 span,
-.hero-content h2 span {
-  color: var(--color-brand-primary);
-}
-
-.brand-text p {
-  margin: 8px 0 0;
-  font-size: 18px;
-}
-
 .navigation {
   display: flex;
   align-items: center;
   gap: clamp(25px, 5vw, 75px);
-}
-
-.navigation a {
-  color: #111;
-  text-decoration: none;
-  font-size: 23px;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
 }
 
 .navigation a.active {
@@ -190,49 +159,5 @@
   .benefits {
     grid-template-columns: 1fr;
     max-width: 450px;
-  }
-}
-
-@media (max-width: 600px) {
-  .header {
-    justify-content: center;
-  }
-
-  .brand-text h1 {
-    font-size: 34px;
-  }
-
-  .navigation {
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 15px;
-  }
-
-  .hero {
-    min-height: 570px;
-  }
-
-  .hero-content {
-    padding: 65px 20px 30px;
-    margin: 0;
-  }
-
-  .hero-content h2 {
-    font-size: 36px;
-  }
-
-  .hero-content p {
-    font-size: 16px;
-    line-height: 27px;
-  }
-
-  .schedule-button {
-    max-width: 100%;
-    font-size: 18px;
-  }
-
-  .benefits {
-    margin-top: 45px;
   }
 }

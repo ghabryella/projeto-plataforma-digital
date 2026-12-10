@@ -17,7 +17,7 @@
   --color-status-warning-text: #b45309;
 
   /* Textos */
-  --color-text-muted: #6b7280;
+  --color-gray-medium: #6b7280;
   --color-text-subtle: #94a3b8;
 
   /* Status de castração */
@@ -35,8 +35,8 @@
 }
 
 .header {
-  min-height: 112px;
-  padding: 12px 4.5%;
+  min-height: 145px;
+  padding: 20px 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -51,6 +51,13 @@
   text-decoration: none;
 }
 
+.brand-text h1 {
+  margin: 0;
+  font-size: 45px;
+  line-height: 1;
+  font-weight: 700;
+}
+
 .logo-center {
   display: flex;
   align-items: center;
@@ -59,14 +66,8 @@
 
 html,
 body {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-}
-
-body {
-  background: var(--color-background-subtle);
   font-family: 'Inter', Arial, sans-serif;
+  background-color: var(--color-brand-soft);
 }
 
 app-root {
@@ -89,36 +90,41 @@ app-root {
   font-size: 13px;
 }
 
-.brand-text h1 {
-  margin: 0;
-  font-size: 36px;
-  line-height: 1;
-  font-weight: 700;
-}
+d-text h1 {
 
-.brand-text h1 span {
-  color: var(--color-brand-primary);
+  .brand-text h1 {
+    margin: 0;
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 700;
+  }
+
+  .brand-text h1 span {
+    color: var(--color-brand-primary);
+  }
+
+  .brand-text p {
+    margin: 8px 0 0;
+    font-size: 18px;
+  }
 }
 
 .navigation {
   display: flex;
   align-items: center;
-  gap: 65px;
+  gap: clamp(25px, 5vw, 75px);
 }
 
 .navigation a {
-  padding: 24px 12px 27px;
-  border-bottom: 2px solid transparent;
   color: black;
   text-decoration: none;
-  font-size: 18px;
+  font-size: 23px;
   font-weight: 700;
-  white-space: nowrap;
+  cursor: pointer;
 }
 
 .navigation a.active {
   color: var(--color-brand-primary);
-  border-bottom-color: var(--color-brand-primary);
 }
 
 @media (max-width: 900px) {
@@ -138,22 +144,7 @@ app-root {
   }
 }
 
-@media (max-width: 600px) {
-  .header {
-    justify-content: center;
-  }
 
-  .brand-text h1 {
-    font-size: 30px;
-  }
-
-  .navigation {
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-}
 
 .title-bold {
   margin: 0;
@@ -165,5 +156,16 @@ app-root {
 .subtitle {
   margin: 5px 0 0;
   font-size: 14px;
-  color: var(--color-text-muted);
+  color: var(--color-gray-medium);
+}
+
+.logo-image-form {
+  width: 50px;
+  height: 50px;
+}
+
+.form-title {
+  margin-top: 20px;
+  text-align: center;
+  margin-bottom: 30px;
 }
