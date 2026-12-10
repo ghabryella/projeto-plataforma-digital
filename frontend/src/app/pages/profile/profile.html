@@ -46,7 +46,7 @@
               name="firstName"
               [(ngModel)]="profile.firstName"
               (ngModelChange)="profileSaved = false"
-              placeholder="Maria"
+              placeholder="Nome"
               required
             >
           </div>
@@ -60,7 +60,7 @@
               name="lastName"
               [(ngModel)]="profile.lastName"
               (ngModelChange)="profileSaved = false"
-              placeholder="Oliveira"
+              placeholder="Sobrenome"
               required
             >
           </div>
@@ -74,7 +74,7 @@
               name="cpf"
               [(ngModel)]="profile.cpf"
               (ngModelChange)="profileSaved = false"
-              placeholder="123.456.789-00"
+              placeholder="000.000.000-00"
               required
             >
           </div>
@@ -92,7 +92,7 @@
               name="email"
               [(ngModel)]="profile.email"
               (ngModelChange)="profileSaved = false"
-              placeholder="maria.oliveira@email.com"
+              placeholder="petvida@exemplo.com"
               required
             >
           </div>
@@ -106,7 +106,7 @@
               name="phone"
               [(ngModel)]="profile.phone"
               (ngModelChange)="profileSaved = false"
-              placeholder="(51) 98765-4321"
+              placeholder="(00) 00000-0000"
               required
             >
           </div>
@@ -130,7 +130,7 @@
               name="cep"
               [(ngModel)]="profile.cep"
               (ngModelChange)="profileSaved = false"
-              placeholder="91330-000"
+              placeholder="00000-000"
               required
             >
           </div>
@@ -144,7 +144,7 @@
               name="street"
               [(ngModel)]="profile.street"
               (ngModelChange)="profileSaved = false"
-              placeholder="Rua das Flores"
+              placeholder="Rua"
               required
             >
           </div>
@@ -158,7 +158,7 @@
               name="number"
               [(ngModel)]="profile.number"
               (ngModelChange)="profileSaved = false"
-              placeholder="250"
+              placeholder="123"
               required
             >
           </div>
@@ -192,10 +192,11 @@
             routerLink="/forgot-password"
             class="account-action password-action"
           >
-            <span class="action-icon" aria-hidden="true">↗</span>
+
+            <img src="/images/profile/cadeado.svg" alt="">
 
             <span class="action-text">
-              <strong>Alterar senha</strong>
+              <strong style="color: black">Alterar senha</strong>
               <small>Defina uma nova senha para sua conta</small>
             </span>
 
@@ -206,10 +207,10 @@
             routerLink="/login"
             class="account-action logout-action"
           >
-            <span class="action-icon" aria-hidden="true">⇥</span>
+            <img src="/images/profile/sair.svg" alt="">
 
             <span class="action-text">
-              <strong>Sair da conta</strong>
+              <strong style="color: black">Sair da conta</strong>
               <small>Encerrar sessão neste dispositivo</small>
             </span>
 
@@ -218,12 +219,13 @@
 
           <button type="submit" class="save-button">
 
-            <span class="action-icon" aria-hidden="true">⇩</span>
+            <img src="/images/profile/salvar.svg" alt="">
 
             <span class="action-text">
               <strong>Salvar alterações</strong>
               <small>Atualize suas informações</small>
             </span>
+            <span class="action-arrow">›</span>
 
           </button>
 
