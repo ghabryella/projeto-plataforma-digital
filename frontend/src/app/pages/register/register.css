@@ -18,7 +18,7 @@
 
 .frame {
   width: 100%;
-  max-width: 772px;
+  max-width: 750px;
   padding: 20px 45px 28px;
   box-sizing: border-box;
   display: flex;
@@ -26,12 +26,7 @@
   background: white;
 }
 
-.logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
+
 
 .logo-image {
   width: 68px;
@@ -51,18 +46,9 @@
   text-align: center;
 }
 
-.title {
-  margin: 0;
-  font-size: 24px;
-  font-weight: 700;
-  color: black;
-}
 
-.text {
-  margin: 5px 0 0;
-  font-size: 16px;
-  color: var(--color-text-muted);
-}
+
+
 
 .form {
   margin-top: 22px;
@@ -224,21 +210,8 @@
     padding: 24px;
   }
 
-  .logo-image {
-    width: 52px;
-    height: 48px;
-  }
-
   .logo-name {
     font-size: 32px;
-  }
-
-  .title {
-    font-size: 24px;
-  }
-
-  .text {
-    font-size: 14px;
   }
 
   .form-row,

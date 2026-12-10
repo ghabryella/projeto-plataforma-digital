@@ -35,12 +35,6 @@
   text-decoration: none;
 }
 
-.logo {
-  width: 98px;
-  height: 100px;
-  object-fit: contain;
-}
-
 .brand-text h1 {
   margin: 0;
   font-size: 45px;
@@ -437,11 +431,6 @@
 @media (max-width: 600px) {
   .header {
     justify-content: center;
-  }
-
-  .logo {
-    width: 70px;
-    height: 70px;
   }
 
   .brand-text h1 {

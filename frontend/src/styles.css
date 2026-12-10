@@ -51,10 +51,10 @@
   text-decoration: none;
 }
 
-.logo {
-  width: 70px;
-  height: 75px;
-  object-fit: contain;
+.logo-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 html,
@@ -143,11 +143,6 @@ app-root {
     justify-content: center;
   }
 
-  .logo {
-    width: 55px;
-    height: 60px;
-  }
-
   .brand-text h1 {
     font-size: 30px;
   }
@@ -158,4 +153,17 @@ app-root {
     flex-wrap: wrap;
     gap: 12px;
   }
+}
+
+.title-bold {
+  margin: 0;
+  font-size: 20px !important;
+  font-weight: 700;
+  color: black;
+}
+
+.subtitle {
+  margin: 5px 0 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
 }

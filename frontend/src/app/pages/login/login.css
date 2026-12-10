@@ -26,13 +26,6 @@
   background: #ffffff;
 }
 
-.logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
 .logo-image {
   width: 48px;
   height: 44px;
@@ -51,17 +44,11 @@
   text-align: center;
 }
 
-.title {
+.title-bold {
   margin: 0;
   font-size: 16px;
   font-weight: 700;
   color: #111111;
-}
-
-.text {
-  margin: 2px 0 0;
-  font-size: 12px;
-  color: var(--color-text-muted);
 }
 
 .form {
