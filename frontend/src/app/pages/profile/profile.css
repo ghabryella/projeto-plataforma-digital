@@ -6,7 +6,7 @@
 }
 
 
-.page {
+.frame-fields {
   width: 100%;
   min-height: 100%;
   background: var(--color-brand-soft);
@@ -31,7 +31,7 @@
 .page-text {
   margin: 5px 0 0;
   font-size: 12px;
-  color: var(--color-text-muted);
+  color: var(--color-gray-medium);
 }
 
 .profile-form {
@@ -99,7 +99,7 @@
 }
 
 .field input::placeholder {
-  color: var(--color-text-muted);
+  color: var(--color-gray-medium);
 }
 
 .field input:focus {
@@ -186,7 +186,7 @@
 
 .action-text small {
   font-size: 10px;
-  color: var(--color-text-muted);
+  color: var(--color-gray-medium);
 }
 
 .save-button .action-text small {
@@ -215,26 +215,5 @@
   .account-action,
   .save-button {
     min-height: 55px;
-  }
-}
-
-@media (max-width: 600px) {
-  .personal-row-three,
-  .personal-row-two,
-  .address-row {
-    grid-template-columns: 100%;
-    gap: 16px;
-  }
-
-  .personal-row-two {
-    margin-top: 16px;
-  }
-
-  .complement-field {
-    width: 100%;
-  }
-
-  .profile-card {
-    padding: 18px;
   }
 }

@@ -1,57 +1,19 @@
-
-:host {
-  display: block;
-  width: 100%;
-  min-height: 100vh;
-}
-
-.page {
-  width: 100%;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 35px 24px;
-  box-sizing: border-box;
-  background: var(--color-brand-soft);
-}
-
+/*alinhamento do quadro*/
 .frame {
   width: 100%;
   max-width: 750px;
-  padding: 20px 45px 28px;
+  min-height: 620px;
+  padding: 15px 72px;
   box-sizing: border-box;
   display: flex;
+  justify-content: center;
+  align-items: center;
   flex-direction: column;
   background: white;
 }
 
-
-
-.logo-image {
-  width: 68px;
-  height: 60px;
-  object-fit: contain;
-}
-
-.logo-name {
-  margin: 0;
-  font-size: 42px;
-  font-weight: 700;
-  color: black;
-}
-
-.welcome {
-  margin-top: 24px;
-  text-align: center;
-}
-
-
-
-
-
 .form {
-  margin-top: 22px;
+  margin-top: 10px;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -60,15 +22,7 @@
 .form-row {
   display: grid;
   grid-template-columns: 49% 49%;
-  gap: 2%;
-}
-
-.cep-row {
-  grid-template-columns: 30% 68%;
-}
-
-.number-row {
-  grid-template-columns: 30% 68%;
+  gap: 25px;
 }
 
 .field {
@@ -77,7 +31,7 @@
 
 .field label {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 10px;
   font-size: 12px;
   font-weight: 600;
   color: black;
@@ -92,7 +46,7 @@
   height: 41px;
   padding: 0 14px;
   box-sizing: border-box;
-  border: 1px solid var(--color-text-muted);
+  border: 1px solid var(--color-gray-medium);
   border-radius: 12px;
   outline: none;
   font-family: inherit;
@@ -102,7 +56,7 @@
 }
 
 .field > input::placeholder {
-  color: var(--color-text-muted);
+  color: var(--color-gray-medium);
 }
 
 .field > input:focus {
@@ -116,7 +70,7 @@
   align-items: center;
   padding: 0 10px 0 14px;
   box-sizing: border-box;
-  border: 1px solid var(--color-text-muted);
+  border: 1px solid var(--color-gray-medium);
   border-radius: 12px;
   background: white;
 }
@@ -140,7 +94,7 @@
 }
 
 .password-input input::placeholder {
-  color: var(--color-text-muted);
+  color: var(--color-gray-medium);
 }
 
 .show-password {
@@ -202,7 +156,7 @@
 }
 
 @media (max-width: 650px) {
-  .page {
+  .frame-fields {
     padding: 16px;
   }
 
