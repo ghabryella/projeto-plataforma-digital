@@ -70,23 +70,23 @@
   gap: 2%;
 }
 
-.field {
+/*.click {
   width: 100%;
   min-width: 0;
-}
+}*/
 
-.field label {
+.click label {
   display: block;
   margin-bottom: 7px;
   font-size: 12px;
   font-weight: 600;
 }
 
-.field label span {
+.click label span {
   color: var(--color-status-danger-text);
 }
 
-.field input {
+.click input {
   width: 100%;
   height: 34px;
   padding: 0 12px;
@@ -98,11 +98,11 @@
   font-size: 13px;
 }
 
-.field input::placeholder {
+.click input::placeholder {
   color: var(--color-gray-medium);
 }
 
-.field input:focus {
+.click input:focus {
   border-color: var(--color-brand-primary);
 }
 

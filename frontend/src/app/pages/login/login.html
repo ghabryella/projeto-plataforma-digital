@@ -26,6 +26,7 @@
           aria-label="CPF"
           autocomplete="username"
           inputmode="numeric"
+          required
         >
       </div>
 
@@ -38,6 +39,7 @@
           placeholder="Senha"
           aria-label="Senha"
           autocomplete="current-password"
+          required
         >
 
         <button
@@ -46,7 +48,7 @@
           (click)="togglePassword()"
           [attr.aria-label]="showPassword ? 'Ocultar senha' : 'Mostrar senha'"
         >
-          <img class="icon" src="/images/login/olho.svg" alt="">
+          <img class="icon-password" src="/images/login/olho.svg" alt="">
         </button>
       </div>
 
@@ -56,7 +58,7 @@
         </button>
       </div>
 
-      <button type="button" class="login-button">
+      <button type="submit" class="login-button">
         Entrar
       </button>
 

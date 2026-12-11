@@ -123,10 +123,6 @@ d-text h1 {
   cursor: pointer;
 }
 
-.navigation a.active {
-  color: var(--color-brand-primary);
-}
-
 @media (max-width: 900px) {
   .header {
     padding: 12px 4%;
@@ -166,4 +162,41 @@ d-text h1 {
   margin-top: 20px;
   text-align: center;
   margin-bottom: 30px;
+}
+
+/*titulo dos campos*/
+.field-name label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: bolder;
+  color: black;
+}
+
+/*asterisco*/
+.required {
+  color: var(--color-status-danger-text);
+}
+
+/*ao licar*/
+.clicar > input:focus {
+  border-color: var(--color-brand-primary);
+}
+
+.show-password {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.icon-password{
+  width: 17px;
+  height: 17px;
 }

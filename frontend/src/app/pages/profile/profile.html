@@ -37,8 +37,8 @@
 
         <div class="personal-row-three">
 
-          <div class="field">
-            <label for="first-name">Nome <span>*</span></label>
+          <div class="click">
+            <label class="field-name" for="first-name">Nome <span>*</span></label>
 
             <input
               type="text"
@@ -51,7 +51,7 @@
             >
           </div>
 
-          <div class="field">
+          <div class="click">
             <label for="last-name">Sobrenome <span>*</span></label>
 
             <input
@@ -65,7 +65,7 @@
             >
           </div>
 
-          <div class="field">
+          <div class="click">
             <label for="cpf">CPF <span>*</span></label>
 
             <input
@@ -83,7 +83,7 @@
 
         <div class="personal-row-two">
 
-          <div class="field">
+          <div class="click">
             <label for="email">E-mail <span>*</span></label>
 
             <input
@@ -97,7 +97,7 @@
             >
           </div>
 
-          <div class="field">
+          <div class="click">
             <label for="phone">Telefone <span>*</span></label>
 
             <input
@@ -121,7 +121,7 @@
 
         <div class="address-row">
 
-          <div class="field">
+          <div class="click">
             <label for="cep">CEP <span>*</span></label>
 
             <input
@@ -135,7 +135,7 @@
             >
           </div>
 
-          <div class="field">
+          <div class="click">
             <label for="street">Rua <span>*</span></label>
 
             <input
@@ -149,7 +149,7 @@
             >
           </div>
 
-          <div class="field">
+          <div class="click">
             <label for="number">Número <span>*</span></label>
 
             <input
@@ -166,7 +166,7 @@
         </div>
 
         <div class="complement-field">
-          <div class="field">
+          <div class="click">
             <label for="complement">Complemento</label>
 
             <input
@@ -182,60 +182,62 @@
 
       </section>
 
-      <section class="profile-card account-card">
+        <section class="profile-card account-card">
 
-        <h3 class="section-title">Ações da conta</h3>
+          <h3 class="section-title">Ações da conta</h3>
 
-        <div class="account-actions">
+          <div class="account-actions">
 
-          <a
-            routerLink="/forgot-password"
-            class="account-action password-action"
-          >
+            <a
+              routerLink="/forgot-password"
+              class="account-action password-action"
+            >
 
-            <img src="/images/profile/cadeado.svg" alt="">
+              <img src="/images/profile/cadeado.svg" alt="">
 
-            <span class="action-text">
+              <span class="action-text">
               <strong style="color: black">Alterar senha</strong>
               <small>Defina uma nova senha para sua conta</small>
             </span>
 
-            <span class="action-arrow">›</span>
-          </a>
+              <span class="action-arrow">›</span>
+            </a>
 
-          <a
-            routerLink="/login"
-            class="account-action logout-action"
-          >
-            <img src="/images/profile/sair.svg" alt="">
+            <a
+              routerLink="/login"
+              class="account-action logout-action"
+            >
+              <img src="/images/profile/sair.svg" alt="">
 
-            <span class="action-text">
+              <span class="action-text">
               <strong style="color: black">Sair da conta</strong>
               <small>Encerrar sessão neste dispositivo</small>
             </span>
 
-            <span class="action-arrow">›</span>
-          </a>
+              <span class="action-arrow">›</span>
+            </a>
 
-          <button type="submit" class="save-button">
+            <button type="submit" class="save-button">
 
-            <img src="/images/profile/salvar.svg" alt="">
+              <img src="/images/profile/salvar.svg" alt="">
 
-            <span class="action-text">
+              <span class="action-text">
               <strong>Salvar alterações</strong>
               <small>Atualize suas informações</small>
             </span>
-            <span class="action-arrow">›</span>
+              <span class="action-arrow">›</span>
 
-          </button>
+            </button>
 
-        </div>
+          </div>
 
-        <p class="save-message" *ngIf="profileSaved">
-          Alterações atualizadas nesta sessão.
-        </p>
+          <p class="save-message" *ngIf="profileSaved">
+            Alterações atualizadas nesta sessão.
+          </p>
 
-      </section>
+        </section>
+
+
 
     </form>
 
