@@ -200,3 +200,21 @@ d-text h1 {
   width: 17px;
   height: 17px;
 }
+
+/*quadro branco*/
+.frame {
+  width: 100%;
+  max-width: 750px;
+  min-height: 903px;
+  padding: 20px 72px;
+  background: white;
+  border-radius: 10px;
+}
+
+/*alinhamento do quadro*/
+.frame-fields {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
