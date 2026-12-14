@@ -123,23 +123,6 @@ d-text h1 {
   cursor: pointer;
 }
 
-@media (max-width: 900px) {
-  .header {
-    padding: 12px 4%;
-    flex-wrap: wrap;
-    gap: 15px;
-  }
-
-  .navigation {
-    gap: 20px;
-  }
-
-  .navigation a {
-    padding: 12px 5px;
-    font-size: 14px;
-  }
-}
-
 .title-bold {
   margin: 0;
   font-size: 20px !important;
