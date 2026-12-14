@@ -1,190 +1,172 @@
-<main class="page">
+<header class="header">
+  <a class="brand" href="/" aria-label="PetVida - Profile">
+    <img class="logo-image-header" src="/images/home/logo.png" alt="PetVida">
 
-  <header class="header">
+    <div class="brand-text">
+      <h1 class="petvida-text-header">Pet<span style="color: var(--color-brand-primary)">Vida</span></h1>
+      <p class="subtitle-petvida">Castração responsável</p>
+    </div>
+  </a>
 
-    <a routerLink="/" class="brand">
-      <img class="logo" src="/images/home/logo.png" alt="PetVida">
+  <nav class="navigation">
+    <a routerLink="/">Home</a>
+    <a routerLink="/agendamentos">Agendamentos</a>
+    <a routerLink="/pets">Pets</a>
+    <a routerLink="/perfil" routerLinkActive="active">Perfil</a>
+  </nav>
 
-      <div class="brand-text">
-        <h1>Pet<span>Vida</span></h1>
-        <p>Castração responsável</p>
-      </div>
-    </a>
+</header>
 
-    <nav class="navigation">
-      <a routerLink="/">Home</a>
-      <a routerLink="/agendamentos">Agendamentos</a>
-      <a routerLink="/pets">Pets</a>
-      <a routerLink="/perfil" routerLinkActive="active">Perfil</a>
-    </nav>
-
-  </header>
+<main>
 
   <section class="content">
 
-    <div class="top">
+    <div class="field-name">
+
       <div>
         <h2 class="title-bold">Meu perfil</h2>
-        <p class="subtitle">Visualize e edite suas informações pessoais.</p>
+        <p class="subtitle" style="margin-bottom: 40px">Visualize e edite suas informações pessoais.</p>
       </div>
-    </div>
 
-    <form class="profile-form" (ngSubmit)="saveProfile()">
+      <form (ngSubmit)="saveProfile()">
 
-      <section class="profile-card">
+        <section class="section-form">
 
-        <h3 class="section-title">Dados pessoais</h3>
+          <h3 class="title-form">Dados pessoais</h3>
 
-        <div class="personal-row-three">
 
-          <div class="click">
-            <label class="field-name" for="first-name">Nome <span>*</span></label>
+          <label for="first-name">Nome <span>*</span></label>
 
-            <input
-              type="text"
-              id="first-name"
-              name="firstName"
-              [(ngModel)]="profile.firstName"
-              (ngModelChange)="profileSaved = false"
-              placeholder="Nome"
-              required
-            >
+          <input
+            type="text"
+            id="first-name"
+            name="firstName"
+            [(ngModel)]="profile.firstName"
+            (ngModelChange)="profileSaved = false"
+            placeholder="Nome"
+            required
+          >
+
+          <label for="last-name">Sobrenome <span>*</span></label>
+
+          <input
+            type="text"
+            id="last-name"
+            name="lastName"
+            [(ngModel)]="profile.lastName"
+            (ngModelChange)="profileSaved = false"
+            placeholder="Sobrenome"
+            required
+          >
+
+          <label for="cpf">CPF <span>*</span></label>
+
+          <input
+            type="text"
+            id="cpf"
+            name="cpf"
+            [(ngModel)]="profile.cpf"
+            (ngModelChange)="profileSaved = false"
+            placeholder="000.000.000-00"
+            required
+          >
+
+          <label for="email">E-mail <span>*</span></label>
+
+          <input
+            type="email"
+            id="email"
+            name="email"
+            [(ngModel)]="profile.email"
+            (ngModelChange)="profileSaved = false"
+            placeholder="petvida@exemplo.com"
+            required
+          >
+
+          <label for="phone">Telefone <span>*</span></label>
+
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            [(ngModel)]="profile.phone"
+            (ngModelChange)="profileSaved = false"
+            placeholder="(00) 00000-0000"
+            required
+          >
+
+        </section>
+
+        <section class="section-form">
+
+          <h3 class="title-form">Endereço</h3>
+
+          <div class="address-row">
+
+            <div class="click">
+              <label for="cep">CEP <span>*</span></label>
+
+              <input
+                type="text"
+                id="cep"
+                name="cep"
+                [(ngModel)]="profile.cep"
+                (ngModelChange)="profileSaved = false"
+                placeholder="00000-000"
+                required
+              >
+            </div>
+
+            <div class="click">
+              <label for="street">Rua <span>*</span></label>
+
+              <input
+                type="text"
+                id="street"
+                name="street"
+                [(ngModel)]="profile.street"
+                (ngModelChange)="profileSaved = false"
+                placeholder="Rua"
+                required
+              >
+            </div>
+
+            <div class="click">
+              <label for="number">Número <span>*</span></label>
+
+              <input
+                type="text"
+                id="number"
+                name="number"
+                [(ngModel)]="profile.number"
+                (ngModelChange)="profileSaved = false"
+                placeholder="123"
+                required
+              >
+            </div>
+
           </div>
 
-          <div class="click">
-            <label for="last-name">Sobrenome <span>*</span></label>
+          <div class="complement-field">
+            <div class="click">
+              <label for="complement">Complemento</label>
 
-            <input
-              type="text"
-              id="last-name"
-              name="lastName"
-              [(ngModel)]="profile.lastName"
-              (ngModelChange)="profileSaved = false"
-              placeholder="Sobrenome"
-              required
-            >
+              <input
+                type="text"
+                id="complement"
+                name="complement"
+                [(ngModel)]="profile.complement"
+                (ngModelChange)="profileSaved = false"
+                placeholder="Apto, bloco, casa, etc. (opcional)"
+              >
+            </div>
           </div>
 
-          <div class="click">
-            <label for="cpf">CPF <span>*</span></label>
+        </section>
 
-            <input
-              type="text"
-              id="cpf"
-              name="cpf"
-              [(ngModel)]="profile.cpf"
-              (ngModelChange)="profileSaved = false"
-              placeholder="000.000.000-00"
-              required
-            >
-          </div>
+        <section class="section-form account-card">
 
-        </div>
-
-        <div class="personal-row-two">
-
-          <div class="click">
-            <label for="email">E-mail <span>*</span></label>
-
-            <input
-              type="email"
-              id="email"
-              name="email"
-              [(ngModel)]="profile.email"
-              (ngModelChange)="profileSaved = false"
-              placeholder="petvida@exemplo.com"
-              required
-            >
-          </div>
-
-          <div class="click">
-            <label for="phone">Telefone <span>*</span></label>
-
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              [(ngModel)]="profile.phone"
-              (ngModelChange)="profileSaved = false"
-              placeholder="(00) 00000-0000"
-              required
-            >
-          </div>
-
-        </div>
-
-      </section>
-
-      <section class="profile-card">
-
-        <h3 class="section-title">Endereço</h3>
-
-        <div class="address-row">
-
-          <div class="click">
-            <label for="cep">CEP <span>*</span></label>
-
-            <input
-              type="text"
-              id="cep"
-              name="cep"
-              [(ngModel)]="profile.cep"
-              (ngModelChange)="profileSaved = false"
-              placeholder="00000-000"
-              required
-            >
-          </div>
-
-          <div class="click">
-            <label for="street">Rua <span>*</span></label>
-
-            <input
-              type="text"
-              id="street"
-              name="street"
-              [(ngModel)]="profile.street"
-              (ngModelChange)="profileSaved = false"
-              placeholder="Rua"
-              required
-            >
-          </div>
-
-          <div class="click">
-            <label for="number">Número <span>*</span></label>
-
-            <input
-              type="text"
-              id="number"
-              name="number"
-              [(ngModel)]="profile.number"
-              (ngModelChange)="profileSaved = false"
-              placeholder="123"
-              required
-            >
-          </div>
-
-        </div>
-
-        <div class="complement-field">
-          <div class="click">
-            <label for="complement">Complemento</label>
-
-            <input
-              type="text"
-              id="complement"
-              name="complement"
-              [(ngModel)]="profile.complement"
-              (ngModelChange)="profileSaved = false"
-              placeholder="Apto, bloco, casa, etc. (opcional)"
-            >
-          </div>
-        </div>
-
-      </section>
-
-        <section class="profile-card account-card">
-
-          <h3 class="section-title">Ações da conta</h3>
+          <h3 class="title-form">Ações da conta</h3>
 
           <div class="account-actions">
 
@@ -238,8 +220,11 @@
         </section>
 
 
+      </form>
 
-    </form>
+    </div>
+
+
 
     <footer class="footer">
       © 2026 PetVida. Todos os direitos reservados.
@@ -248,3 +233,5 @@
   </section>
 
 </main>
+
+
