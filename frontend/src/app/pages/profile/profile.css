@@ -7,7 +7,7 @@
 
 /*seçoes do formulario*/
 .section-form {
-  padding: 20px;
+  padding: 10px 20px 10px;
   background: white;
   margin: 0 0 40px;
 }
@@ -19,142 +19,117 @@
   font-weight: bolder;
 }
 
-.personal-row-three {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 25% 25% 25%;
-  justify-content: space-between;
-  gap: 16px;
-  color: blue;
-}
-
 /*estilo do campo*/
 .field input {
-  padding: 0 12px;
+  width: 100%;
+  height: 45px;
+  padding: 14px;
   border: 1px solid var(--color-text-subtle);
-  border-radius: 8px;
+  border-radius: 9px;
   outline: none;
   background: white;
   color: black;
-  font-size: 13px;
+  font-size: 14px;
+  margin-bottom: 18px;
 }
 
-.click input::placeholder {
-  color: var(--color-gray-medium);
+.personal-data-row {
+  display: flex;
+  gap: 24px;
 }
 
-.click input:focus {
-  border-color: var(--color-brand-primary);
+.personal-data-row .field {
+  flex: 1;
+  min-width: 0;
 }
 
+.personal-contact-row {
+  display: flex;
+  gap: 24px;
+}
+
+.personal-contact-row .field {
+  flex: 1;
+  min-width: 0;
+}
+
+/*distribuicao da primeira linha do card de endereco*/
 .address-row {
-  width: 100%;
   display: grid;
-  grid-template-columns: 22% 47% 22%;
+  grid-template-columns: 25% 45% 25%;
   justify-content: space-between;
-  gap: 14px;
 }
 
+/*disruibuicao do complemento do endereco*/
 .complement-field {
-  width: 38%;
-  margin-top: 16px;
+  width: 100%;
 }
 
-.account-card {
-  padding-bottom: 18px;
-}
-
-.account-card .title-form {
-  margin-bottom: 12px;
-}
-
+/*distribuicao dos botoes de acoes*/
 .account-actions {
   width: 100%;
   display: grid;
-  grid-template-columns: 1fr 1fr 0.9fr;
-  gap: 12px;
+  grid-template-columns: 30% 30% 30%;
+  justify-content: space-between;
 }
 
+/*aparencia dos botoes de acoes*/
 .account-action,
-.save-button {
-  min-width: 0;
-  min-height: 52px;
-  padding: 10px 16px;
+.save-button,
+.logout-action,
+.password-action {
+  padding: 14px;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 18px;
   border: none;
-  border-radius: 14px;
+  border-radius: 18px;
   text-align: left;
   text-decoration: none;
   cursor: pointer;
 }
 
+/*botao alterar senha*/
 .password-action {
   background: var(--color-brand-soft);
   color: var(--color-brand-primary);
 }
 
+/*botao sair da conta*/
 .logout-action {
   background: var(--light-red-background);
   color: var(--color-status-danger-text);
 }
 
+/*botao salvar*/
 .save-button {
   background: var(--color-brand-primary);
   color: white;
 }
 
+/*icones dos botoes*/
 .account-actions img {
   width: 15px;
-  height: 15px;
   flex-shrink: 0;
   object-fit: contain;
 }
 
+/*distribuicao dos elementos dentro dos botoes*/
 .action-text {
-  min-width: 0;
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: 3px;
 }
 
+/*titulo dos botoes*/
 .action-text strong {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: bolder;
 }
 
+/*subtitulo dos botoes*/
 .action-text small {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--color-gray-medium);
-}
-
-.save-button .action-text small {
-  color: white;
-}
-
-.save-message {
-  margin: 12px 0 0;
-  color: var(--color-status-success-text);
-  font-size: 12px;
-  text-align: right;
-}
-
-.footer {
-  margin-top: 12px;
-  text-align: center;
-  color: var(--color-text-subtle);
-  font-size: 10px;
-}
-
-@media (max-width: 900px) {
-  .account-actions {
-    grid-template-columns: 1fr;
-  }
-
-  .account-action,
-  .save-button {
-    min-height: 55px;
-  }
 }

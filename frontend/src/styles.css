@@ -206,8 +206,8 @@ app-root {
 }
 
 .footer {
-  margin: 40px 0 20px;
+  margin: 12px;
   text-align: center;
   color: var(--color-text-subtle);
-  font-size: 12px;
+  font-size: 10px;
 }
