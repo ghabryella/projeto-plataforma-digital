@@ -1,5 +1,5 @@
 <header class="header">
-  <a class="brand" href="/" aria-label="PetVida - Home">
+  <a class="brand" routerLink="/" aria-label="PetVida - Home">
     <img class="logo-image-header" src="/images/home/logo.png" alt="PetVida">
 
     <div class="brand-text">
@@ -9,10 +9,10 @@
   </a>
 
   <nav class="navigation">
-    <a class="active" href="/">Home</a>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
     <a>Agendamentos</a>
-    <a>Pets</a>
-    <a>Perfil</a>
+    <a routerLink="/pets" routerLinkActive="active">Pets</a>
+    <a routerLink="/profile" routerLinkActive="active">Perfil</a>
   </nav>
 </header>
 
