@@ -1,111 +1,48 @@
-
-:host {
-  display: block;
-  width: 100%;
-  min-height: 100%;
-  background: var(--color-brand-soft);
-  color: black;
-  font-family: 'Inter', Arial, sans-serif;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-.frame-fields {
-  width: 100%;
-  min-height: 100%;
-  background: var(--color-brand-soft);
-}
-
-.header {
-  min-height: 145px;
-  padding: 20px 60px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: white;
-}
-
-.brand-text h1 {
-  margin: 0;
-  font-size: 45px;
-  line-height: 1;
-  font-weight: 700;
-}
-
-.brand-text h1 span {
-  color: var(--color-brand-primary);
-}
-
-.navigation {
-  display: flex;
-  align-items: center;
-  gap: 60px;
-}
-
-.navigation a {
-  padding: 12px 0;
-  border-bottom: 2px solid transparent;
-  color: black;
-  text-decoration: none;
-  font-size: 20px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.navigation a.active {
-  color: var(--color-brand-primary);
-  border-bottom-color: var(--color-brand-primary);
-}
-
+/*proporcao do conteudo*/
 .content {
-  width: 92%;
-  max-width: none;
+  width: 90%;
   margin: 0 auto;
-  padding: 32px 0 20px;
+  padding: 40px 0 0;
 }
 
-.top {
+/*titulo + subtitulo da seção*/
+.internal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 25px;
+  margin-bottom: 40px;
 }
 
-.page-title {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.page-text {
-  margin: 5px 0 0;
-  font-size: 12px;
-  color: var(--color-gray-medium);
-}
-
-.add-button {
+/*botao adicionar pet*/
+.add-pet-button {
   min-height: 40px;
-  padding: 0 16px;
+  padding: 0 20px;
   border: none;
-  border-radius: 8px;
+  border-radius: 9px;
   background: var(--color-brand-primary);
   color: white;
-  font-family: 'Inter', Arial, sans-serif;
   font-size: 14px;
   cursor: pointer;
-  font-weight: 600;
+  font-weight: bolder;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
+/*icone botao add pet*/
+.image-add-pet-button {
+  width: 16px;
+  height: 16px;
+}
+
+/*espaço dedicado aos pets*/
 .content-grid {
   grid-template-columns: 38% 54%;
   display: grid;
   justify-content: space-between;
-  align-items: stretch;
 }
 
-
+/*espaco dedicados aos pets - estado vazio */
 .empty-list {
   width: 100%;
   min-height: 450px;
@@ -113,129 +50,121 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: transparent;
   flex-direction: column;
-  border-radius: 8px;
+  border-radius: 9px;
 }
 
+/*imagem da lista vazia*/
 .empty-list img {
-  width: 75px;
-  height: 75px;
+  width: 150px;
+  height: 150px;
   object-fit: contain;
 }
 
+/*texto lista vazia*/
 .empty-list p {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--color-gray-medium);
 }
 
+/*distribuicao e aparencia do card*/
 .pet-card {
   width: 100%;
-  min-height: 105px;
+  min-height: 100px;
   padding: 12px;
   display: flex;
   align-items: center;
   gap: 14px;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: 9px;
   background: white;
   color: black;
   text-align: left;
-  font-family: 'Inter', Arial, sans-serif;
   cursor: pointer;
 }
 
+/*card selecionado*/
 .pet-card.selected {
   border-color: var(--color-brand-primary);
 }
 
-.pet-image {
-  width: 55px;
-  height: 55px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.pet-image img {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-}
-
+/*cabecalho - nome pet e especie*/
 .pet-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
   margin-bottom: 6px;
 }
 
+/*espaço entre os elementos*/
 .pet-info {
   flex: 1;
   min-width: 0;
 }
 
+/*nome do pet*/
 .pet-info h3 {
   margin: 0;
-  font-size: 14px;
+  font-size: 17px;
   color: black;
 }
 
+/*status*/
 .pet-status {
   display: inline-block;
   width: fit-content;
   margin-top: 5px;
   padding: 3px 9px;
-  border-radius: 10px;
-  font-size: 10px;
+  border-radius: 9px;
+  font-size: 12px;
 }
 
+/*aguardando agendamento*/
 .pet-status.waiting {
-  background: var(--light-red-background);
+  background: var(--awaiting-scheduling-background);
   color: var(--color-status-danger-text);
+  margin-top: 10px;
 }
 
+/*agendado*/
 .pet-status.scheduled {
   background: var(--color-status-success-background);
   color: var(--color-status-success-text);
+  margin-top: 10px;
 }
 
+/*castrado*/
 .pet-status.castrated {
   background: var(--color-status-castrated-background);
   color: var(--color-status-castrated-text);
+  margin-top: 10px;
 }
 
-.pet-arrow {
-  flex-shrink: 0;
-  font-size: 22px;
-  color: var(--color-brand-primary);
-}
-
+/*espacamento e direcao da lista de animais*/
 .pet-list {
-  width: 100%;
-  min-height: 450px;
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
 
+/*cachorro ou gato*/
 .pet-specie {
   padding: 3px 9px;
-  border-radius: 10px;
+  border-radius: 9px;
   background: var(--color-brand-species);
   color: var(--color-brand-primary);
-  font-size: 10px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
+/*distribuicao das informacoes do pet*/
 .pet-details {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 6px;
 }
 
+/*icones das informacoes*/
 .pet-detail img {
   width: 14px;
   height: 14px;
@@ -243,101 +172,78 @@
   flex-shrink: 0;
 }
 
-
+/*informacoes do animal*/
 .pet-info .pet-detail {
   display: flex;
   align-items: center;
   gap: 5px;
   margin: 3px 0;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--color-gray-medium);
 }
 
+/*quadro formulario*/
 .details {
   width: 100%;
-  padding: 25px;
+  padding: 20px 20px 10px;
   background: white;
 }
 
-.details-title {
-  margin: 0 0 22px;
-  font-size: 18px;
-  font-weight: 700;
-}
-
+/*distruibuicao dos elementos do formulario*/
 .form {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
+/*alinhar campos lado a lado*/
 .form-row {
   width: 100%;
   display: grid;
   grid-template-columns: 49% 49%;
   gap: 2%;
 }
-/*.click {
+
+/*aparencia dos inputs/placeholder*/
+.field-name input:not([type="radio"]),
+.field-name textarea {
   width: 100%;
-  min-width: 0;
-}*/
-
-.click label {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.click label span {
-  color: var(--color-status-danger-text);
-}
-
-.click input:not([type="radio"]),
-.click textarea {
-  width: 100%;
-  padding: 0 12px;
+  padding: 14px;
   border: 1px solid var(--color-text-subtle);
-  border-radius: 7px;
+  border-radius: 9px;
   outline: none;
   background: white;
   color: black;
-  font-family: 'Inter', Arial, sans-serif;
-  font-size: 13px;
+  font-size: 14px;
+  font-family: inherit;
 }
 
-.click input:not([type="radio"]) {
-  height: 40px;
-}
-
-.click textarea {
-  height: 85px;
-  padding: 10px 12px;
+/*campo observacoes*/
+.field-name textarea {
   resize: vertical;
+  min-height: 80px;
 }
 
-.click input::placeholder,
-.click textarea::placeholder {
-  color: var(--color-gray-medium);
-}
-
-.click input:focus,
-.click textarea:focus {
+/*borda campo ativo*/
+.field-name input:focus,
+.field-name textarea:focus {
   border-color: var(--color-brand-primary);
 }
 
-.click input[disabled] {
+/*campo idade*/
+.field-name input[disabled] {
   background: var(--gray-disabled-background);
   color: var(--color-gray-medium);
   cursor: not-allowed;
 }
 
+/*campo radio*/
 .radio-group {
   min-height: 40px;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 20px;
 }
 
 .radio-option {
@@ -345,68 +251,45 @@
   align-items: center;
   gap: 5px;
   margin: 0 !important;
-  font-size: 12px !important;
+  font-size: 13px !important;
   font-weight: 400 !important;
   white-space: nowrap;
 }
 
+/*radio selecionado*/
 .radio-option input {
   margin: 0;
   accent-color: var(--color-brand-primary);
 }
 
-.info-cpf-text {
-  margin: 6px 0 0;
-  font-size: 10px;
-  line-height: 1.4;
-  color: var(--color-text-subtle);
-}
-
+/*alinhamento botao salvar alteracoes*/
 .form-buttons {
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
+  gap: 2%;
 }
 
+/*botoes de acoes*/
 .save-button,
 .delete-button {
-  min-height: 40px;
-  padding: 0 16px;
-  border-radius: 8px;
-  font-family: 'Inter', Arial, sans-serif;
-  font-size: 12px;
-  font-weight: 600;
+  min-height: 35px;
+  padding: 0 20px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: bolder;
   cursor: pointer;
 }
 
+/*cor botao salvar*/
 .save-button {
   border: none;
   background: var(--color-brand-primary);
   color: white;
 }
 
+/*cor botao excluir pet*/
 .delete-button {
   border: 1px solid var(--color-status-danger-text);
   background: white;
   color: var(--color-status-danger-text);
-}
-
-.footer {
-  margin-top: 35px;
-  text-align: center;
-  color: var(--color-text-subtle);
-  font-size: 11px;
-}
-
-@media (max-width: 900px) {
-  .header {
-    padding: 20px 25px;
-    flex-wrap: wrap;
-    gap: 20px;
-  }
-
-  .navigation {
-    gap: 25px;
-  }
-
 }

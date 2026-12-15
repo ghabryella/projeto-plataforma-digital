@@ -1,36 +1,36 @@
-<main class="page">
+<header class="header">
 
-  <header class="header">
+  <a routerLink="/" class="brand">
+    <img class="logo-image-header" src="/images/home/logo.png" alt="">
 
-    <a routerLink="/" class="brand">
-      <img class="logo-center" src="/images/home/logo.png" alt="">
+    <div class="brand-text">
+      <h1 class="petvida-text-header">Pet<span style="color: var(--color-brand-primary)">Vida</span></h1>
+      <p class="subtitle-petvida">Castração responsável</p>
+    </div>
+  </a>
 
-      <div class="brand-text">
-        <h1>Pet<span>Vida</span></h1>
-        <p>Castração responsável</p>
-      </div>
-    </a>
+  <nav class="navigation">
+    <a routerLink="/">Home</a>
+    <a routerLink="/agendamentos">Agendamentos</a>
+    <a routerLink="/pets" routerLinkActive="active">Pets</a>
+    <a routerLink="/perfil">Perfil</a>
+  </nav>
 
-    <nav class="navigation">
-      <a routerLink="/">Home</a>
-      <a routerLink="/agendamentos">Agendamentos</a>
-      <a routerLink="/pets" routerLinkActive="active">Pets</a>
-      <a routerLink="/perfil">Perfil</a>
-    </nav>
+</header>
 
-  </header>
+<main>
 
   <section class="content">
 
-    <div class="top">
+    <div class="internal-header">
 
       <div>
         <h2 class="title-bold">Meus animais</h2>
         <p class="subtitle">Gerencie as informações dos seus animais.</p>
       </div>
 
-      <button type="button" class="add-button" (click)="addPet()">
-        + Adicionar pet
+      <button type="button" class="add-pet-button" (click)="addPet()">
+        <img class="image-add-pet-button" src="/images/pets/+.svg" alt=""> Adicionar pet
       </button>
 
     </div>
@@ -52,7 +52,7 @@
           (click)="selectPet(pet)"
         >
 
-          <div class="pet-image">
+          <div>
             <img [src]="pet.specie === 'Cachorro' ? '/images/pets/cachorro.svg' : '/images/pets/gato.svg'" alt="">
           </div>
 
@@ -93,7 +93,7 @@
 
           </div>
 
-          <span class="action-arrow"  style="color: var(--color-brand-primary)">›</span>
+          <span class="action-arrow" style="color: var(--color-brand-primary)">›</span>
 
         </button>
 
@@ -101,14 +101,14 @@
 
       <section class="details">
 
-        <h2 class="details-title">Detalhes do pet</h2>
+        <h2 class="title-bold" style="margin-bottom: 25px">Detalhes do pet</h2>
 
         <form class="form" (ngSubmit)="savePet()">
 
           <div class="form-row">
 
-            <div class="field">
-              <label for="pet-name">Nome do pet <span>*</span></label>
+            <div class="field-name">
+              <label for="pet-name">Nome do pet <span class="required">*</span></label>
 
               <input
                 type="text"
@@ -120,8 +120,8 @@
               >
             </div>
 
-            <div class="field">
-              <label>Seu animal é um... <span>*</span></label>
+            <div class="field-name">
+              <label>Seu animal é um... <span class="required">*</span></label>
 
               <div class="radio-group">
 
@@ -154,8 +154,8 @@
 
           <div class="form-row">
 
-            <div class="field">
-              <label>Sexo <span>*</span></label>
+            <div class="field-name">
+              <label>Sexo <span class="required">*</span></label>
 
               <div class="radio-group">
 
@@ -184,7 +184,7 @@
               </div>
             </div>
 
-            <div class="field">
+            <div class="field-name">
               <label for="race">Raça</label>
 
               <input
@@ -200,7 +200,7 @@
 
           <div class="form-row">
 
-            <div class="field">
+            <div class="field-name">
               <label for="weight">Peso (kg)</label>
 
               <input
@@ -208,14 +208,14 @@
                 id="weight"
                 name="weight"
                 [(ngModel)]="petForm.weight"
-                placeholder="Ex: 5kg"
+                placeholder="Ex: 5"
                 min="0"
                 step="0.1"
               >
             </div>
 
-            <div class="field">
-              <label for="date-of-birth">Data de nascimento <span>*</span></label>
+            <div class="field-name">
+              <label for="date-of-birth">Data de nascimento <span class="required">*</span></label>
 
               <input
                 type="text"
@@ -233,7 +233,7 @@
 
           </div>
 
-          <div class="field">
+          <div class="field-name">
             <label for="age">Idade</label>
 
             <input
@@ -245,7 +245,7 @@
             >
           </div>
 
-          <div class="field">
+          <div class="field-name">
             <label for="observation">Observações</label>
 
             <textarea
@@ -255,7 +255,7 @@
               placeholder="Informações importantes sobre o seu pet"
             ></textarea>
 
-            <p class="help-text">
+            <p class="subtitle" style="font-size: 13px">
               Informe, se necessário, condições de saúde, uso de medicamentos ou outras informações importantes sobre o
               pet.
             </p>
