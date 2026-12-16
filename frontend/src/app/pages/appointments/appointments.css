@@ -1,0 +1,52 @@
+/*distribuicao*/
+.appointments-grid {
+  display: grid;
+  grid-template-columns: 38% 54%;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/*grupos de agendamento*/
+.pet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.appointment-group {
+  padding: 20px;
+  background: white;
+  border-radius: 9px;
+}
+
+/*titulo dos grupos*/
+.group-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.group-header img {
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--color-brand-soft);
+  object-fit: contain;
+}
+
+.group-header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: black;
+}
+
+/*detalhes do agendamento*/
+.appointment-details {
+  min-height: 450px;
+  padding: 20px;
+  background: white;
+  border-radius: 9px;
+}
