@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, ChangeDetectorRef} from '@angular/core';
 import {RouterLink, RouterLinkActive} from '@angular/router';
 import {FormsModule} from '@angular/forms';
 
@@ -11,11 +11,14 @@ import {FormsModule} from '@angular/forms';
 export class ForgotPassword {
   verificationCode = '';
 
+  constructor(private changeDetector: ChangeDetectorRef) {}
+
   sendCode(): void {
     this.verificationCode = '';
 
     setTimeout(() => {
       this.verificationCode = '1234';
+      this.changeDetector.detectChanges();
     }, 2000);
   }
 }

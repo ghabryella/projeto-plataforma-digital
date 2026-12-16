@@ -1,8 +1,8 @@
-import {Component} from '@angular/core';
-import {CommonModule} from '@angular/common';
-import {FormsModule} from '@angular/forms';
-import {RouterLink} from '@angular/router';
-import {RouterLinkActive} from '@angular/router';
+import { Component, ChangeDetectorRef } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { RouterLinkActive } from '@angular/router';
 
 type PetStatus = 'Aguardando agendamento' | 'Agendado' | 'Castrado';
 
@@ -28,11 +28,18 @@ interface Pet {
   templateUrl: './pets.html',
 })
 export class Pets {
+  constructor(private changeDetector: ChangeDetectorRef) {}
+
   pets: Pet[] = [];
 
   selectedPet: Pet | null = null;
 
   petForm: Pet = this.createEmptyPet();
+
+  showDeleteModal = false;
+  toastMessage = '';
+
+  private toastTimer?: ReturnType<typeof setTimeout>;
 
   createEmptyPet(): Pet {
     return {
@@ -46,18 +53,77 @@ export class Pets {
       castrated: false,
       status: 'Aguardando agendamento',
       appointmentDate: null,
-      appointmentTime: null
+      appointmentTime: null,
     };
   }
 
-  addPet(): void {
+  addPet(form: HTMLFormElement): void {
+    if (this.pets.length === 0 && !form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
     this.selectedPet = null;
     this.petForm = this.createEmptyPet();
   }
 
+  validateDate(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const date = this.petForm.dateOfBirth.split('/');
+
+    if (date.length !== 3 || date[0].length !== 2 || date[1].length !== 2 || date[2].length !== 4) {
+      input.setCustomValidity('Informe uma data válida.');
+      return;
+    }
+
+    const day = Number(date[0]);
+    const month = Number(date[1]);
+    const year = Number(date[2]);
+
+    const birthDate = new Date(year, month - 1, day);
+    const today = new Date();
+
+    today.setHours(23, 59, 59, 999);
+
+    const isValid =
+      birthDate.getDate() === day &&
+      birthDate.getMonth() === month - 1 &&
+      birthDate.getFullYear() === year &&
+      birthDate <= today;
+
+    input.setCustomValidity(isValid ? '' : 'Informe uma data válida.');
+  }
+
+  isValidDateOfBirth(): boolean {
+    const date = this.petForm.dateOfBirth.split('/');
+
+    if (date.length !== 3 || date[0].length !== 2 || date[1].length !== 2 || date[2].length !== 4) {
+      return false;
+    }
+
+    const day = Number(date[0]);
+    const month = Number(date[1]);
+    const year = Number(date[2]);
+
+    const birthDate = new Date(year, month - 1, day);
+    const today = new Date();
+
+    return (
+      birthDate.getDate() === day &&
+      birthDate.getMonth() === month - 1 &&
+      birthDate.getFullYear() === year &&
+      birthDate <= today
+    );
+  }
+
+  closeToast(): void {
+    clearTimeout(this.toastTimer);
+    this.toastMessage = '';
+  }
+
   selectPet(pet: Pet): void {
     this.selectedPet = pet;
-    this.petForm = {...pet};
+    this.petForm = { ...pet };
   }
 
   updateDateOfBirth(value: string): void {
@@ -65,13 +131,9 @@ export class Pets {
 
     if (numbers.length > 4) {
       this.petForm.dateOfBirth =
-        numbers.slice(0, 2) + '/' +
-        numbers.slice(2, 4) + '/' +
-        numbers.slice(4);
+        numbers.slice(0, 2) + '/' + numbers.slice(2, 4) + '/' + numbers.slice(4);
     } else if (numbers.length > 2) {
-      this.petForm.dateOfBirth =
-        numbers.slice(0, 2) + '/' +
-        numbers.slice(2);
+      this.petForm.dateOfBirth = numbers.slice(0, 2) + '/' + numbers.slice(2);
     } else {
       this.petForm.dateOfBirth = numbers;
     }
@@ -84,12 +146,7 @@ export class Pets {
   calculatePetAge(dateOfBirth: string): string {
     const date = dateOfBirth.split('/');
 
-    if (
-      date.length !== 3 ||
-      date[0].length !== 2 ||
-      date[1].length !== 2 ||
-      date[2].length !== 4
-    ) {
+    if (date.length !== 3 || date[0].length !== 2 || date[1].length !== 2 || date[2].length !== 4) {
       return '';
     }
 
@@ -149,10 +206,11 @@ export class Pets {
   }
 
   savePet(): void {
-    const savedPet = {...this.petForm};
+    const savedPet = { ...this.petForm };
 
     if (
       !savedPet.dateOfBirth ||
+      !this.isValidDateOfBirth() ||
       !this.calculateAge() ||
       !savedPet.name.trim() ||
       !savedPet.specie ||
@@ -171,10 +229,42 @@ export class Pets {
       }
 
       this.selectedPet = savedPet;
+      this.showToast('Sucesso!');
     } else {
       this.pets.push(savedPet);
       this.selectedPet = savedPet;
+      this.showToast('Sucesso!');
     }
+  }
+
+  showToast(message: string): void {
+    clearTimeout(this.toastTimer);
+
+    this.toastMessage = message;
+    this.changeDetector.detectChanges();
+
+    this.toastTimer = setTimeout(() => {
+      this.toastMessage = '';
+      this.changeDetector.detectChanges();
+    }, 3000);
+  }
+
+  openDeleteModal(): void {
+    this.showDeleteModal = true;
+  }
+
+  closeDeleteModal(): void {
+    this.showDeleteModal = false;
+  }
+
+  confirmDeletePet(): void {
+    if (!this.selectedPet) {
+      return;
+    }
+
+    this.deletePet();
+    this.showDeleteModal = false;
+    this.showToast('Pet excluído!');
   }
 
   deletePet(): void {

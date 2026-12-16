@@ -5,7 +5,6 @@
 
     <div class="brand-text">
       <h1 class="petvida-text-header">Pet<span style="color: var(--color-brand-primary)">Vida</span></h1>
-      <p class="subtitle-petvida">Castração responsável</p>
     </div>
   </a>
 
@@ -29,7 +28,7 @@
         <p class="subtitle">Gerencie as informações dos seus animais.</p>
       </div>
 
-      <button type="button" class="add-pet-button" (click)="addPet()">
+      <button type="button" class="add-pet-button" (click)="addPet(petFormElement)">
         <img class="image-add-pet-button" src="/images/pets/+.svg" alt=""> Adicionar pet
       </button>
 
@@ -103,7 +102,7 @@
 
         <h2 class="title-bold" style="margin-bottom: 25px">Detalhes do pet</h2>
 
-        <form class="form" (ngSubmit)="savePet()">
+        <form #petFormElement class="form" ngNativeValidate (ngSubmit)="savePet()">
 
           <div class="form-row">
 
@@ -116,6 +115,7 @@
                 name="name"
                 [(ngModel)]="petForm.name"
                 placeholder="Nome"
+                [readonly]="selectedPet !== null"
                 required
               >
             </div>
@@ -131,6 +131,7 @@
                     name="specie"
                     value="Cachorro"
                     [(ngModel)]="petForm.specie"
+                    [disabled]="selectedPet !== null"
                     required
                   >
                   Cachorro
@@ -142,6 +143,7 @@
                     name="specie"
                     value="Gato"
                     [(ngModel)]="petForm.specie"
+                    [disabled]="selectedPet !== null"
                     required
                   >
                   Gato
@@ -165,6 +167,7 @@
                     name="gender"
                     value="Macho"
                     [(ngModel)]="petForm.gender"
+                    [disabled]="selectedPet !== null"
                     required
                   >
                   Macho
@@ -176,6 +179,7 @@
                     name="gender"
                     value="Fêmea"
                     [(ngModel)]="petForm.gender"
+                    [disabled]="selectedPet !== null"
                     required
                   >
                   Fêmea
@@ -223,10 +227,12 @@
                 name="dateOfBirth"
                 [ngModel]="petForm.dateOfBirth"
                 (ngModelChange)="updateDateOfBirth($event)"
+                (blur)="validateDate($event)"
                 placeholder="DD/MM/AAAA"
                 inputmode="numeric"
                 maxlength="10"
                 pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}"
+                [readonly]="selectedPet !== null"
                 required
               >
             </div>
@@ -264,15 +270,14 @@
           <div class="form-buttons">
 
             <button type="submit" class="save-button">
-              Salvar alterações
+              Salvar
             </button>
 
             <button
               *ngIf="selectedPet"
               type="button"
               class="delete-button"
-              (click)="deletePet()"
-            >
+              (click)="openDeleteModal()">
               Excluir pet
             </button>
 
@@ -282,6 +287,46 @@
 
       </section>
 
+    </div>
+
+    <div class="modal-overlay" *ngIf="showDeleteModal">
+      <div class="modal-content">
+        <h2 class="title-bold">Excluir pet</h2>
+
+        <p class="subtitle modal-message">
+          Você tem certeza que deseja excluir este pet?
+        </p>
+
+        <div class="form-buttons modal-buttons">
+          <button
+            type="button"
+            class="delete-button"
+            (click)="confirmDeletePet()"
+          >
+            Sim, desejo excluir
+          </button>
+
+          <button
+            type="button"
+            class="save-button"
+            (click)="closeDeleteModal()"
+          >
+            Voltar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-success" *ngIf="toastMessage">
+      <span class="toast-icon">✓</span>
+
+      <div class="toast-content">
+        <strong>{{ toastMessage }}</strong>
+      </div>
+
+      <button type="button" class="toast-close" (click)="closeToast()">
+        ×
+      </button>
     </div>
 
     <footer class="footer">

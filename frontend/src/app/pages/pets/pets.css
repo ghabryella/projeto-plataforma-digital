@@ -293,3 +293,105 @@
   background: white;
   color: var(--color-status-danger-text);
 }
+
+.form input:read-only,
+.form input:disabled {
+  background-color: #eeeeee;
+  color: #888888;
+  border-color: #dddddd;
+}
+
+/*fundo do modal*/
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/*quadro do modal*/
+.modal-content {
+  width: 100%;
+  max-width: 525px;
+  padding: 28px;
+  background: white;
+}
+
+/*texto do modal*/
+.modal-message {
+  margin-top: 20px;
+  font-size: 15px;
+}
+
+/*botoes do modal*/
+.modal-buttons {
+  margin-top: 60px;
+  gap: 18px;
+}
+
+.modal-buttons button {
+  width: 134px;
+  padding: 0;
+}
+
+/*toast de sucesso*/
+.toast-success {
+  position: absolute;
+  top: 230px;
+  right: 5px;
+  z-index: 1100;
+  width: 250px;
+  max-width: 90%;
+  min-height: 2px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--color-status-success-background);
+  border-left: 4px solid var(--color-status-success-text);
+  background: var(--color-status-success-background);
+  color: var(--color-status-success-text);
+}
+
+/*icone de sucesso*/
+.toast-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-status-success-text);
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/*conteudo do toast*/
+.toast-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+
+/*titulo do toast*/
+.toast-content strong {
+  font-weight: bold;
+}
+
+/*botao fechar*/
+.toast-close {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-status-success-text);
+  font-size: 20px;
+  cursor: pointer;
+}
