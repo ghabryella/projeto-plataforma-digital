@@ -106,7 +106,7 @@ app-root {
 .navigation a {
   color: black;
   text-decoration: none;
-  font-size: 15px;
+  font-size: 16px;
   cursor: pointer;
 }
 
@@ -194,8 +194,8 @@ app-root {
 }
 
 .logo-image-header {
-  width: 110px;
-  height: 110px;
+  width: 150px;
+  height: 150px;
   object-fit: contain;
 }
 
@@ -204,4 +204,112 @@ app-root {
   text-align: center;
   color: var(--color-text-subtle);
   font-size: 10px;
+}
+
+/*distribuicao e aparencia do card*/
+.pet-card {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: white;
+  color: black;
+  text-align: left;
+  cursor: pointer;
+}
+
+/*card selecionado*/
+.pet-card.selected {
+  border-color: var(--color-brand-primary);
+}
+
+/*espaço entre os elementos*/
+.pet-info {
+  flex: 1;
+  min-width: 0;
+}
+
+/*nome do pet*/
+.pet-info h3 {
+  margin: 0;
+  font-size: 17px;
+  color: black;
+}
+
+/*informacoes do animal*/
+.pet-info .pet-detail {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 3px 0;
+  font-size: 13px;
+  color: var(--color-gray-medium);
+}
+
+/*cabecalho - nome pet e especie*/
+.pet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+/*cachorro ou gato*/
+.pet-specie {
+  padding: 3px 9px;
+  border-radius: 9px;
+  background: var(--color-brand-species);
+  color: var(--color-brand-primary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/*status*/
+.pet-status {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 5px;
+  padding: 3px 9px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+/*distribuicao das informacoes do pet*/
+.pet-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/*icones das informacoes*/
+.pet-detail img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/*aguardando agendamento*/
+.pet-status.waiting {
+  background: var(--awaiting-scheduling-background);
+  color: var(--color-status-danger-text);
+  margin-top: 10px;
+}
+
+/*agendado*/
+.pet-status.scheduled {
+  background: var(--color-status-success-background);
+  color: var(--color-status-success-text);
+  margin-top: 10px;
+}
+
+/*castrado*/
+.pet-status.castrated {
+  background: var(--color-status-castrated-background);
+  color: var(--color-status-castrated-text);
+  margin-top: 10px;
 }
