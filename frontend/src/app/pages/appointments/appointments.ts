@@ -19,6 +19,7 @@ interface Pet {
   appointmentTime: string | null;
   castrationDate: string | null;
   castrationLocation: string | null;
+
 }
 
 @Component({
@@ -73,7 +74,7 @@ export class Appointments {
       castrated: true,
       status: 'Castrado',
       appointmentDate: null,
-      appointmentTime: null,
+      appointmentTime: '16:00',
       castrationDate: '2025-10-15',
       castrationLocation: 'Clínica PetVida | Av. das Flores, 123 - Centro',
     },
@@ -121,13 +122,14 @@ export class Appointments {
       castrated: true,
       status: 'Castrado',
       appointmentDate: null,
-      appointmentTime: null,
-      castrationDate: '2025-10-15',
+      appointmentTime: '11:00',
+      castrationDate: '2025-10-09',
       castrationLocation: 'Clínica PetVida | Av. das Flores, 123 - Centro',
     },
   ];
 
   selectedPet: Pet | null = null;
+
 
   selectPet(pet: Pet): void {
     this.selectedPet = pet;
@@ -141,8 +143,12 @@ export class Appointments {
     if (date) {
       const [year, month] = date.split('-').map(Number);
       this.currentMonth = new Date(year, month - 1, 1);
+    } else {
+      const today = new Date();
+      this.currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
     }
   }
+
 
   get scheduledPets(): Pet[] {
     return this.pets.filter((pet) => pet.status === 'Agendado' || pet.status === 'Castrado');
@@ -258,6 +264,7 @@ export class Appointments {
       weekday: 'long',
       day: 'numeric',
       month: 'long',
+      year: 'numeric'
     });
 
     return title.replace(/^./, (letter) => letter.toUpperCase());
