@@ -55,20 +55,10 @@
   color: var(--color-gray-medium);
 }
 
-/*detalhes do agendamento*/
-.appointment-details {
-  min-height: 450px;
-  height: fit-content;
-}
-
 .calendar-empty {
   margin-top: 25px;
   color: var(--color-gray-medium);
   font-size: 13px;
-}
-
-.calendar-content {
-  margin-top: 25px;
 }
 
 /*imagem do animal*/
@@ -80,6 +70,19 @@
 .pet-card.selected {
   border: 1px solid var(--color-brand-primary);
 }
+
+.pet-card:not(.unscheduled-card) {
+  cursor: pointer;
+}
+
+.unscheduled-card {
+  cursor: default;
+}
+
+.unscheduled-card .schedule-button {
+  cursor: pointer;
+}
+
 
 .pet-header h3 {
   margin: 0;
@@ -121,3 +124,329 @@
 .pet-detail span {
   line-height: 1.3;
 }
+
+
+/***calendario***/
+
+
+/* painel do calendario */
+.appointment-details {
+  min-height: 372px;
+  background: white;
+  padding: 25px;
+  height: fit-content;
+  margin-top: 58px
+
+}
+
+.calendar-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.calendar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.calendar-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.calendar-header button {
+  border: none;
+  background: transparent;
+  color: var(--color-gray-medium);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px 4px;
+  text-align: center;
+}
+
+.week-day {
+  color: var(--color-gray-medium);
+  font-size: 11px;
+  padding-bottom: 12px;
+}
+
+.empty-day {
+  min-height: 28px;
+}
+
+.calendar-day {
+  width: 28px;
+  height: 28px;
+  justify-self: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: black;
+  font-size: 11px;
+}
+
+.calendar-day:disabled {
+  color: #c5c5c5;
+  cursor: default;
+}
+
+.calendar-day.available {
+  background: #d1fae5;
+  cursor: pointer;
+}
+
+.calendar-day.selected {
+  background: var(--color-brand-primary);
+  color: white;
+  cursor: pointer;
+}
+
+.calendar-legend {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 25px;
+  font-size: 11px;
+}
+
+.calendar-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.calendar-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.legend-selected {
+  background: var(--color-brand-primary);
+}
+
+.legend-available {
+  background: #d1fae5;
+}
+
+/* detalhes e horarios */
+.calendar-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.calendar-details > h3 {
+  margin: 0 0 20px;
+  font-size: 13px;
+  font-weight: bolder;
+  text-transform: none;
+}
+
+.clinic-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--color-background-subtle);
+}
+
+.clinic-info img {
+  width: 18px;
+  height: 18px;
+}
+
+.clinic-info strong {
+  font-size: 11px;
+}
+
+.clinic-info p {
+  margin: 4px 0 0;
+  color: var(--color-gray-medium);
+  font-size: 11px;
+}
+
+.available-times h4 {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.confirm-button {
+  align-self: flex-end;
+  margin-top: auto;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #226f2a;
+  color: white;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.confirm-button:disabled {
+  background: var(--color-status-success-text);
+  color: white;
+  cursor: not-allowed;
+}
+
+.available-times {
+  display: block;
+  width: 100%;
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  width: 100%;
+}
+
+.time-grid button {
+  display: block;
+  min-height: 31px;
+  border: 1px solid var(--color-brand-primary);
+  border-radius: 8px;
+  background: white;
+  color: var(--color-brand-primary);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.time-grid button.selected {
+  background: var(--color-brand-primary);
+  color: white;
+}
+
+
+/*botoes desabilitados*/
+.calendar-header button:disabled {
+  color: var(--color-text-subtle);
+  cursor: default;
+  opacity: 0.5;
+}
+
+.time-grid button:disabled {
+  background: var(--color-background-subtle);
+  border-color: var(--color-brand-primary);
+  color: var(--color-brand-primary);
+  cursor: default;
+  background-color: white;
+}
+
+/*botao cancelar agendamento*/
+.cancel-button {
+  background: white;
+  border: 1px solid var(--color-status-danger-text);
+  color: var(--color-status-danger-text);
+  margin-top: 30px;
+}
+
+.cancel-button:hover {
+  opacity: 0.85;
+}
+
+/*fundo do modal*/
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/*quadro do modal*/
+.modal-box {
+  width: 100%;
+  max-width: 400px;
+  padding: 28px;
+  border-radius: 9px;
+  background: white;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.modal-box h2 {
+  margin: 0 0 12px;
+  color: black;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.modal-box p {
+  margin: 0;
+  color: var(--color-gray-medium);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.modal-actions button {
+  width: 100%;
+  max-width: 525px;
+  padding: 28px;
+  background: white;
+  height: 40px;
+  white-space: nowrap;
+  border: 1px solid var(--color-brand-primary);
+  border-radius: 7px;
+  color: var(--color-brand-primary);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.modal-actions .modal-confirm {
+  background: var(--color-brand-primary);
+  color: white;
+}
+
+.modal-actions .modal-back {
+  background: var(--color-brand-primary);
+  color: white;
+}
+
+.modal-actions .modal-cancel {
+  border-color: var(--color-status-danger-text);
+  color: var(--color-status-danger-text);
+}
+
+.modal-actions button:hover {
+  opacity: 0.85;
+}
+
+.calendar-panel.read-only .calendar,
+.calendar-panel.read-only .calendar-details > h3,
+.calendar-panel.read-only .clinic-info,
+.calendar-panel.read-only .available-times {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+
+
