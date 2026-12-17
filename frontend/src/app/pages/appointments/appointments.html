@@ -29,6 +29,8 @@
             class="pet-card"
             *ngFor="let pet of scheduledPets"
             [class.selected]="selectedPet?.id === pet.id"
+            (click)="selectPet(pet)"
+
           >
             <img
               [src]="pet.specie === 'Gato' ? '/images/pets/gato.svg' : '/images/pets/cachorro.svg'"
@@ -72,8 +74,7 @@
 
                   <p class="pet-detail">
                     <img src="/images/appointments/location.svg" alt="">
-                    Clínica PetVida<br>
-                    Av. das Flores, 123 - Centro
+                    Clínica PetVida | Av. das Flores, 123 - Centro
                   </p>
                 </ng-template>
               </div>
@@ -99,9 +100,10 @@
           </div>
 
           <div
-            class="pet-card"
+            class="pet-card unscheduled-card"
             *ngFor="let pet of unscheduledPets"
             [class.selected]="selectedPet?.id === pet.id"
+
           >
             <img
               [src]="pet.specie === 'Gato' ? '/images/pets/gato.svg' : '/images/pets/cachorro.svg'"
@@ -144,21 +146,157 @@
         </div>
       </section>
 
-      <section class="appointment-details">
-        <h2 class="title-bold">Escolha uma data</h2>
-        <p class="subtitle">Selecione um pet e uma data para visualizar os horários disponíveis.</p>
 
-        <div *ngIf="!selectedPet" class="calendar-empty">
-          Selecione um pet para visualizar o calendário.
-        </div>
+      <section class="appointment-details" *ngIf="selectedPet">
+        <div class="calendar-panel" [class.read-only]="isReadOnly">
+          <div class="calendar">
+            <div class="calendar-header">
+              <button
+                type="button"
+                (click)="previousMonth()"
+                [disabled]="isReadOnly"
+                aria-label="Mês anterior">‹
+              </button>
 
-        <div *ngIf="selectedPet" class="calendar-content">
-          <h3>{{ selectedPet.name }}</h3>
-          <p>Calendário e horários disponíveis aparecerão aqui.</p>
+              <h3>{{ monthTitle }}</h3>
+
+              <button
+                type="button"
+                (click)="nextMonth()"
+                [disabled]="isReadOnly"
+                aria-label="Próximo mês">›
+              </button>
+            </div>
+
+            <div class="calendar-grid">
+        <span class="week-day" *ngFor="let day of weekDays">
+          {{ day }}
+        </span>
+
+              <ng-container *ngFor="let date of calendarDays">
+                <span *ngIf="!date" class="empty-day"></span>
+
+                <button
+                  *ngIf="date"
+                  type="button"
+                  class="calendar-day"
+                  [class.available]="isAvailableDate(date)"
+                  [class.selected]="selectedDate === formatDate(date)"
+                  [disabled]="isReadOnly || !isAvailableDate(date)"
+                  (click)="selectCalendarDate(date)">
+                  {{ date.getDate() }}
+                </button>
+              </ng-container>
+            </div>
+
+            <div class="calendar-legend">
+              <span><i class="legend-selected"></i> Seleção</span>
+              <span><i class="legend-available"></i> Datas disponíveis</span>
+            </div>
+          </div>
+
+          <div class="calendar-details">
+            <h3 *ngIf="selectedDate">
+              {{ selectedDateTitle }}
+              <span *ngIf="selectedTime"> - {{ selectedTime }}</span>
+            </h3>
+
+            <h3 *ngIf="!selectedDate">Escolha uma data</h3>
+
+            <div class="clinic-info">
+              <img src="/images/appointments/location.svg" alt="">
+              <div>
+                <strong>Clínica PetVida</strong>
+                <p>Av. das Flores, 123 - Centro</p>
+              </div>
+            </div>
+
+
+            <div class="available-times" *ngIf="selectedDate">
+              <h4>Horários disponíveis</h4>
+
+              <div class="time-grid">
+                <button
+                  type="button"
+                  *ngFor="let time of availableTimes"
+                  [class.selected]="selectedTime === time"
+                  [disabled]="isReadOnly"
+                  (click)="selectTime(time)">
+                  {{ time }}
+                </button>
+              </div>
+            </div>
+
+            <button
+              *ngIf="selectedPet.status === 'Aguardando agendamento'"
+              type="button"
+              class="confirm-button"
+              [disabled]="!selectedDate || !selectedTime"
+              (click)="openConfirmModal()">
+              Confirmar agendamento
+            </button>
+
+            <button
+              *ngIf="selectedPet.status === 'Agendado'"
+              type="button"
+              class="confirm-button cancel-button"
+              (click)="openCancelModal()">
+              Cancelar agendamento
+            </button>
+          </div>
         </div>
       </section>
+
+      <section class="appointment-details" *ngIf="!selectedPet">
+        <h2 class="title-bold">Escolha uma data</h2>
+        <p class="subtitle">Selecione um pet para visualizar o calendário e os horários disponíveis.</p>
+        <div class="calendar-empty">
+          Selecione um pet para visualizar o calendário.
+        </div>
+      </section>
+
     </div>
 
+
+    <div class="modal-overlay" *ngIf="modalType">
+      <div class="modal-box" (click)="$event.stopPropagation()">
+
+        <ng-container *ngIf="modalType === 'confirm'">
+          <h2>Confirmar agendamento</h2>
+          <p>
+            Tem certeza que deseja confirmar o agendamento deste pet?
+          </p>
+
+          <div class="modal-actions">
+            <button type="button" class="modal-back" (click)="closeModal()">
+              Voltar
+            </button>
+
+            <button type="button" class="modal-confirm" (click)="confirmAppointment()">
+              Confirmar
+            </button>
+          </div>
+        </ng-container>
+
+        <ng-container *ngIf="modalType === 'cancel'">
+          <h2>Cancelar agendamento</h2>
+          <p>
+            Você tem certeza que deseja cancelar este agendamento?
+          </p>
+
+          <div class="modal-actions">
+            <button type="button" class="modal-cancel" (click)="cancelAppointment()">
+              Sim, desejo cancelar
+            </button>
+
+            <button type="button" class="modal-back" (click)="closeModal()">
+              Voltar
+            </button>
+          </div>
+        </ng-container>
+
+      </div>
+    </div>
 
   </section>
 </main>

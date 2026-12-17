@@ -1,6 +1,6 @@
-import {Component} from '@angular/core';
-import {CommonModule} from '@angular/common';
-import {RouterLink, RouterLinkActive} from '@angular/router';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 type PetStatus = 'Aguardando agendamento' | 'Agendado' | 'Castrado';
 
@@ -19,7 +19,6 @@ interface Pet {
   appointmentTime: string | null;
   castrationDate: string | null;
   castrationLocation: string | null;
-
 }
 
 @Component({
@@ -29,22 +28,23 @@ interface Pet {
   templateUrl: './appointments.html',
 })
 export class Appointments {
-  pets: Pet[] = [{
-    id: 1,
-    name: 'Mel',
-    specie: 'Cachorro',
-    gender: 'Fêmea',
-    race: 'Labrador',
-    weight: 12,
-    dateOfBirth: '2023-05-10',
-    observation: '',
-    castrated: false,
-    status: 'Agendado',
-    appointmentDate: '2026-12-20',
-    appointmentTime: '09:00',
-    castrationDate: null,
-    castrationLocation: null,
-  },
+  pets: Pet[] = [
+    {
+      id: 1,
+      name: 'Mel',
+      specie: 'Cachorro',
+      gender: 'Fêmea',
+      race: 'Labrador',
+      weight: 12,
+      dateOfBirth: '2023-05-10',
+      observation: '',
+      castrated: false,
+      status: 'Agendado',
+      appointmentDate: '2026-12-20',
+      appointmentTime: '09:00',
+      castrationDate: null,
+      castrationLocation: null,
+    },
     {
       id: 2,
       name: 'Thor',
@@ -75,7 +75,7 @@ export class Appointments {
       appointmentDate: null,
       appointmentTime: null,
       castrationDate: '2025-10-15',
-      castrationLocation: 'Clínica PetVida, Av. das Flores, 123 - Centro'
+      castrationLocation: 'Clínica PetVida | Av. das Flores, 123 - Centro',
     },
     {
       id: 4,
@@ -123,24 +123,189 @@ export class Appointments {
       appointmentDate: null,
       appointmentTime: null,
       castrationDate: '2025-10-15',
-      castrationLocation: 'Clínica PetVida, Av. das Flores, 123 - Centro',
-    }];
+      castrationLocation: 'Clínica PetVida | Av. das Flores, 123 - Centro',
+    },
+  ];
 
   selectedPet: Pet | null = null;
 
   selectPet(pet: Pet): void {
     this.selectedPet = pet;
+    this.modalType = null;
+
+    const date = pet.appointmentDate || pet.castrationDate;
+
+    this.selectedDate = date;
+    this.selectedTime = pet.appointmentTime;
+
+    if (date) {
+      const [year, month] = date.split('-').map(Number);
+      this.currentMonth = new Date(year, month - 1, 1);
+    }
   }
 
   get scheduledPets(): Pet[] {
-    return this.pets.filter(
-      pet => pet.status === 'Agendado' || pet.status === 'Castrado'
-    );
+    return this.pets.filter((pet) => pet.status === 'Agendado' || pet.status === 'Castrado');
   }
 
   get unscheduledPets(): Pet[] {
-    return this.pets.filter(
-      pet => pet.status === 'Aguardando agendamento'
+    return this.pets.filter((pet) => pet.status === 'Aguardando agendamento');
+  }
+
+  currentMonth: Date = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+  selectedDate: string | null = null;
+  selectedTime: string | null = null;
+
+  modalType: 'confirm' | 'cancel' | null = null;
+
+  get isReadOnly(): boolean {
+    return this.selectedPet?.status === 'Agendado' || this.selectedPet?.status === 'Castrado';
+  }
+
+  availableTimes: string[] = [
+    '08:00',
+    '09:00',
+    '10:00',
+    '11:00',
+    '13:00',
+    '14:00',
+    '15:00',
+    '16:00',
+    '17:00',
+  ];
+
+  weekDays: string[] = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+
+  get monthTitle(): string {
+    const title = this.currentMonth.toLocaleDateString('pt-BR', {
+      month: 'long',
+      year: 'numeric',
+    });
+
+    return title.replace(' de ', ' ').replace(/^./, (letter) => letter.toUpperCase());
+  }
+  get calendarDays(): (Date | null)[] {
+    const year = this.currentMonth.getFullYear();
+    const month = this.currentMonth.getMonth();
+    const firstDay = new Date(year, month, 1);
+    const totalDays = new Date(year, month + 1, 0).getDate();
+    const days: (Date | null)[] = [];
+
+    for (let i = 0; i < firstDay.getDay(); i++) {
+      days.push(null);
+    }
+
+    for (let day = 1; day <= totalDays; day++) {
+      days.push(new Date(year, month, day));
+    }
+
+    return days;
+  }
+
+  previousMonth(): void {
+    this.currentMonth = new Date(
+      this.currentMonth.getFullYear(),
+      this.currentMonth.getMonth() - 1,
+      1,
     );
+  }
+
+  nextMonth(): void {
+    this.currentMonth = new Date(
+      this.currentMonth.getFullYear(),
+      this.currentMonth.getMonth() + 1,
+      1,
+    );
+  }
+
+  isAvailableDate(date: Date): boolean {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    return date >= today && date.getDay() >= 1 && date.getDay() <= 5;
+  }
+
+  selectCalendarDate(date: Date): void {
+    if (!this.isAvailableDate(date)) {
+      return;
+    }
+
+    this.selectedDate = this.formatDate(date);
+    this.selectedTime = null;
+  }
+
+  selectTime(time: string): void {
+    if (this.selectedDate) {
+      this.selectedTime = time;
+    }
+  }
+
+  formatDate(date: Date): string {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
+  }
+
+  get selectedDateTitle(): string {
+    if (!this.selectedDate) return '';
+
+    const [year, month, day] = this.selectedDate.split('-').map(Number);
+    const date = new Date(year, month - 1, day);
+
+    const title = date.toLocaleDateString('pt-BR', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+    });
+
+    return title.replace(/^./, (letter) => letter.toUpperCase());
+  }
+
+  openConfirmModal(): void {
+    if (
+      this.selectedPet?.status === 'Aguardando agendamento' &&
+      this.selectedDate &&
+      this.selectedTime
+    ) {
+      this.modalType = 'confirm';
+    }
+  }
+
+  openCancelModal(): void {
+    if (this.selectedPet?.status === 'Agendado') {
+      this.modalType = 'cancel';
+    }
+  }
+
+  closeModal(): void {
+    this.modalType = null;
+  }
+
+  confirmAppointment(): void {
+    if (!this.selectedPet || !this.selectedDate || !this.selectedTime) {
+      return;
+    }
+
+    this.selectedPet.status = 'Agendado';
+    this.selectedPet.appointmentDate = this.selectedDate;
+    this.selectedPet.appointmentTime = this.selectedTime;
+
+    this.modalType = null;
+  }
+
+  cancelAppointment(): void {
+    if (!this.selectedPet || this.selectedPet.status !== 'Agendado') {
+      return;
+    }
+
+    this.selectedPet.status = 'Aguardando agendamento';
+    this.selectedPet.appointmentDate = null;
+    this.selectedPet.appointmentTime = null;
+    this.selectedDate = null;
+    this.selectedTime = null;
+
+    this.modalType = null;
   }
 }
