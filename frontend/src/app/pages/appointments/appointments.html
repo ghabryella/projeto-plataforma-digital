@@ -13,9 +13,6 @@
 </header>
 <main>
   <section class="content">
-    <div class="internal-header">
-    </div>
-
 
     <div class="appointments-grid">
       <section class="pet-list">
@@ -32,7 +29,6 @@
             class="pet-card"
             *ngFor="let pet of scheduledPets"
             [class.selected]="selectedPet?.id === pet.id"
-            (click)="selectPet(pet)"
           >
             <img
               [src]="pet.specie === 'Gato' ? '/images/pets/gato.svg' : '/images/pets/cachorro.svg'"
@@ -82,8 +78,13 @@
                 </ng-template>
               </div>
             </div>
-            <button type="button" class="pet-action details-button">
-              Ver detalhes
+            <button
+              type="button"
+              class="action-arrow"
+              style="color: var(--color-brand-primary)"
+              (click)="selectPet(pet)"
+              aria-label="Ver detalhes">
+              ›
             </button>
           </div>
         </div>
@@ -101,7 +102,6 @@
             class="pet-card"
             *ngFor="let pet of unscheduledPets"
             [class.selected]="selectedPet?.id === pet.id"
-            (click)="selectPet(pet)"
           >
             <img
               [src]="pet.specie === 'Gato' ? '/images/pets/gato.svg' : '/images/pets/cachorro.svg'"
@@ -134,8 +134,10 @@
               </div>
             </div>
 
-            <button type="button" class="pet-action schedule-button"
-                    (click)="$event.stopPropagation(); selectPet(pet)">
+            <button
+              type="button"
+              class="pet-action schedule-button"
+              (click)="selectPet(pet)">
               Agendar
             </button>
           </div>
