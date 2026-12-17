@@ -1,33 +1,162 @@
+<header class="header">
+  <a routerLink="/" class="brand">
+    <img class="logo-image-header" src="/images/home/petvida_logo.svg" alt="">
+  </a>
+
+  <nav class="navigation">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/agendamentos">Agendamentos</a>
+    <a routerLink="/pets" routerLinkActive="active">Pets</a>
+    <a routerLink="/profile">Perfil</a>
+  </nav>
+
+</header>
 <main>
   <section class="content">
     <div class="internal-header">
-      <div>
-        <h2 class="title-bold">Meus agendamentos</h2>
-        <p class="subtitle">Confira os detalhes do agendamento dos seus animais.</p>
-      </div>
     </div>
+
 
     <div class="appointments-grid">
       <section class="pet-list">
         <div class="appointment-group">
           <div class="group-header">
             <img src="/images/appointments/calendar.svg" alt="">
-            <h3>Com agendamento</h3>
+            <div>
+              <h3>Atendimentos agendados ou realizados</h3>
+              <p>Pets com castração agendada ou já castrados.</p>
+            </div>
+          </div>
+
+          <div
+            class="pet-card"
+            *ngFor="let pet of scheduledPets"
+            [class.selected]="selectedPet?.id === pet.id"
+            (click)="selectPet(pet)"
+          >
+            <img
+              [src]="pet.specie === 'Gato' ? '/images/pets/gato.svg' : '/images/pets/cachorro.svg'"
+              alt=""
+            >
+
+            <div class="pet-info">
+              <div class="pet-header">
+                <h3>{{ pet.name }}</h3>
+                <span
+                  class="pet-status"
+                  [ngClass]="pet.status === 'Castrado' ? 'castrated' : 'scheduled'"
+                >
+              {{ pet.status }}
+            </span>
+              </div>
+
+              <div class="pet-details">
+                <ng-container *ngIf="pet.status === 'Castrado'; else appointmentInfo">
+                  <p class="pet-detail" *ngIf="pet.castrationDate">
+                    <img src="/images/appointments/calendar.svg" alt="">
+                    {{ pet.castrationDate | date:'dd/MM/yyyy' }}
+                  </p>
+
+                  <p class="pet-detail" *ngIf="pet.castrationLocation">
+                    <img src="/images/appointments/location.svg" alt="">
+                    {{ pet.castrationLocation }}
+                  </p>
+                </ng-container>
+
+                <ng-template #appointmentInfo>
+                  <p class="pet-detail" *ngIf="pet.appointmentDate">
+                    <img src="/images/appointments/calendar.svg" alt="">
+                    {{ pet.appointmentDate | date:'dd/MM/yyyy' }}
+                  </p>
+
+                  <p class="pet-detail" *ngIf="pet.appointmentTime">
+                    <img src="/images/appointments/clock.svg" alt="">
+                    {{ pet.appointmentTime }}
+                  </p>
+
+                  <p class="pet-detail">
+                    <img src="/images/appointments/location.svg" alt="">
+                    Clínica PetVida<br>
+                    Av. das Flores, 123 - Centro
+                  </p>
+                </ng-template>
+              </div>
+            </div>
+            <button type="button" class="pet-action details-button">
+              Ver detalhes
+            </button>
           </div>
         </div>
 
         <div class="appointment-group">
           <div class="group-header">
-            <img src="/images/appointments/paw.svg" alt="">
-            <h3>Sem agendamento</h3>
+            <img src="/images/appointments/clock.svg" alt="">
+            <div>
+              <h3>Sem agendamento</h3>
+              <p>Pets que ainda não têm uma data marcada.</p>
+            </div>
+          </div>
+
+          <div
+            class="pet-card"
+            *ngFor="let pet of unscheduledPets"
+            [class.selected]="selectedPet?.id === pet.id"
+            (click)="selectPet(pet)"
+          >
+            <img
+              [src]="pet.specie === 'Gato' ? '/images/pets/gato.svg' : '/images/pets/cachorro.svg'"
+              alt=""
+            >
+
+            <div class="pet-info">
+              <div class="pet-header">
+                <h3>{{ pet.name }}</h3>
+                <span class="pet-status waiting">
+              Aguardando agendamento
+            </span>
+              </div>
+
+              <div class="pet-details">
+                <p class="pet-detail">
+                  <img src="/images/appointments/calendar.svg" alt="">
+                  A definir
+                </p>
+
+                <p class="pet-detail">
+                  <img src="/images/appointments/clock.svg" alt="">
+                  A definir
+                </p>
+
+                <p class="pet-detail">
+                  <img src="/images/appointments/location.svg" alt="">
+                  A definir
+                </p>
+              </div>
+            </div>
+
+            <button type="button" class="pet-action schedule-button"
+                    (click)="$event.stopPropagation(); selectPet(pet)">
+              Agendar
+            </button>
           </div>
         </div>
       </section>
 
       <section class="appointment-details">
         <h2 class="title-bold">Escolha uma data</h2>
-        <p class="subtitle">Selecione uma data para visualizar os horários disponíveis.</p>
+        <p class="subtitle">Selecione um pet e uma data para visualizar os horários disponíveis.</p>
+
+        <div *ngIf="!selectedPet" class="calendar-empty">
+          Selecione um pet para visualizar o calendário.
+        </div>
+
+        <div *ngIf="selectedPet" class="calendar-content">
+          <h3>{{ selectedPet.name }}</h3>
+          <p>Calendário e horários disponíveis aparecerão aqui.</p>
+        </div>
       </section>
     </div>
+
+
   </section>
 </main>

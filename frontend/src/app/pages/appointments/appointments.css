@@ -1,9 +1,16 @@
+.content {
+  width: 90%;
+  margin: 0 auto;
+  padding: 40px 0 0;
+}
+
 /*distribuicao*/
 .appointments-grid {
   display: grid;
   grid-template-columns: 38% 54%;
   justify-content: space-between;
   gap: 20px;
+  align-items: start;
 }
 
 /*grupos de agendamento*/
@@ -14,9 +21,9 @@
 }
 
 .appointment-group {
-  padding: 20px;
-  background: white;
-  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }
 
 /*titulo dos grupos*/
@@ -24,29 +31,134 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 15px;
 }
 
 .group-header img {
   width: 36px;
   height: 36px;
   padding: 8px;
-  border-radius: 50%;
-  background: var(--color-brand-soft);
+  border-radius: 9px;
+  background: var(--color-brand-species);
   object-fit: contain;
 }
 
 .group-header h3 {
   margin: 0;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   color: black;
+}
+
+.group-header p {
+  margin: 5px 0 0;
+  font-size: 14px;
+  color: var(--color-gray-medium);
 }
 
 /*detalhes do agendamento*/
 .appointment-details {
   min-height: 450px;
-  padding: 20px;
+  height: fit-content;
+}
+
+.calendar-empty {
+  margin-top: 25px;
+  color: var(--color-gray-medium);
+  font-size: 13px;
+}
+
+.calendar-content {
+  margin-top: 25px;
+}
+
+/*imagem do animal*/
+.pet-card > img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/*selecao do pet*/
+.pet-card {
+  cursor: pointer;
+}
+
+.pet-card.selected {
+  border: 1px solid var(--color-brand-primary);
+}
+
+/*informacoes do pet*/
+.pet-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pet-header h3 {
+  margin: 0;
+}
+
+/*icones dos detalhes*/
+.pet-detail img {
+  filter: grayscale(1);
+  opacity: 0.65;
+}
+
+/*botao de acao*/
+.pet-action {
+  padding: 8px 14px;
+  border: 1px solid var(--color-brand-primary);
+  border-radius: 7px;
+  background: var(--color-brand-primary);
+  color: white;
+  font-size: 11px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/*alinhamento do nome, especie e status*/
+.pet-header {
+  justify-content: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.pet-header .pet-status {
+  margin-top: 0;
+}
+
+/*cor cinza dos icones de data e hora*/
+.pet-detail img {
+  filter: grayscale(1);
+  opacity: 0.65;
+}
+
+/*botao ver detalhes*/
+.details-button {
+  border: 1px solid var(--color-brand-primary);
   background: white;
-  border-radius: 9px;
+  color: var(--color-brand-primary);
+  font-weight: bold;
+}
+
+/*botao agendar*/
+.schedule-button {
+  border: 1px solid var(--color-brand-primary);
+  background: var(--color-brand-primary);
+  color: white;
+}
+
+.pet-action {
+  padding: 8px 14px;
+  border-radius: 7px;
+  font-size: 11px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.pet-detail span {
+  line-height: 1.3;
 }
