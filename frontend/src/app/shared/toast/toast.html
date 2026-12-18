@@ -1,0 +1,14 @@
+@if (message) {
+  <div
+    class="toast-message"
+    [class.toast-success]="type === 'success'"
+    [class.toast-warning]="type === 'warning'"
+    [class.toast-error]="type === 'error'"
+  >
+    <span class="toast-icon">{{ icon }}</span>
+    <div class="toast-content">
+      <strong>{{ message }}</strong>
+    </div>
+    <button type="button" class="toast-close" (click)="dismissed.emit()">×</button>
+  </div>
+}
