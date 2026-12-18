@@ -9,7 +9,7 @@
   --color-brand-species: #D0C6FA;
 
   /* Sucesso */
-  --color-status-success-background: #98FAAA;
+  --color-status-success-background: #9ad6a9;
   --color-status-success-text: #226f2a;
 
   /* Pendente */
@@ -36,8 +36,8 @@
   /* Aguardando agendamento */
   --awaiting-scheduling-background: #FDCACA;
 
-  /* Toast */
-  --toast-background: #70DB9E;
+  /* Verde claro fundo */
+  --color-green-light-background: #9ad6a9
 }
 
 /*cabecalho*/
@@ -116,6 +116,8 @@ app-root {
 
 .navigation a.active {
   color: var(--color-brand-primary);
+  border-bottom: 1px solid var(--color-brand-primary);
+  padding-bottom: 8px;
 }
 
 .title-bold {
@@ -127,7 +129,7 @@ app-root {
 
 .subtitle {
   margin: 5px 0 0;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--color-gray-medium);
 }
 

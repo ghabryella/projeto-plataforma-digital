@@ -5,7 +5,7 @@
 
   <nav class="navigation">
     <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
-    <a>Agendamentos</a>
+    <a routerLink="/appointments" routerLinkActive="active">Agendamentos</a>
     <a routerLink="/pets" routerLinkActive="active">Pets</a>
     <a routerLink="/profile" routerLinkActive="active">Perfil</a>
   </nav>
@@ -27,11 +27,6 @@
         protege a saúde do seu pet e ajuda a<br>
         construir um futuro melhor para todos.
       </p>
-
-      <button class="schedule-button">
-        <img src="/images/home/calendar.svg" alt="">
-        Agendar castração
-      </button>
     </div>
   </section>
 
