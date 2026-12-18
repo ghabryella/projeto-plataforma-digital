@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import {RouterLink} from '@angular/router';
+import {AuthService} from '../../services/auth.service';
 import {RouterLinkActive} from '@angular/router';
 
 interface ProfileData {
@@ -23,6 +24,12 @@ interface ProfileData {
   templateUrl: './profile.html',
 })
 export class Profile {
+  constructor(private authService: AuthService) {}
+
+  logout(): void {
+    this.authService.logout();
+  }
+
   profile: ProfileData = this.createEmptyProfile();
 
   savedProfile: ProfileData | null = null;

@@ -7,11 +7,14 @@ import {ConfirmPassword} from './pages/forgot-password/confirm-password/confirm-
 import {Pets} from './pages/pets/pets';
 import {Profile} from './pages/profile/profile';
 import {Appointments} from './pages/appointments/appointments';
+import {loggedInRedirectGuard} from './services/logged-in-redirect.guard';
+import {authGuard} from './services/auth.guard';
 
 export const routes: Routes = [
   {
     path: '',
     component: Home,
+    canActivate: [loggedInRedirectGuard],
   },
 
   {
@@ -35,13 +38,16 @@ export const routes: Routes = [
   {
     path: 'pets',
     component: Pets,
+    canActivate: [authGuard],
   },
   {
     path: 'profile',
     component: Profile,
+    canActivate: [authGuard],
   },
   {
     path: 'appointments',
     component: Appointments,
+    canActivate: [authGuard],
   }
 ];

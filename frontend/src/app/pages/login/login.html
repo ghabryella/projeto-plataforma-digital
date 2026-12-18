@@ -1,3 +1,7 @@
+@if (loginToast()) {
+  <app-toast [message]="loginToast()" [type]="loginToastType" (dismissed)="dismissToast()" />
+}
+
 <main class="frame-fields">
 
   <section class="frame">
