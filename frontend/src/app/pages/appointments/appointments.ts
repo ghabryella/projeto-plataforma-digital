@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
@@ -19,7 +19,6 @@ interface Pet {
   appointmentTime: string | null;
   castrationDate: string | null;
   castrationLocation: string | null;
-
 }
 
 @Component({
@@ -130,7 +129,6 @@ export class Appointments {
 
   selectedPet: Pet | null = null;
 
-
   selectPet(pet: Pet): void {
     this.selectedPet = pet;
     this.modalType = null;
@@ -148,7 +146,6 @@ export class Appointments {
       this.currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
     }
   }
-
 
   get scheduledPets(): Pet[] {
     return this.pets.filter((pet) => pet.status === 'Agendado' || pet.status === 'Castrado');
@@ -264,7 +261,7 @@ export class Appointments {
       weekday: 'long',
       day: 'numeric',
       month: 'long',
-      year: 'numeric'
+      year: 'numeric',
     });
 
     return title.replace(/^./, (letter) => letter.toUpperCase());
@@ -300,6 +297,9 @@ export class Appointments {
     this.selectedPet.appointmentTime = this.selectedTime;
 
     this.modalType = null;
+    this.showToast('Sucesso!');
+
+    console.log('Toast exibido:', this.toastMessage);
   }
 
   cancelAppointment(): void {
@@ -314,5 +314,34 @@ export class Appointments {
     this.selectedTime = null;
 
     this.modalType = null;
+    this.showToast('Agendamento cancelado!');
+
+  }
+
+  constructor(private changeDetector: ChangeDetectorRef) {}
+
+  toastMessage = '';
+
+  private toastTimer?: ReturnType<typeof setTimeout>;
+
+  closeToast(): void {
+    clearTimeout(this.toastTimer);
+    this.toastMessage = '';
+  }
+
+  showToast(message: string): void {
+    clearTimeout(this.toastTimer);
+
+    this.toastMessage = message;
+    this.changeDetector.detectChanges();
+
+    this.toastTimer = setTimeout(() => {
+      this.toastMessage = '';
+      this.changeDetector.detectChanges();
+    }, 3000);
+  }
+  testClick(): void {
+    console.log('Botão clicado');
+    this.confirmAppointment();
   }
 }

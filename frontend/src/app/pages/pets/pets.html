@@ -109,6 +109,8 @@
                 id="pet-name"
                 name="name"
                 [(ngModel)]="petForm.name"
+                (input)="petForm.name = petForm.name.replace(/[^a-zA-ZÀ-ÿ\s]/g, '')"
+                pattern="[a-zA-ZÀ-ÿ\s]+"
                 placeholder="Nome"
                 [readonly]="selectedPet !== null"
                 required
