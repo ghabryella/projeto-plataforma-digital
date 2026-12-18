@@ -14,58 +14,58 @@
 
     <div class="field-name">
 
-      <form class="form">
+      <form class="form" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
 
         <div class="form-row">
           <div class="inputs">
             <label for="cpf">CPF <span class="required">*</span></label>
-            <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required>
+            <input type="text" id="cpf" name="cpf" formControlName="cpf" placeholder="000.000.000-00" required>
           </div>
 
           <div class="inputs">
             <label for="phone">Telefone <span class="required">*</span></label>
-            <input type="tel" id="phone" name="phone" placeholder="(00) 00000-0000" required>
+            <input type="tel" id="phone" name="phone" formControlName="phone" placeholder="(00) 00000-0000" required>
           </div>
         </div>
 
         <div class="form-row">
           <div class="inputs">
             <label for="field-name">Nome <span class="required">*</span></label>
-            <input type="text" id="field-name" name="name" placeholder="Nome" required>
+            <input type="text" id="field-name" name="name" formControlName="name" placeholder="Nome" required>
           </div>
 
           <div class="inputs">
             <label for="last-field-name">Sobrenome <span class="required">*</span></label>
-            <input type="text" id="last-field-name" name="lastName" placeholder="Sobrenome" required>
+            <input type="text" id="last-field-name" name="lastName" formControlName="lastName" placeholder="Sobrenome" required>
           </div>
         </div>
 
         <div class="inputs">
           <label for="email">E-mail <span class="required">*</span></label>
-          <input type="email" id="email" name="email" placeholder="petvida@exemplo.com" required>
+          <input type="email" id="email" name="email" formControlName="email" placeholder="petvida@exemplo.com" required>
         </div>
 
         <div class="form-row">
           <div class="inputs">
             <label for="cep">CEP <span class="required">*</span></label>
-            <input type="text" id="cep" name="cep" placeholder="00000-000" required>
+            <input type="text" id="cep" name="cep" formControlName="cep" placeholder="00000-000" required>
           </div>
 
           <div class="inputs">
             <label for="road">Rua <span class="required">*</span></label>
-            <input type="text" id="road" name="road" placeholder="Rua" required>
+            <input type="text" id="road" name="road" formControlName="road" placeholder="Rua" required>
           </div>
         </div>
 
         <div class="form-row">
           <div class="inputs">
             <label for="house-number">Número <span class="required">*</span></label>
-            <input type="text" id="house-number" name="houseNumber" placeholder="123" required>
+            <input type="text" id="house-number" name="houseNumber" formControlName="houseNumber" placeholder="123" required>
           </div>
 
           <div class="inputs">
             <label for="complement">Complemento</label>
-            <input type="text" id="complement" name="complement" placeholder="Apto, bloco, casa, etc. (opcional)">
+            <input type="text" id="complement" name="complement" formControlName="complement" placeholder="Apto, bloco, casa, etc. (opcional)">
           </div>
         </div>
 
@@ -78,6 +78,7 @@
                 [type]="showPassword ? 'text' : 'password'"
                 id="password"
                 name="password"
+                formControlName="password"
                 placeholder="Digite sua senha"
                 required>
 
@@ -100,6 +101,7 @@
                 [type]="showConfirmPassword ? 'text' : 'password'"
                 id="confirm-password"
                 name="confirmPassword"
+                formControlName="confirmPassword"
                 placeholder="Confirme sua senha"
                 required>
 
@@ -118,7 +120,7 @@
         <div class="inputs">
           <label for="cadunico">NIS / CadÚnico <span class="required">*</span></label>
           <p class="info-cpf-text">Use o mesmo número do seu CPF</p>
-          <input type="text" id="cadunico" name="cadunico" placeholder="000.00000.00-00" required>
+          <input type="text" id="cadunico" name="cadunico" formControlName="cadunico" placeholder="000.00000.00-00" required>
         </div>
 
         <button type="submit" class="register-button">
