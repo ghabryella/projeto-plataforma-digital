@@ -268,32 +268,25 @@
         </div>
       </ng-template>
 
-
     </div>
-
 
     <div class="modal-overlay" *ngIf="modalType">
       <div class="modal-box" (click)="$event.stopPropagation()">
 
         <ng-container *ngIf="modalType === 'confirm'">
           <h2>Confirmar agendamento</h2>
-          <p>
-            Certifique-se de que o horário escolhido está correto antes de confirmar.
-          </p>
+          <p>Deseja confirmar o agendamento deste pet?</p>
 
           <div class="modal-actions">
-            <button style="background-color: white; color: var(--color-brand-primary)" type="button" class="modal-back"
-                    (click)="closeModal()">
+            <button type="button" class="modal-back" (click)="closeModal()">
               Voltar
             </button>
 
-            <button style="border: var(--color-status-success-text)" type="button" class="modal-confirm"
-                    (click)="confirmAppointment()">
+            <button style="border: white" type="button" class="modal-confirm" (click)="testClick()">
               Confirmar
             </button>
           </div>
         </ng-container>
-
         <ng-container *ngIf="modalType === 'cancel'">
           <h2>Cancelar agendamento</h2>
           <p>
@@ -305,13 +298,21 @@
               Sim, desejo cancelar
             </button>
 
-            <button type="button" class="modal-back" (click)="closeModal()">
+            <button type="button" class="modal-back-filled" (click)="closeModal()">
               Voltar
             </button>
           </div>
         </ng-container>
 
       </div>
+    </div>
+
+    <div class="toast-success" *ngIf="toastMessage">
+      <span class="toast-icon">✓</span>
+      <div class="toast-content">
+        <strong>{{ toastMessage }}</strong>
+      </div>
+      <button type="button" class="toast-close" (click)="closeToast()">×</button>
     </div>
 
   </section>

@@ -269,7 +269,7 @@
 }
 
 .legend-available {
-  background: #d1fae5;
+  background: var(--color-status-success-background);
 }
 
 /* detalhes e horarios */
@@ -293,7 +293,6 @@
   gap: 12px;
   padding: 12px 18px;
   margin-bottom: 20px;
-  border-bottom: 1px solid var(--color-background-subtle);
 }
 
 .clinic-info img {
@@ -458,8 +457,9 @@
 }
 
 .modal-actions .modal-back {
-  background: var(--color-brand-primary);
-  color: white;
+  background: white;
+  border: 1px solid var(--color-brand-primary);
+  color: var(--color-brand-primary);
 }
 
 .modal-actions .modal-cancel {
@@ -482,6 +482,65 @@
 .calendar-panel.read-only .available-times {
   opacity: 0.6;
   pointer-events: none;
+}
+
+.toast-success {
+  position: absolute;
+  top: 230px;
+  right: 5px;
+  z-index: 1100;
+  width: 250px;
+  max-width: 90%;
+  min-height: 2px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--color-green-light-background);
+  border-left: 4px solid var(--color-status-success-text);
+  background: var(--color-green-light-background);
+  color: var(--color-status-success-text);
+}
+
+.toast-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-status-success-text);
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.toast-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.toast-content strong {
+  font-weight: bold;
+}
+
+.toast-close {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-status-success-text);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-back-filled {
+  background-color: var(--color-brand-primary);
+  border: 1px solid var(--color-brand-primary);
+  color: white;
 }
 
 
