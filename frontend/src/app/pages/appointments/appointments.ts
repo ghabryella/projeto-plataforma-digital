@@ -6,7 +6,7 @@ import { AppointmentService } from '../../services/appointment.service';
 import { AuthService } from '../../services/auth.service';
 import { AdminAppointment, AdminService } from '../../services/admin.service';
 import { CommonModule } from '@angular/common';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 type PetStatus = 'Aguardando agendamento' | 'Agendado' | 'Castrado';
 
@@ -332,13 +332,7 @@ export class Appointments implements OnInit {
     });
   }
 
-  constructor(
-    private changeDetector: ChangeDetectorRef,
-    private petService: PetService,
-    private appointmentService: AppointmentService,
-    private authService: AuthService,
-    private adminService: AdminService,
-  ) {}
+  constructor(private changeDetector: ChangeDetectorRef, private petService: PetService, private appointmentService: AppointmentService, private authService: AuthService, private adminService: AdminService, private router: Router) {}
 
   isAdmin = false;
   adminAppointments: AdminAppointment[] = [];
@@ -414,6 +408,10 @@ export class Appointments implements OnInit {
 
   getTime(scheduledAt: string): string {
     return scheduledAt.split('T')[1].substring(0, 5);
+  }
+
+  goToPet(appointment: AdminAppointment): void {
+    this.router.navigate(['/pets'], { queryParams: { petId: appointment.pet.id } });
   }
 
   openAdminCancel(appointment: AdminAppointment): void {

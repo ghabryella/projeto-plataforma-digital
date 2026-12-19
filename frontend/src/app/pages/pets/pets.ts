@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
 import { Toast } from '../../shared/toast/toast';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { RouterLinkActive } from '@angular/router';
 
 type PetStatus = 'Aguardando agendamento' | 'Agendado' | 'Castrado';
@@ -37,9 +37,36 @@ interface Pet {
   templateUrl: './pets.html',
 })
 export class Pets implements OnInit {
-  constructor(private changeDetector: ChangeDetectorRef, private petService: PetService, private appointmentService: AppointmentService, private authService: AuthService, private adminService: AdminService) {}
+  constructor(private changeDetector: ChangeDetectorRef, private petService: PetService, private appointmentService: AppointmentService, private authService: AuthService, private adminService: AdminService, private route: ActivatedRoute) {}
 
   isAdmin = false;
+  search = '';
+
+  get filteredPets(): Pet[] {
+    if (!this.isAdmin || this.search.trim() == '') {
+      return this.pets;
+    }
+
+    const text = this.search.trim().toLowerCase();
+    const numbers = this.search.replace(/\D/g, '');
+    const list: Pet[] = [];
+
+    for (let i = 0; i < this.pets.length; i++) {
+      const pet = this.pets[i];
+
+      if (pet.name.toLowerCase().indexOf(text) != -1) {
+        list.push(pet);
+      } else if (pet.owner && pet.owner.email && pet.owner.email.toLowerCase().indexOf(text) != -1) {
+        list.push(pet);
+      } else if (numbers != '' && pet.owner && pet.owner.cpf && pet.owner.cpf.indexOf(numbers) != -1) {
+        list.push(pet);
+      } else if (numbers != '' && pet.owner && pet.owner.phone && pet.owner.phone.indexOf(numbers) != -1) {
+        list.push(pet);
+      }
+    }
+
+    return list;
+  }
 
   ngOnInit(): void {
     this.isAdmin = this.authService.isAdmin();
@@ -99,6 +126,15 @@ export class Pets implements OnInit {
 
         if (this.pets.length > 0) {
           this.selectPet(this.pets[0]);
+        }
+
+        const petId = this.route.snapshot.queryParamMap.get('petId');
+        if (petId != null) {
+          for (let i = 0; i < this.pets.length; i++) {
+            if (this.pets[i].id == Number(petId)) {
+              this.selectPet(this.pets[i]);
+            }
+          }
         }
 
         this.changeDetector.detectChanges();
