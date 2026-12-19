@@ -399,6 +399,14 @@
   opacity: 1;
 }
 
+.time-grid button.filled:disabled {
+  background: var(--gray-disabled-background);
+  border-color: var(--gray-disabled-background);
+  color: var(--color-gray-medium);
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
 /*fundo do modal*/
 .modal-overlay {
   position: fixed;
