@@ -46,7 +46,7 @@ export class ForgotPassword implements OnInit {
       return;
     }
 
-    localStorage.setItem('recoveryCpf', this.cpf.trim());
+    localStorage.setItem('recoveryCpf', this.cpf.replace(/\D/g, ''));
     this.router.navigate(['/confirm-password']);
   }
 

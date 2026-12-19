@@ -166,6 +166,12 @@ public class LoginController {
 
     @PutMapping("/user/recovery")
     public void recovery(@RequestBody LoginDto loginDto) {
+        if (loginDto.getCpf() == null || loginDto.getCpf().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "CPF é obrigatório");
+        }
+        if (loginDto.getPassword() == null || loginDto.getPassword().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Senha é obrigatória");
+        }
         loginDto.setPassword(encoder.encode(loginDto.getPassword()));
         userService.recovery(loginDto);
     }
