@@ -29,7 +29,7 @@ export interface RegisterData {
   providedIn: 'root'
 })
 export class LoginService {
-  private readonly apiUrl = 'http://localhost:8080';
+  private readonly apiUrl = '/api';
 
   constructor(private http: HttpClient) {}
 
