@@ -374,9 +374,25 @@ export class Pets implements OnInit {
       return;
     }
 
-    this.deletePet();
-    this.showDeleteModal = false;
-    this.showToast('Pet excluído!');
+    if (!this.selectedPet.id) {
+      this.deletePet();
+      this.showDeleteModal = false;
+      this.showToast('Pet excluído!');
+      return;
+    }
+
+    this.petService.deletePet(this.selectedPet.id).subscribe({
+      next: () => {
+        this.deletePet();
+        this.showDeleteModal = false;
+        this.showToast('Pet excluído!');
+      },
+      error: (error: HttpErrorResponse) => {
+        this.showDeleteModal = false;
+        this.showError(error);
+        this.changeDetector.detectChanges();
+      },
+    });
   }
 
   deletePet(): void {
