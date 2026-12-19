@@ -17,6 +17,121 @@
 <main>
   <section class="content">
 
+    @if (isAdmin) {
+    <div class="appointments-grid">
+      <section class="pet-list">
+        <div class="appointment-group">
+          <div class="group-header">
+            <img src="/images/appointments/calendar.svg" alt="">
+            <div>
+              <h3>Agendamentos do dia</h3>
+              <p>{{ selectedDateTitle }}</p>
+            </div>
+          </div>
+
+          <div class="appointments-empty" *ngIf="adminAppointments.length === 0">
+            <p>Nenhum pet agendado para este dia.</p>
+          </div>
+
+          <div class="pet-card" *ngFor="let appointment of adminAppointments">
+            <img
+              [src]="appointment.pet.specie === 'Gato' ? '/images/pets/gato.svg' : '/images/pets/cachorro.svg'"
+              alt=""
+            >
+
+            <div class="pet-info">
+              <div class="pet-header">
+                <h3>{{ appointment.pet.name }}</h3>
+                <span class="pet-status scheduled">{{ appointment.status }}</span>
+              </div>
+
+              <div class="pet-details">
+                <p class="pet-detail">
+                  <img src="/images/appointments/clock.svg" alt="">
+                  {{ getTime(appointment.scheduledAt) }}
+                </p>
+
+                <p class="pet-detail">
+                  {{ appointment.pet.specie }} - {{ appointment.pet.race }} - {{ appointment.pet.gender }}
+                </p>
+
+                <p class="pet-detail">
+                  Dono: {{ appointment.pet.user.name }} {{ appointment.pet.user.lastName }}
+                </p>
+
+                <p class="pet-detail">
+                  Telefone: {{ appointment.pet.user.phone }}
+                </p>
+
+                <p class="pet-detail">
+                  E-mail: {{ appointment.pet.user.email }}
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="pet-action cancel-button"
+              style="width: auto; padding: 8px 14px"
+              (click)="openAdminCancel(appointment)">
+              Cancelar
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="appointment-details">
+        <div class="calendar-panel">
+          <div class="calendar">
+            <div class="calendar-header">
+              <button type="button" (click)="previousMonth()" aria-label="Mês anterior">‹</button>
+
+              <h3>{{ monthTitle }}</h3>
+
+              <button type="button" (click)="nextMonth()" aria-label="Próximo mês">›</button>
+            </div>
+
+            <div class="calendar-grid">
+              <span class="week-day" *ngFor="let day of weekDays">
+                {{ day }}
+              </span>
+
+              <ng-container *ngFor="let date of calendarDays">
+                <span *ngIf="!date" class="empty-day"></span>
+
+                <button
+                  *ngIf="date"
+                  type="button"
+                  class="calendar-day available"
+                  [class.selected]="selectedDate === formatDate(date)"
+                  (click)="selectCalendarDate(date)">
+                  {{ date.getDate() }}
+                </button>
+              </ng-container>
+            </div>
+
+            <div class="calendar-legend">
+              <span><i class="legend-selected"></i> Dia selecionado</span>
+            </div>
+          </div>
+
+          <div class="calendar-details">
+            <h3>{{ selectedDateTitle }}</h3>
+
+            <div class="clinic-info">
+              <img src="/images/appointments/location.svg" alt="">
+              <div>
+                <strong>Clínica PetVida</strong>
+                <p>Av. das Flores, 123 - Centro</p>
+              </div>
+            </div>
+
+            <p>{{ adminAppointments.length }} pet(s) agendado(s) neste dia.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    } @else {
     <div class="appointments-grid">
       <ng-container *ngIf="pets.length > 0; else noPets">
         <section class="pet-list">
@@ -273,6 +388,7 @@
       </ng-template>
 
     </div>
+    }
 
     <div class="modal-overlay" *ngIf="modalType">
       <div class="modal-box" (click)="$event.stopPropagation()">
