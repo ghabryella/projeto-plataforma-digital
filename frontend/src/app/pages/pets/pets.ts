@@ -2,6 +2,10 @@ import { Component, ChangeDetectorRef, OnInit, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { PetApi, PetService } from '../../services/pet.service';
 import { AppointmentService } from '../../services/appointment.service';
+import { AuthService } from '../../services/auth.service';
+import { AdminService } from '../../services/admin.service';
+import { UserData } from '../../services/user.service';
+import { Observable } from 'rxjs';
 import { Toast } from '../../shared/toast/toast';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -23,6 +27,7 @@ interface Pet {
   status: PetStatus;
   appointmentDate: string | null;
   appointmentTime: string | null;
+  owner?: UserData | null;
 }
 
 @Component({
@@ -32,14 +37,22 @@ interface Pet {
   templateUrl: './pets.html',
 })
 export class Pets implements OnInit {
-  constructor(private changeDetector: ChangeDetectorRef, private petService: PetService, private appointmentService: AppointmentService) {}
+  constructor(private changeDetector: ChangeDetectorRef, private petService: PetService, private appointmentService: AppointmentService, private authService: AuthService, private adminService: AdminService) {}
+
+  isAdmin = false;
 
   ngOnInit(): void {
+    this.isAdmin = this.authService.isAdmin();
     this.loadPets();
   }
 
   loadPets(): void {
-    this.petService.getPets().subscribe({
+    let request: Observable<PetApi[]> = this.petService.getPets();
+    if (this.isAdmin) {
+      request = this.adminService.getAllPets();
+    }
+
+    request.subscribe({
       next: (petsApi) => {
         const list: Pet[] = [];
 
@@ -70,7 +83,13 @@ export class Pets implements OnInit {
             status: 'Aguardando agendamento',
             appointmentDate: null,
             appointmentTime: null,
+            owner: null,
           };
+
+          const anyPet: any = petApi;
+          if (anyPet.user) {
+            pet.owner = anyPet.user;
+          }
 
           this.updatePetStatus(pet);
           list.push(pet);
@@ -83,7 +102,9 @@ export class Pets implements OnInit {
         }
 
         this.changeDetector.detectChanges();
-        this.loadAppointments();
+        if (!this.isAdmin) {
+          this.loadAppointments();
+        }
       },
       error: (error) => {
         console.log('erro ao buscar pets', error);
@@ -332,7 +353,12 @@ export class Pets implements OnInit {
     if (this.selectedPet && this.selectedPet.id) {
       const oldPet = this.selectedPet;
 
-      this.petService.updatePet(this.selectedPet.id, petApi).subscribe({
+      let request: Observable<PetApi> = this.petService.updatePet(this.selectedPet.id, petApi);
+      if (this.isAdmin) {
+        request = this.adminService.updatePet(this.selectedPet.id, petApi);
+      }
+
+      request.subscribe({
         next: () => {
           const index = this.pets.indexOf(oldPet);
 

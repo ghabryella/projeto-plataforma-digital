@@ -22,11 +22,13 @@
     <div class="internal-header">
 
       <div>
-        <h2 class="title-bold">Meus animais</h2>
-        <p class="subtitle">Gerencie as informações dos seus animais.</p>
+        <h2 class="title-bold" *ngIf="!isAdmin">Meus animais</h2>
+        <h2 class="title-bold" *ngIf="isAdmin">Todos os pets</h2>
+        <p class="subtitle" *ngIf="!isAdmin">Gerencie as informações dos seus animais.</p>
+        <p class="subtitle" *ngIf="isAdmin">Veja os pets cadastrados e os dados dos donos.</p>
       </div>
 
-      <button type="button" class="add-pet-button" (click)="addPet(petFormElement)">
+      <button type="button" class="add-pet-button" *ngIf="!isAdmin" (click)="addPet(petFormElement)">
         <img class="image-add-pet-button" src="/images/pets/+.svg" alt=""> Adicionar pet
       </button>
 
@@ -77,9 +79,14 @@
                 {{ pet.weight !== null ? pet.weight.toLocaleString('pt-BR') + ' kg' : 'Peso não informado' }}
               </p>
 
+              <p class="pet-detail" *ngIf="isAdmin && pet.owner">
+                Dono: {{ pet.owner.name }} {{ pet.owner.lastName }}
+              </p>
+
             </div>
 
             <span
+              *ngIf="!isAdmin"
               class="pet-status"
               [class.waiting]="pet.status === 'Aguardando agendamento'"
               [class.scheduled]="pet.status === 'Agendado'"
@@ -115,7 +122,7 @@
                 (input)="petForm.name = petForm.name.replace(/[^a-zA-ZÀ-ÿ\s]/g, '')"
                 pattern="[a-zA-ZÀ-ÿ\s]+"
                 placeholder="Nome"
-                [readonly]="selectedPet !== null"
+                [readonly]="selectedPet !== null && !isAdmin"
                 required
               >
             </div>
@@ -131,7 +138,7 @@
                     name="specie"
                     value="Cachorro"
                     [(ngModel)]="petForm.specie"
-                    [disabled]="selectedPet !== null"
+                    [disabled]="selectedPet !== null && !isAdmin"
                     required
                   >
                   Cachorro
@@ -143,7 +150,7 @@
                     name="specie"
                     value="Gato"
                     [(ngModel)]="petForm.specie"
-                    [disabled]="selectedPet !== null"
+                    [disabled]="selectedPet !== null && !isAdmin"
                     required
                   >
                   Gato
@@ -167,7 +174,7 @@
                     name="gender"
                     value="Macho"
                     [(ngModel)]="petForm.gender"
-                    [disabled]="selectedPet !== null"
+                    [disabled]="selectedPet !== null && !isAdmin"
                     required
                   >
                   Macho
@@ -179,7 +186,7 @@
                     name="gender"
                     value="Fêmea"
                     [(ngModel)]="petForm.gender"
-                    [disabled]="selectedPet !== null"
+                    [disabled]="selectedPet !== null && !isAdmin"
                     required
                   >
                   Fêmea
@@ -232,7 +239,7 @@
                 inputmode="numeric"
                 maxlength="10"
                 pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}"
-                [readonly]="selectedPet !== null"
+                [readonly]="selectedPet !== null && !isAdmin"
                 required
               >
             </div>
@@ -274,7 +281,7 @@
             </button>
 
             <button
-              *ngIf="selectedPet"
+              *ngIf="selectedPet && !isAdmin"
               type="button"
               class="delete-button"
               (click)="openDeleteModal()">
@@ -284,6 +291,16 @@
           </div>
 
         </form>
+
+        <div *ngIf="isAdmin && selectedPet && selectedPet.owner" style="margin-top: 30px">
+          <h2 class="title-bold" style="margin-bottom: 15px">Dados do dono</h2>
+
+          <p class="subtitle"><strong>Nome:</strong> {{ selectedPet.owner.name }} {{ selectedPet.owner.lastName }}</p>
+          <p class="subtitle"><strong>CPF:</strong> {{ selectedPet.owner.cpf }}</p>
+          <p class="subtitle"><strong>Telefone:</strong> {{ selectedPet.owner.phone }}</p>
+          <p class="subtitle"><strong>E-mail:</strong> {{ selectedPet.owner.email }}</p>
+          <p class="subtitle"><strong>Endereço:</strong> {{ selectedPet.owner.road }}, {{ selectedPet.owner.houseNumber }} {{ selectedPet.owner.complement }} - CEP {{ selectedPet.owner.cep }}</p>
+        </div>
 
       </section>
 
