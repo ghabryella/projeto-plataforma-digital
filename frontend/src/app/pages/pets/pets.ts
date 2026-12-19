@@ -1,4 +1,5 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
+import { Component, ChangeDetectorRef, OnInit } from '@angular/core';
+import { PetService } from '../../services/pet.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -27,8 +28,64 @@ interface Pet {
   styleUrl: './pets.css',
   templateUrl: './pets.html',
 })
-export class Pets {
-  constructor(private changeDetector: ChangeDetectorRef) {}
+export class Pets implements OnInit {
+  constructor(private changeDetector: ChangeDetectorRef, private petService: PetService) {}
+
+  ngOnInit(): void {
+    this.loadPets();
+  }
+
+  loadPets(): void {
+    this.petService.getPets().subscribe({
+      next: (petsApi) => {
+        const list: Pet[] = [];
+
+        for (let i = 0; i < petsApi.length; i++) {
+          const petApi = petsApi[i];
+
+          let date = '';
+          if (petApi.dateOfBirth) {
+            const parts = petApi.dateOfBirth.split('-');
+            date = parts[2] + '/' + parts[1] + '/' + parts[0];
+          }
+
+          let observation = '';
+          if (petApi.observation != null) {
+            observation = petApi.observation;
+          }
+
+          const pet: Pet = {
+            id: petApi.id,
+            name: petApi.name,
+            specie: petApi.specie,
+            gender: petApi.gender,
+            race: petApi.race,
+            weight: petApi.weight,
+            dateOfBirth: date,
+            observation: observation,
+            castrated: petApi.castrated == true,
+            status: 'Aguardando agendamento',
+            appointmentDate: null,
+            appointmentTime: null,
+          };
+
+          this.updatePetStatus(pet);
+          list.push(pet);
+        }
+
+        this.pets = list;
+
+        if (this.pets.length > 0) {
+          this.selectPet(this.pets[0]);
+        }
+
+        this.changeDetector.detectChanges();
+      },
+      error: (error) => {
+        console.log('erro ao buscar pets', error);
+      },
+    });
+  }
 
   pets: Pet[] = [];
 
