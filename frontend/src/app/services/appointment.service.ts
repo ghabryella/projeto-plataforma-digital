@@ -36,7 +36,6 @@ export class AppointmentService {
     const body = {
       pet: {id: petId},
       scheduledAt: scheduledAt,
-      status: 'Agendado',
     };
     return this.http.post<AppointmentApi>(`${this.apiUrl}/appointments`, body);
   }

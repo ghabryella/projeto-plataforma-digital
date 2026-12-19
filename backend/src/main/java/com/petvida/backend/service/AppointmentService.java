@@ -23,6 +23,12 @@ public class AppointmentService {
     private final PetService petService;
 
     public Appointment createAppointment(UserAuth user, Appointment addAppointment) {
+        if (addAppointment.getPet() == null || addAppointment.getPet().getId() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Pet é obrigatório");
+        }
+        if (addAppointment.getScheduledAt() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Data e horário são obrigatórios");
+        }
         Pet appointed = petService.findById(addAppointment.getPet().getId());
         if (!appointed.getUser().getId().equals(user.id())) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Pet não pertence a este usuário");
@@ -37,6 +43,8 @@ public class AppointmentService {
 
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Horário já ocupado");
         }
+        addAppointment.setPet(appointed);
+        addAppointment.setStatus(Status.Agendado);
         addAppointment.setCreatedAt(LocalDateTime.now());
         addAppointment.setUpdatedAt(LocalDateTime.now());
         Appointment appointment = appointmentRepository.save(addAppointment);
