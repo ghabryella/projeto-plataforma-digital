@@ -1,6 +1,7 @@
 import { Component, ChangeDetectorRef, OnInit, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { PetApi, PetService } from '../../services/pet.service';
+import { AppointmentService } from '../../services/appointment.service';
 import { Toast } from '../../shared/toast/toast';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -31,7 +32,7 @@ interface Pet {
   templateUrl: './pets.html',
 })
 export class Pets implements OnInit {
-  constructor(private changeDetector: ChangeDetectorRef, private petService: PetService) {}
+  constructor(private changeDetector: ChangeDetectorRef, private petService: PetService, private appointmentService: AppointmentService) {}
 
   ngOnInit(): void {
     this.loadPets();
@@ -82,9 +83,40 @@ export class Pets implements OnInit {
         }
 
         this.changeDetector.detectChanges();
+        this.loadAppointments();
       },
       error: (error) => {
         console.log('erro ao buscar pets', error);
+      },
+    });
+  }
+
+  loadAppointments(): void {
+    this.appointmentService.getMyAppointments().subscribe({
+      next: (appointments) => {
+        for (let i = 0; i < this.pets.length; i++) {
+          const pet = this.pets[i];
+
+          for (let j = 0; j < appointments.length; j++) {
+            const appointment = appointments[j];
+
+            if (appointment != null && appointment.pet.id == pet.id && appointment.status != 'Cancelado') {
+              pet.appointmentDate = appointment.scheduledAt.split('T')[0];
+              pet.appointmentTime = appointment.scheduledAt.split('T')[1].substring(0, 5);
+            }
+          }
+
+          this.updatePetStatus(pet);
+        }
+
+        if (this.selectedPet) {
+          this.selectPet(this.selectedPet);
+        }
+
+        this.changeDetector.detectChanges();
+      },
+      error: (error) => {
+        console.log('erro ao buscar agendamentos', error);
       },
     });
   }
