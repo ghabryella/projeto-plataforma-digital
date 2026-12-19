@@ -1,3 +1,7 @@
+@if (registerToast()) {
+  <app-toast [message]="registerToast()" [type]="registerToastType" (dismissed)="dismissToast()" />
+}
+
 <main class="page">
 
   <section class="frame">
