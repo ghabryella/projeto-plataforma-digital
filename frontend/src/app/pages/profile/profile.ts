@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import {RouterLink} from '@angular/router';
 import {AuthService} from '../../services/auth.service';
@@ -18,7 +18,7 @@ interface ProfileData {
 }
 
 @Component({
-  imports: [FormsModule, CommonModule, RouterLink, RouterLinkActive],
+  imports: [ReactiveFormsModule, CommonModule, RouterLink, RouterLinkActive],
   selector: 'app-profile',
   styleUrl: './profile.css',
   templateUrl: './profile.html',
@@ -30,28 +30,29 @@ export class Profile {
     this.authService.logout();
   }
 
-  profile: ProfileData = this.createEmptyProfile();
+  profileForm = new FormGroup({
+    firstName: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
+    lastName: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
+    cpf: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
+    email: new FormControl('', {nonNullable: true, validators: [Validators.required, Validators.email]}),
+    phone: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
+    cep: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
+    street: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
+    number: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
+    complement: new FormControl('', {nonNullable: true}),
+  });
 
   savedProfile: ProfileData | null = null;
 
   profileSaved = false;
 
-  createEmptyProfile(): ProfileData {
-    return {
-      firstName: '',
-      lastName: '',
-      cpf: '',
-      email: '',
-      phone: '',
-      cep: '',
-      street: '',
-      number: '',
-      complement: '',
-    };
-  }
-
   saveProfile(): void {
-    this.savedProfile = { ...this.profile };
+    if (this.profileForm.invalid) {
+      this.profileForm.markAllAsTouched();
+      return;
+    }
+
+    this.savedProfile = this.profileForm.getRawValue();
     this.profileSaved = true;
   }
 }
