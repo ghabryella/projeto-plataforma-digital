@@ -33,6 +33,12 @@
   margin-bottom: 18px;
 }
 
+.field input:disabled {
+  background: var(--gray-disabled-background);
+  color: var(--color-gray-medium);
+  cursor: not-allowed;
+}
+
 .personal-data-row {
   display: flex;
   gap: 24px;

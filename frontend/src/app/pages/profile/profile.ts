@@ -62,9 +62,9 @@ export class Profile implements OnInit {
   }
 
   profileForm = new FormGroup({
-    firstName: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
-    lastName: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
-    cpf: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
+    firstName: new FormControl({value: '', disabled: true}, {nonNullable: true}),
+    lastName: new FormControl({value: '', disabled: true}, {nonNullable: true}),
+    cpf: new FormControl({value: '', disabled: true}, {nonNullable: true}),
     email: new FormControl('', {nonNullable: true, validators: [Validators.required, Validators.email]}),
     phone: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
     cep: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
