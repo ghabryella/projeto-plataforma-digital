@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import {RouterLink} from '@angular/router';
 import {AuthService} from '../../services/auth.service';
+import {UserService} from '../../services/user.service';
 import {RouterLinkActive} from '@angular/router';
 
 interface ProfileData {
@@ -23,8 +24,36 @@ interface ProfileData {
   styleUrl: './profile.css',
   templateUrl: './profile.html',
 })
-export class Profile {
-  constructor(private authService: AuthService) {}
+export class Profile implements OnInit {
+  constructor(private authService: AuthService, private userService: UserService) {}
+
+  ngOnInit(): void {
+    this.loadUser();
+  }
+
+  loadUser(): void {
+    this.userService.getUser().subscribe({
+      next: (user) => {
+        this.profileForm.patchValue({
+          firstName: user.name,
+          lastName: user.lastName,
+          cpf: user.cpf,
+          email: user.email,
+          phone: user.phone,
+          cep: user.cep,
+          street: user.road,
+          number: user.houseNumber,
+        });
+
+        if (user.complement != null) {
+          this.profileForm.patchValue({complement: user.complement});
+        }
+      },
+      error: (error) => {
+        console.log('erro ao carregar usuario', error);
+      },
+    });
+  }
 
   logout(): void {
     this.authService.logout();
