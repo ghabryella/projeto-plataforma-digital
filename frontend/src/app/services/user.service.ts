@@ -38,6 +38,10 @@ export class UserService {
     return this.http.get<UserData>(`${this.apiUrl}/user`);
   }
 
+  recovery(cpf: string, password: string): Observable<void> {
+    return this.http.put<void>(`${this.apiUrl}/user/recovery`, {cpf: cpf, password: password});
+  }
+
   editUser(data: EditUserData): Observable<EditUserData> {
     return this.http.put<EditUserData>(`${this.apiUrl}/user/edit`, data);
   }
