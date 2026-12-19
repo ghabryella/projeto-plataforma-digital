@@ -24,4 +24,6 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
 
     boolean existsByScheduledAtAndStatusNot(LocalDateTime scheduledAt, Status status);
 
+    List<Appointment> findByScheduledAtBetween(LocalDateTime start, LocalDateTime end);
+
 }

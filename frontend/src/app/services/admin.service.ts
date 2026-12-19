@@ -27,6 +27,10 @@ export class AdminService {
     return this.http.get<AdminAppointment[]>(`${this.apiUrl}/admin/appointments?date=` + date);
   }
 
+  getAppointmentsOfMonth(year: number, month: number): Observable<AdminAppointment[]> {
+    return this.http.get<AdminAppointment[]>(`${this.apiUrl}/admin/appointments/month?year=` + year + '&month=' + month);
+  }
+
   deleteAppointment(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/admin/appointments/` + id);
   }

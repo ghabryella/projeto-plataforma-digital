@@ -80,4 +80,13 @@ public class AppointmentService {
         }
         appointmentRepository.deleteById(id);
     }
+
+    public List<Appointment> listAppointmentsOfMonth(Integer year, Integer month) {
+        if (month < 1 || month > 12) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Mês inválido");
+        }
+        LocalDateTime start = LocalDate.of(year, month, 1).atStartOfDay();
+        LocalDateTime end = start.plusMonths(1).minusSeconds(1);
+        return appointmentRepository.findByScheduledAtBetween(start, end);
+    }
 }
