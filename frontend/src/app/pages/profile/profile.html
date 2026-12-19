@@ -22,7 +22,7 @@
         <p class="subtitle" style="margin-bottom: 40px">Visualize e edite suas informações pessoais.</p>
       </div>
 
-      <form (ngSubmit)="saveProfile()">
+      <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
 
         <section class="section-form">
 
@@ -35,8 +35,7 @@
                 type="text"
                 id="first-name"
                 name="firstName"
-                [(ngModel)]="profile.firstName"
-                (ngModelChange)="profileSaved = false"
+                formControlName="firstName"
                 placeholder="Nome"
                 required
               >
@@ -49,8 +48,7 @@
                 type="text"
                 id="last-name"
                 name="lastName"
-                [(ngModel)]="profile.lastName"
-                (ngModelChange)="profileSaved = false"
+                formControlName="lastName"
                 placeholder="Sobrenome"
                 required
               >
@@ -62,8 +60,7 @@
                 type="text"
                 id="cpf"
                 name="cpf"
-                [(ngModel)]="profile.cpf"
-                (ngModelChange)="profileSaved = false"
+                formControlName="cpf"
                 placeholder="000.000.000-00"
                 required
               >
@@ -77,8 +74,7 @@
                 type="email"
                 id="email"
                 name="email"
-                [(ngModel)]="profile.email"
-                (ngModelChange)="profileSaved = false"
+                formControlName="email"
                 placeholder="petvida@exemplo.com"
                 required
               >
@@ -91,8 +87,7 @@
                 type="tel"
                 id="phone"
                 name="phone"
-                [(ngModel)]="profile.phone"
-                (ngModelChange)="profileSaved = false"
+                formControlName="phone"
                 placeholder="(00) 00000-0000"
                 required
               >
@@ -117,8 +112,7 @@
                 type="text"
                 id="cep"
                 name="cep"
-                [(ngModel)]="profile.cep"
-                (ngModelChange)="profileSaved = false"
+                formControlName="cep"
                 placeholder="00000-000"
                 required
               >
@@ -132,8 +126,7 @@
                 type="text"
                 id="street"
                 name="street"
-                [(ngModel)]="profile.street"
-                (ngModelChange)="profileSaved = false"
+                formControlName="street"
                 placeholder="Rua"
                 required
               >
@@ -146,8 +139,7 @@
                 type="text"
                 id="number"
                 name="number"
-                [(ngModel)]="profile.number"
-                (ngModelChange)="profileSaved = false"
+                formControlName="number"
                 placeholder="123"
                 required
               >
@@ -163,8 +155,7 @@
                 type="text"
                 id="complement"
                 name="complement"
-                [(ngModel)]="profile.complement"
-                (ngModelChange)="profileSaved = false"
+                formControlName="complement"
                 placeholder="Apto, bloco, casa, etc. (opcional)"
               >
             </div>
