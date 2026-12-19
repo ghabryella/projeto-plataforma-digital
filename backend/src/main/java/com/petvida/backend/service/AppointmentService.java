@@ -25,7 +25,7 @@ public class AppointmentService {
     public Appointment createAppointment(UserAuth user, Appointment addAppointment) {
         Pet appointed = petService.findById(addAppointment.getPet().getId());
         if (!appointed.getUser().getId().equals(user.id())) {
-            throw new RuntimeException("Pet não pertence a este usuário");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Pet não pertence a este usuário");
         }
         if (Boolean.TRUE.equals(appointed.getCastrated())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Não é possível agendar: o pet já foi castrado");
@@ -54,10 +54,10 @@ public class AppointmentService {
     }
 
     public void deleteAppoitment(UserAuth user, Integer id) {
-        Appointment appointment = appointmentRepository.findById(id).orElseThrow(() -> new RuntimeException("Agendamento não encontrado"));
+        Appointment appointment = appointmentRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Agendamento não encontrado"));
         Pet pet = petService.findById(appointment.getPet().getId());
         if (!pet.getUser().getId().equals(user.id())) {
-            throw new RuntimeException("Pet não pertence a este usuário");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Pet não pertence a este usuário");
         }
         appointmentRepository.deleteById(id);
     }
