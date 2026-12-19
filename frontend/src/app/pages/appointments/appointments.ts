@@ -284,15 +284,31 @@ export class Appointments implements OnInit {
       return;
     }
 
-    this.selectedPet.status = 'Aguardando agendamento';
-    this.selectedPet.appointmentDate = null;
-    this.selectedPet.appointmentTime = null;
-    this.selectedDate = null;
-    this.selectedTime = null;
+    if (this.selectedPet.appointmentId == null) {
+      this.modalType = null;
+      return;
+    }
 
-    this.modalType = null;
-    this.showToast('Agendamento cancelado!');
+    const pet = this.selectedPet;
 
+    this.appointmentService.deleteAppointment(pet.appointmentId!).subscribe({
+      next: () => {
+        pet.status = 'Aguardando agendamento';
+        pet.appointmentId = null;
+        pet.appointmentDate = null;
+        pet.appointmentTime = null;
+        this.selectedDate = null;
+        this.selectedTime = null;
+
+        this.modalType = null;
+        this.showToast('Agendamento cancelado!');
+      },
+      error: (error: HttpErrorResponse) => {
+        this.modalType = null;
+        this.showError(error, 'Não foi possível cancelar o agendamento.');
+        this.changeDetector.detectChanges();
+      },
+    });
   }
 
   constructor(
