@@ -1,4 +1,6 @@
-import { Component, ChangeDetectorRef, OnInit } from '@angular/core';
+import { Component, ChangeDetectorRef, OnInit, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Toast } from '../../shared/toast/toast';
 import { PetService } from '../../services/pet.service';
 import { AppointmentService } from '../../services/appointment.service';
 import { CommonModule } from '@angular/common';
@@ -25,7 +27,7 @@ interface Pet {
 }
 
 @Component({
-  imports: [CommonModule, RouterLink, RouterLinkActive],
+  imports: [CommonModule, RouterLink, RouterLinkActive, Toast],
   selector: 'app-appointments',
   styleUrl: './appointments.css',
   templateUrl: './appointments.html',
@@ -230,14 +232,51 @@ export class Appointments implements OnInit {
       return;
     }
 
-    this.selectedPet.status = 'Agendado';
-    this.selectedPet.appointmentDate = this.selectedDate;
-    this.selectedPet.appointmentTime = this.selectedTime;
+    const pet = this.selectedPet;
+    const date = this.selectedDate;
+    const time = this.selectedTime;
+    const scheduledAt = date + 'T' + time + ':00';
 
-    this.modalType = null;
-    this.showToast('Sucesso!');
+    this.appointmentService.createAppointment(pet.id, scheduledAt).subscribe({
+      next: (response) => {
+        pet.status = 'Agendado';
+        pet.appointmentId = response.id;
+        pet.appointmentDate = date;
+        pet.appointmentTime = time;
 
-    console.log('Toast exibido:', this.toastMessage);
+        this.modalType = null;
+        this.showToast('Sucesso!');
+
+        console.log('Toast exibido:', this.toastMessage);
+      },
+      error: (error: HttpErrorResponse) => {
+        this.modalType = null;
+        this.showError(error, 'Não foi possível agendar.');
+        this.changeDetector.detectChanges();
+      },
+    });
+  }
+
+  errorToast = signal('');
+  private errorTimer?: ReturnType<typeof setTimeout>;
+
+  showError(error: HttpErrorResponse, defaultMessage: string): void {
+    let message = defaultMessage;
+    if (error.error && error.error.message) {
+      message = error.error.message;
+    }
+    if (error.status == 0 || error.status >= 500) {
+      message = 'Erro no servidor. Tente novamente mais tarde.';
+    }
+    this.errorToast.set(message);
+
+    clearTimeout(this.errorTimer);
+    this.errorTimer = setTimeout(() => this.errorToast.set(''), 5000);
+  }
+
+  closeErrorToast(): void {
+    clearTimeout(this.errorTimer);
+    this.errorToast.set('');
   }
 
   cancelAppointment(): void {
