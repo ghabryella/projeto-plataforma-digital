@@ -1,3 +1,7 @@
+@if (profileToast()) {
+  <app-toast [message]="profileToast()" [type]="profileToastType" (dismissed)="dismissToast()" />
+}
+
 <header class="header">
   <a class="brand" routerLink="/" aria-label="PetVida - Profile">
     <img class="logo-image-header" src="/images/home/petvida_logo.svg" alt="PetVida">

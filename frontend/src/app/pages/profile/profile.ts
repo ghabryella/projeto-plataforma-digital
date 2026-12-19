@@ -1,9 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
+import {HttpErrorResponse} from '@angular/common/http';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import {RouterLink} from '@angular/router';
 import {AuthService} from '../../services/auth.service';
-import {UserService} from '../../services/user.service';
+import {EditUserData, UserService} from '../../services/user.service';
+import {Toast, ToastType} from '../../shared/toast/toast';
 import {RouterLinkActive} from '@angular/router';
 
 interface ProfileData {
@@ -19,7 +21,7 @@ interface ProfileData {
 }
 
 @Component({
-  imports: [ReactiveFormsModule, CommonModule, RouterLink, RouterLinkActive],
+  imports: [ReactiveFormsModule, CommonModule, RouterLink, RouterLinkActive, Toast],
   selector: 'app-profile',
   styleUrl: './profile.css',
   templateUrl: './profile.html',
@@ -75,13 +77,56 @@ export class Profile implements OnInit {
 
   profileSaved = false;
 
+  profileToast = signal('');
+  profileToastType: ToastType = 'error';
+  private toastTimeout: ReturnType<typeof setTimeout> | undefined;
+
   saveProfile(): void {
     if (this.profileForm.invalid) {
       this.profileForm.markAllAsTouched();
+      this.showToast('Preencha os campos obrigatórios.', 'warning');
       return;
     }
 
-    this.savedProfile = this.profileForm.getRawValue();
-    this.profileSaved = true;
+    const formData = this.profileForm.getRawValue();
+
+    const editData: EditUserData = {
+      phone: formData.phone,
+      email: formData.email,
+      cep: formData.cep,
+      road: formData.street,
+      houseNumber: formData.number,
+      complement: formData.complement,
+    };
+
+    this.userService.editUser(editData).subscribe({
+      next: () => {
+        this.savedProfile = formData;
+        this.profileSaved = true;
+        this.showToast('Perfil atualizado com sucesso.', 'success');
+      },
+      error: (error: HttpErrorResponse) => {
+        let message = 'Não foi possível salvar. Verifique os dados.';
+        if (error.error && error.error.message) {
+          message = error.error.message;
+        }
+        if (error.status == 0 || error.status >= 500) {
+          message = 'Erro no servidor. Tente novamente mais tarde.';
+        }
+        this.showToast(message, 'error');
+      },
+    });
+  }
+
+  showToast(message: string, type: ToastType): void {
+    this.profileToastType = type;
+    this.profileToast.set(message);
+    clearTimeout(this.toastTimeout);
+    this.toastTimeout = setTimeout(() => this.profileToast.set(''), 5000);
+  }
+
+  dismissToast(): void {
+    clearTimeout(this.toastTimeout);
+    this.profileToast.set('');
   }
 }
