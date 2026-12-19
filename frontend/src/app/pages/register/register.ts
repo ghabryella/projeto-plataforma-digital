@@ -57,26 +57,29 @@ export class Register {
     this.registerToast.set('');
     clearTimeout(this.toastTimeout);
     const formData = this.registerForm.getRawValue();
+    const cpf = formData.cpf.replace(/\D/g, '');
+    const phone = formData.phone.replace(/\D/g, '');
+    const cep = formData.cep.replace(/\D/g, '');
+    const cadunico = formData.cadunico.replace(/\D/g, '');
     const registerData: RegisterData = {
-      cpf: formData.cpf,
-      phone: formData.phone,
+      cpf: cpf,
+      phone: phone,
       name: formData.name,
       lastName: formData.lastName,
       email: formData.email,
-      cep: formData.cep,
+      cep: cep,
       road: formData.road,
       houseNumber: formData.houseNumber,
       complement: formData.complement,
       passwordHash: formData.password,
-      cadunico: formData.cadunico,
+      cadunico: cadunico,
     };
 
     this.loginService.register(registerData).subscribe({
       next: () => {
         this.showToast('Conta criada com sucesso.', 'success');
 
-        // depois de criar a conta ja faz o login
-        this.loginService.login({cpf: formData.cpf, password: formData.password}).subscribe({
+        this.loginService.login({cpf: cpf, password: formData.password}).subscribe({
           next: (response) => {
             this.authService.setToken(response.token);
             this.router.navigate(['/appointments']);
