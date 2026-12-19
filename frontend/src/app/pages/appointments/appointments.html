@@ -224,7 +224,7 @@
                     type="button"
                     *ngFor="let time of availableTimes"
                     [class.selected]="selectedTime === time"
-                    [disabled]="isReadOnly"
+                    [disabled]="isReadOnly || isFilled(time)"
                     (click)="selectTime(time)">
                     {{ time }}
                   </button>
