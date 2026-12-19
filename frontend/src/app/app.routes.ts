@@ -7,6 +7,7 @@ import {ConfirmPassword} from './pages/forgot-password/confirm-password/confirm-
 import {Pets} from './pages/pets/pets';
 import {Profile} from './pages/profile/profile';
 import {Appointments} from './pages/appointments/appointments';
+import {NotFound} from './pages/not-found/not-found';
 import {loggedInRedirectGuard} from './services/logged-in-redirect.guard';
 import {authGuard} from './services/auth.guard';
 
@@ -49,5 +50,9 @@ export const routes: Routes = [
     path: 'appointments',
     component: Appointments,
     canActivate: [authGuard],
+  },
+  {
+    path: '**',
+    component: NotFound,
   }
 ];
