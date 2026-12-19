@@ -334,6 +334,13 @@ export class Pets implements OnInit {
       return;
     }
 
+    if (savedPet.weight != null && savedPet.weight <= 0) {
+      this.errorToast.set('Peso deve ser maior que zero.');
+      clearTimeout(this.errorTimer);
+      this.errorTimer = setTimeout(() => this.errorToast.set(''), 5000);
+      return;
+    }
+
     this.updatePetStatus(savedPet);
 
     const parts = savedPet.dateOfBirth.split('/');
