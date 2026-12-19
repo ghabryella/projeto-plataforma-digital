@@ -91,9 +91,9 @@ export class Profile implements OnInit {
     const formData = this.profileForm.getRawValue();
 
     const editData: EditUserData = {
-      phone: formData.phone,
+      phone: formData.phone.replace(/\D/g, ''),
       email: formData.email,
-      cep: formData.cep,
+      cep: formData.cep.replace(/\D/g, ''),
       road: formData.street,
       houseNumber: formData.number,
       complement: formData.complement,
