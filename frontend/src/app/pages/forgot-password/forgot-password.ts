@@ -1,7 +1,8 @@
-import {Component, ChangeDetectorRef, signal} from '@angular/core';
+import {Component, ChangeDetectorRef, OnInit, signal} from '@angular/core';
 import {Router, RouterLink, RouterLinkActive} from '@angular/router';
 import {FormsModule} from '@angular/forms';
 import {Toast, ToastType} from '../../shared/toast/toast';
+import {AuthService} from '../../services/auth.service';
 
 @Component({
   imports: [RouterLink, RouterLinkActive, FormsModule, Toast],
@@ -9,14 +10,20 @@ import {Toast, ToastType} from '../../shared/toast/toast';
   styleUrl: './forgot-password.css',
   templateUrl: './forgot-password.html',
 })
-export class ForgotPassword {
+export class ForgotPassword implements OnInit {
   cpf = '';
   verificationCode = '';
   forgotToast = signal('');
   forgotToastType: ToastType = 'error';
   private toastTimeout: ReturnType<typeof setTimeout> | undefined;
 
-  constructor(private changeDetector: ChangeDetectorRef, private router: Router) {}
+  constructor(private changeDetector: ChangeDetectorRef, private router: Router, private authService: AuthService) {}
+
+  ngOnInit(): void {
+    if (this.authService.isLoggedIn()) {
+      this.router.navigate(['/confirm-password']);
+    }
+  }
 
   sendCode(): void {
     if (this.cpf.trim() == '') {

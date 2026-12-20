@@ -1,17 +1,18 @@
-import {Component, signal} from '@angular/core';
-import {Router} from '@angular/router';
+import {Component, OnInit, signal} from '@angular/core';
+import {Router, RouterLink} from '@angular/router';
+import {AuthService} from '../../../services/auth.service';
 import {FormsModule} from '@angular/forms';
 import {HttpErrorResponse} from '@angular/common/http';
 import {UserService} from '../../../services/user.service';
 import {Toast, ToastType} from '../../../shared/toast/toast';
 
 @Component({
-  imports: [FormsModule, Toast],
+  imports: [FormsModule, Toast, RouterLink],
   selector: 'app-confirm-password',
   styleUrl: './confirm-password.css',
   templateUrl: './confirm-password.html',
 })
-export class ConfirmPassword {
+export class ConfirmPassword implements OnInit {
   showPassword = false;
   showConfirmPassword = false;
   newPassword = '';
@@ -20,7 +21,24 @@ export class ConfirmPassword {
   confirmToastType: ToastType = 'error';
   private toastTimeout: ReturnType<typeof setTimeout> | undefined;
 
-  constructor(private userService: UserService, private router: Router) {}
+  isLoggedIn = false;
+
+  constructor(private userService: UserService, private router: Router, private authService: AuthService) {}
+
+  ngOnInit(): void {
+    this.isLoggedIn = this.authService.isLoggedIn();
+
+    if (this.isLoggedIn) {
+      this.userService.getUser().subscribe({
+        next: (user) => {
+          localStorage.setItem('recoveryCpf', user.cpf);
+        },
+        error: () => {
+          this.showToast('Não foi possível carregar seus dados.', 'error');
+        },
+      });
+    }
+  }
 
   togglePassword(): void {
     this.showPassword = !this.showPassword;
@@ -51,6 +69,7 @@ export class ConfirmPassword {
     this.userService.recovery(cpf, this.newPassword).subscribe({
       next: () => {
         localStorage.removeItem('recoveryCpf');
+        this.authService.logout();
         this.showToast('Senha alterada com sucesso.', 'success');
 
         setTimeout(() => {
