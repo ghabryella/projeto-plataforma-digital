@@ -1,7 +1,12 @@
-import {Component} from '@angular/core';
+import {Component, signal} from '@angular/core';
+import {Router} from '@angular/router';
+import {FormsModule} from '@angular/forms';
+import {HttpErrorResponse} from '@angular/common/http';
+import {UserService} from '../../../services/user.service';
+import {Toast, ToastType} from '../../../shared/toast/toast';
 
 @Component({
-  imports: [],
+  imports: [FormsModule, Toast],
   selector: 'app-confirm-password',
   styleUrl: './confirm-password.css',
   templateUrl: './confirm-password.html',
@@ -9,6 +14,13 @@ import {Component} from '@angular/core';
 export class ConfirmPassword {
   showPassword = false;
   showConfirmPassword = false;
+  newPassword = '';
+  confirmPassword = '';
+  confirmToast = signal('');
+  confirmToastType: ToastType = 'error';
+  private toastTimeout: ReturnType<typeof setTimeout> | undefined;
+
+  constructor(private userService: UserService, private router: Router) {}
 
   togglePassword(): void {
     this.showPassword = !this.showPassword;
@@ -16,5 +28,54 @@ export class ConfirmPassword {
 
   toggleConfirmPassword(): void {
     this.showConfirmPassword = !this.showConfirmPassword;
+  }
+
+  resetPassword(): void {
+    const cpf = localStorage.getItem('recoveryCpf');
+
+    if (cpf == null || cpf == '') {
+      this.router.navigate(['/forgot-password']);
+      return;
+    }
+
+    if (this.newPassword == '' || this.confirmPassword == '') {
+      this.showToast('Preencha os dois campos de senha.', 'warning');
+      return;
+    }
+
+    if (this.newPassword != this.confirmPassword) {
+      this.showToast('As senhas não são iguais.', 'warning');
+      return;
+    }
+
+    this.userService.recovery(cpf, this.newPassword).subscribe({
+      next: () => {
+        localStorage.removeItem('recoveryCpf');
+        this.showToast('Senha alterada com sucesso.', 'success');
+
+        setTimeout(() => {
+          this.router.navigate(['/login']);
+        }, 1500);
+      },
+      error: (error: HttpErrorResponse) => {
+        if (error.status >= 400 && error.status < 500) {
+          this.showToast(error.error?.message || 'Não foi possível alterar a senha.', 'warning');
+        } else {
+          this.showToast('Não foi possível alterar a senha. Confira o CPF e tente de novo.', 'error');
+        }
+      },
+    });
+  }
+
+  showToast(message: string, type: ToastType): void {
+    this.confirmToastType = type;
+    this.confirmToast.set(message);
+    clearTimeout(this.toastTimeout);
+    this.toastTimeout = setTimeout(() => this.confirmToast.set(''), 5000);
+  }
+
+  dismissToast(): void {
+    clearTimeout(this.toastTimeout);
+    this.confirmToast.set('');
   }
 }

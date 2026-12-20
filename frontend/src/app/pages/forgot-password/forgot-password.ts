@@ -1,24 +1,57 @@
-import {Component, ChangeDetectorRef} from '@angular/core';
-import {RouterLink, RouterLinkActive} from '@angular/router';
+import {Component, ChangeDetectorRef, signal} from '@angular/core';
+import {Router, RouterLink, RouterLinkActive} from '@angular/router';
 import {FormsModule} from '@angular/forms';
+import {Toast, ToastType} from '../../shared/toast/toast';
 
 @Component({
-  imports: [RouterLink, RouterLinkActive, FormsModule],
+  imports: [RouterLink, RouterLinkActive, FormsModule, Toast],
   selector: 'app-forgot-password',
   styleUrl: './forgot-password.css',
   templateUrl: './forgot-password.html',
 })
 export class ForgotPassword {
+  cpf = '';
   verificationCode = '';
+  forgotToast = signal('');
+  forgotToastType: ToastType = 'error';
+  private toastTimeout: ReturnType<typeof setTimeout> | undefined;
 
-  constructor(private changeDetector: ChangeDetectorRef) {}
+  constructor(private changeDetector: ChangeDetectorRef, private router: Router) {}
 
   sendCode(): void {
+    if (this.cpf.trim() == '') {
+      this.showToast('Digite o CPF primeiro.', 'warning');
+      return;
+    }
+
     this.verificationCode = '';
+    this.showToast('Código enviado para o telefone cadastrado.', 'success');
 
     setTimeout(() => {
       this.verificationCode = '1234';
       this.changeDetector.detectChanges();
     }, 2000);
+  }
+
+  goToConfirmPassword(): void {
+    if (this.cpf.trim() == '' || this.verificationCode.trim() == '') {
+      this.showToast('Preencha o CPF e o código.', 'warning');
+      return;
+    }
+
+    localStorage.setItem('recoveryCpf', this.cpf.trim());
+    this.router.navigate(['/confirm-password']);
+  }
+
+  showToast(message: string, type: ToastType): void {
+    this.forgotToastType = type;
+    this.forgotToast.set(message);
+    clearTimeout(this.toastTimeout);
+    this.toastTimeout = setTimeout(() => this.forgotToast.set(''), 5000);
+  }
+
+  dismissToast(): void {
+    clearTimeout(this.toastTimeout);
+    this.forgotToast.set('');
   }
 }
