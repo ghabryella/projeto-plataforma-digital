@@ -1,4 +1,6 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
+import { Component, ChangeDetectorRef, OnInit } from '@angular/core';
+import { PetService } from '../../services/pet.service';
+import { AppointmentService } from '../../services/appointment.service';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
@@ -19,6 +21,7 @@ interface Pet {
   appointmentTime: string | null;
   castrationDate: string | null;
   castrationLocation: string | null;
+  appointmentId: number | null;
 }
 
 @Component({
@@ -27,105 +30,8 @@ interface Pet {
   styleUrl: './appointments.css',
   templateUrl: './appointments.html',
 })
-export class Appointments {
-  pets: Pet[] = [
-    {
-      id: 1,
-      name: 'Mel',
-      specie: 'Cachorro',
-      gender: 'Fêmea',
-      race: 'Labrador',
-      weight: 12,
-      dateOfBirth: '2023-05-10',
-      observation: '',
-      castrated: false,
-      status: 'Agendado',
-      appointmentDate: '2026-12-20',
-      appointmentTime: '09:00',
-      castrationDate: null,
-      castrationLocation: null,
-    },
-    {
-      id: 2,
-      name: 'Thor',
-      specie: 'Cachorro',
-      gender: 'Macho',
-      race: 'Golden Retriever',
-      weight: 20,
-      dateOfBirth: '2022-03-15',
-      observation: '',
-      castrated: false,
-      status: 'Aguardando agendamento',
-      appointmentDate: null,
-      appointmentTime: null,
-      castrationDate: null,
-      castrationLocation: null,
-    },
-    {
-      id: 3,
-      name: 'Bob',
-      specie: 'Cachorro',
-      gender: 'Macho',
-      race: 'Poodle',
-      weight: 8,
-      dateOfBirth: '2021-06-20',
-      observation: '',
-      castrated: true,
-      status: 'Castrado',
-      appointmentDate: null,
-      appointmentTime: '16:00',
-      castrationDate: '2025-10-15',
-      castrationLocation: 'Clínica PetVida | Av. das Flores, 123 - Centro',
-    },
-    {
-      id: 4,
-      name: 'Luna',
-      specie: 'Gato',
-      gender: 'Fêmea',
-      race: 'Siamês',
-      weight: 4,
-      dateOfBirth: '2021-08-12',
-      observation: '',
-      castrated: false,
-      status: 'Agendado',
-      appointmentDate: '2026-12-22',
-      appointmentTime: '10:00',
-      castrationDate: null,
-      castrationLocation: null,
-    },
-    {
-      id: 5,
-      name: 'Mimi',
-      specie: 'Gato',
-      gender: 'Fêmea',
-      race: 'Persa',
-      weight: 3,
-      dateOfBirth: '2024-01-18',
-      observation: '',
-      castrated: false,
-      status: 'Aguardando agendamento',
-      appointmentDate: null,
-      appointmentTime: null,
-      castrationDate: null,
-      castrationLocation: null,
-    },
-    {
-      id: 6,
-      name: 'Simba',
-      specie: 'Gato',
-      gender: 'Macho',
-      race: 'Angorá',
-      weight: 5,
-      dateOfBirth: '2022-11-05',
-      observation: '',
-      castrated: true,
-      status: 'Castrado',
-      appointmentDate: null,
-      appointmentTime: '11:00',
-      castrationDate: '2025-10-09',
-      castrationLocation: 'Clínica PetVida | Av. das Flores, 123 - Centro',
-    },
-  ];
+export class Appointments implements OnInit {
+  pets: Pet[] = [];
 
   selectedPet: Pet | null = null;
 
@@ -318,7 +224,82 @@ export class Appointments {
 
   }
 
-  constructor(private changeDetector: ChangeDetectorRef) {}
+  constructor(
+    private changeDetector: ChangeDetectorRef,
+    private petService: PetService,
+    private appointmentService: AppointmentService,
+  ) {}
+
+  ngOnInit(): void {
+    this.loadData();
+  }
+
+  loadData(): void {
+    this.petService.getPets().subscribe({
+      next: (petsApi) => {
+        this.appointmentService.getMyAppointments().subscribe({
+          next: (appointments) => {
+            const list: Pet[] = [];
+
+            for (let i = 0; i < petsApi.length; i++) {
+              const petApi = petsApi[i];
+
+              let appointment = null;
+              for (let j = 0; j < appointments.length; j++) {
+                if (appointments[j] != null && appointments[j].pet.id == petApi.id) {
+                  appointment = appointments[j];
+                }
+              }
+
+              const pet: Pet = {
+                id: petApi.id!,
+                name: petApi.name,
+                specie: petApi.specie,
+                gender: petApi.gender,
+                race: petApi.race,
+                weight: petApi.weight,
+                dateOfBirth: petApi.dateOfBirth,
+                observation: petApi.observation || '',
+                castrated: petApi.castrated == true,
+                status: 'Aguardando agendamento',
+                appointmentDate: null,
+                appointmentTime: null,
+                castrationDate: null,
+                castrationLocation: null,
+                appointmentId: null,
+              };
+
+              if (pet.castrated) {
+                pet.status = 'Castrado';
+
+                if (appointment != null) {
+                  pet.castrationDate = appointment.scheduledAt.split('T')[0];
+                  pet.appointmentTime = appointment.scheduledAt.split('T')[1].substring(0, 5);
+                  pet.castrationLocation = 'Clínica PetVida | Av. das Flores, 123 - Centro';
+                }
+              } else if (appointment != null && appointment.status != 'Cancelado') {
+                pet.status = 'Agendado';
+                pet.appointmentId = appointment.id;
+                pet.appointmentDate = appointment.scheduledAt.split('T')[0];
+                pet.appointmentTime = appointment.scheduledAt.split('T')[1].substring(0, 5);
+              }
+
+              list.push(pet);
+            }
+
+            this.pets = list;
+            this.changeDetector.detectChanges();
+          },
+          error: (error) => {
+            console.log('erro ao buscar agendamentos', error);
+          },
+        });
+      },
+      error: (error) => {
+        console.log('erro ao buscar pets', error);
+      },
+    });
+  }
 
   toastMessage = '';
 
