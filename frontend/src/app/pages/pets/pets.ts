@@ -1,5 +1,7 @@
-import { Component, ChangeDetectorRef, OnInit } from '@angular/core';
-import { PetService } from '../../services/pet.service';
+import { Component, ChangeDetectorRef, OnInit, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { PetApi, PetService } from '../../services/pet.service';
+import { Toast } from '../../shared/toast/toast';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -23,7 +25,7 @@ interface Pet {
 }
 
 @Component({
-  imports: [CommonModule, FormsModule, RouterLink, RouterLinkActive],
+  imports: [CommonModule, FormsModule, RouterLink, RouterLinkActive, Toast],
   selector: 'app-pets',
   styleUrl: './pets.css',
   templateUrl: './pets.html',
@@ -97,6 +99,9 @@ export class Pets implements OnInit {
   toastMessage = '';
 
   private toastTimer?: ReturnType<typeof setTimeout>;
+
+  errorToast = signal('');
+  private errorTimer?: ReturnType<typeof setTimeout>;
 
   createEmptyPet(): Pet {
     return {
@@ -278,20 +283,70 @@ export class Pets implements OnInit {
 
     this.updatePetStatus(savedPet);
 
-    if (this.selectedPet) {
-      const index = this.pets.indexOf(this.selectedPet);
+    const parts = savedPet.dateOfBirth.split('/');
+    const dateApi = parts[2] + '-' + parts[1] + '-' + parts[0];
 
-      if (index !== -1) {
-        this.pets[index] = savedPet;
-      }
+    const petApi: PetApi = {
+      name: savedPet.name,
+      specie: savedPet.specie,
+      gender: savedPet.gender,
+      race: savedPet.race,
+      weight: savedPet.weight,
+      dateOfBirth: dateApi,
+      observation: savedPet.observation,
+      castrated: savedPet.castrated,
+    };
 
-      this.selectedPet = savedPet;
-      this.showToast('Sucesso!');
+    if (this.selectedPet && this.selectedPet.id) {
+      const oldPet = this.selectedPet;
+
+      this.petService.updatePet(this.selectedPet.id, petApi).subscribe({
+        next: () => {
+          const index = this.pets.indexOf(oldPet);
+
+          if (index !== -1) {
+            this.pets[index] = savedPet;
+          }
+
+          this.selectedPet = savedPet;
+          this.showToast('Sucesso!');
+        },
+        error: (error: HttpErrorResponse) => {
+          this.showError(error);
+        },
+      });
     } else {
-      this.pets.push(savedPet);
-      this.selectedPet = savedPet;
-      this.showToast('Sucesso!');
+      this.petService.createPet(petApi).subscribe({
+        next: (response) => {
+          savedPet.id = response.id;
+          this.pets.push(savedPet);
+          this.selectedPet = savedPet;
+          this.showToast('Sucesso!');
+        },
+        error: (error: HttpErrorResponse) => {
+          this.showError(error);
+        },
+      });
     }
+  }
+
+  showError(error: HttpErrorResponse): void {
+    let message = 'Não foi possível salvar o pet.';
+    if (error.error && error.error.message) {
+      message = error.error.message;
+    }
+    if (error.status == 0 || error.status >= 500) {
+      message = 'Erro no servidor. Tente novamente mais tarde.';
+    }
+    this.errorToast.set(message);
+
+    clearTimeout(this.errorTimer);
+    this.errorTimer = setTimeout(() => this.errorToast.set(''), 5000);
+  }
+
+  closeErrorToast(): void {
+    clearTimeout(this.errorTimer);
+    this.errorToast.set('');
   }
 
   showToast(message: string): void {
