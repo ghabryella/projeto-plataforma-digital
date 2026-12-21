@@ -38,6 +38,7 @@ export class Appointments implements OnInit {
   selectPet(pet: Pet): void {
     this.selectedPet = pet;
     this.modalType = null;
+    this.filledTimes = [];
 
     const date = pet.appointmentDate || pet.castrationDate;
 
@@ -141,6 +142,37 @@ export class Appointments implements OnInit {
 
     this.selectedDate = this.formatDate(date);
     this.selectedTime = null;
+    this.loadFilledTimes(this.selectedDate);
+  }
+
+  filledTimes: string[] = [];
+
+  loadFilledTimes(date: string): void {
+    this.filledTimes = [];
+
+    this.appointmentService.getFilledTimes(date).subscribe({
+      next: (list) => {
+        const times: string[] = [];
+
+        for (let i = 0; i < list.length; i++) {
+          const time = list[i].scheduledAt.split('T')[1].substring(0, 5);
+          times.push(time);
+        }
+
+        this.filledTimes = times;
+        this.changeDetector.detectChanges();
+      },
+      error: (error) => {
+        console.log('erro ao buscar horarios ocupados', error);
+      },
+    });
+  }
+
+  isFilled(time: string): boolean {
+    if (this.filledTimes.indexOf(time) != -1) {
+      return true;
+    }
+    return false;
   }
 
   selectTime(time: string): void {
