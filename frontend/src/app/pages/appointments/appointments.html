@@ -1,3 +1,7 @@
+@if (errorToast()) {
+  <app-toast [message]="errorToast()" type="error" (dismissed)="closeErrorToast()" />
+}
+
 <header class="header">
   <a routerLink="/" class="brand">
     <img class="logo-image-header" src="/images/home/petvida_logo.svg" alt="">
