@@ -3,6 +3,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Toast } from '../../shared/toast/toast';
 import { PetService } from '../../services/pet.service';
 import { AppointmentService } from '../../services/appointment.service';
+import { AuthService } from '../../services/auth.service';
+import { AdminAppointment, AdminService } from '../../services/admin.service';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
@@ -138,6 +140,12 @@ export class Appointments implements OnInit {
   }
 
   selectCalendarDate(date: Date): void {
+    if (this.isAdmin) {
+      this.selectedDate = this.formatDate(date);
+      this.loadAdminDay();
+      return;
+    }
+
     if (!this.isAvailableDate(date)) {
       return;
     }
@@ -280,6 +288,11 @@ export class Appointments implements OnInit {
   }
 
   cancelAppointment(): void {
+    if (this.isAdmin) {
+      this.cancelAdminAppointment();
+      return;
+    }
+
     if (!this.selectedPet || this.selectedPet.status !== 'Agendado') {
       return;
     }
@@ -315,10 +328,76 @@ export class Appointments implements OnInit {
     private changeDetector: ChangeDetectorRef,
     private petService: PetService,
     private appointmentService: AppointmentService,
+    private authService: AuthService,
+    private adminService: AdminService,
   ) {}
 
+  isAdmin = false;
+  adminAppointments: AdminAppointment[] = [];
+  selectedAdminAppointment: AdminAppointment | null = null;
+
   ngOnInit(): void {
-    this.loadData();
+    this.isAdmin = this.authService.isAdmin();
+
+    if (this.isAdmin) {
+      this.selectedDate = this.formatDate(new Date());
+      this.loadAdminDay();
+    } else {
+      this.loadData();
+    }
+  }
+
+  loadAdminDay(): void {
+    if (this.selectedDate == null) {
+      return;
+    }
+
+    this.adminService.getAppointmentsOfDay(this.selectedDate).subscribe({
+      next: (list) => {
+        list.sort((a, b) => {
+          if (a.scheduledAt < b.scheduledAt) {
+            return -1;
+          }
+          return 1;
+        });
+
+        this.adminAppointments = list;
+        this.changeDetector.detectChanges();
+      },
+      error: (error: HttpErrorResponse) => {
+        this.showError(error, 'Não foi possível carregar os agendamentos do dia.');
+      },
+    });
+  }
+
+  getTime(scheduledAt: string): string {
+    return scheduledAt.split('T')[1].substring(0, 5);
+  }
+
+  openAdminCancel(appointment: AdminAppointment): void {
+    this.selectedAdminAppointment = appointment;
+    this.modalType = 'cancel';
+  }
+
+  cancelAdminAppointment(): void {
+    if (this.selectedAdminAppointment == null) {
+      this.modalType = null;
+      return;
+    }
+
+    this.adminService.deleteAppointment(this.selectedAdminAppointment.id).subscribe({
+      next: () => {
+        this.selectedAdminAppointment = null;
+        this.modalType = null;
+        this.showToast('Agendamento cancelado!');
+        this.loadAdminDay();
+      },
+      error: (error: HttpErrorResponse) => {
+        this.modalType = null;
+        this.showError(error, 'Não foi possível cancelar o agendamento.');
+        this.changeDetector.detectChanges();
+      },
+    });
   }
 
   loadData(): void {
