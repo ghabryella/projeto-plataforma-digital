@@ -80,6 +80,26 @@ public class PetService {
         return petRepository.findPetByUserId(userId);
     }
 
+
+
+
+    public List<Pet> getAllPets() {
+        return petRepository.findAll();
+    }
+
+    public Pet upgradePetAdmin(Pet pet, Integer id) {
+        Pet existingPet = petRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pet não encontrado"));
+
+        existingPet.setName(pet.getName());
+        existingPet.setSpecie(pet.getSpecie());
+        existingPet.setGender(pet.getGender());
+        existingPet.setRace(pet.getRace());
+        existingPet.setWeight(pet.getWeight());
+        existingPet.setDateOfBirth(pet.getDateOfBirth());
+        existingPet.setObservation(pet.getObservation());
+        existingPet.setCastrated(pet.getCastrated());
+        existingPet.setUpdatedAt(LocalDateTime.now());
+
+        return petRepository.save(existingPet);
+    }
 }
-
-

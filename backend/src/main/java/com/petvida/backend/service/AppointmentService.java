@@ -61,4 +61,15 @@ public class AppointmentService {
         }
         appointmentRepository.deleteById(id);
     }
+
+    public List<Appointment> listAppointmentsOfDay(LocalDate date) {
+        return appointmentRepository.findAppointmentByDate(date);
+    }
+
+    public void deleteAppointmentAdmin(Integer id) {
+        if (!appointmentRepository.existsById(id)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Agendamento não encontrado");
+        }
+        appointmentRepository.deleteById(id);
+    }
 }
