@@ -1,6 +1,7 @@
 package com.petvida.backend.model;
 
 import com.petvida.backend.model.enums.Role;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -31,6 +32,7 @@ public class User {
     private String road;
     private String houseNumber;
     private String complement;
+    @JsonIgnore
     private String passwordHash;
     private String cadunico;
 
