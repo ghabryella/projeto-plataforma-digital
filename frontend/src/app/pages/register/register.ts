@@ -87,13 +87,14 @@ export class Register {
         });
       },
       error: (error: HttpErrorResponse) => {
-        if (error.status === 409) {
-          this.showToast('Este CPF já está cadastrado.', 'error');
-        } else if (error.status >= 400 && error.status < 500) {
-          this.showToast(error.error?.message || 'Não foi possível criar a conta. Verifique os dados.', 'warning');
-        } else {
-          this.showToast('Erro no servidor. Tente novamente mais tarde.', 'error');
+        let message = 'Não foi possível criar a conta. Verifique os dados.';
+        if (error.error && error.error.message) {
+          message = error.error.message;
         }
+        if (error.status == 0 || error.status >= 500) {
+          message = 'Erro no servidor. Tente novamente mais tarde.';
+        }
+        this.showToast(message, 'error');
       },
     });
   }

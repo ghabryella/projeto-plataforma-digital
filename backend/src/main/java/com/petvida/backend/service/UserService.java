@@ -42,6 +42,18 @@ public class UserService {
         return userRepository.existsByCpf(cpf);
     }
 
+    public boolean existsByEmail(String email) {
+        return userRepository.existsByEmail(email);
+    }
+
+    public boolean existsByPhone(String phone) {
+        return userRepository.existsByPhone(phone);
+    }
+
+    public boolean existsByCadunico(String cadunico) {
+        return userRepository.existsByCadunico(cadunico);
+    }
+
     public Optional<User> findByCpf(@NotBlank String cpf) {
         return userRepository.findByCpf(cpf);
     }

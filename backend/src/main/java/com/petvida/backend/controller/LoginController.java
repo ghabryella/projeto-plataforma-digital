@@ -27,6 +27,15 @@ public class LoginController {
         if (userService.existsByCpf(req.getCpf())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "CPF já cadastrado");
         }
+        if (userService.existsByEmail(req.getEmail())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "E-mail já cadastrado");
+        }
+        if (userService.existsByPhone(req.getPhone())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Telefone já cadastrado");
+        }
+        if (userService.existsByCadunico(req.getCadunico())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "NIS / CadÚnico já cadastrado");
+        }
         req.setPasswordHash(encoder.encode(req.getPasswordHash()));
         userService.register(req);
     }
