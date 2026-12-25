@@ -26,6 +26,7 @@ public class PetService {
     }
 
     public Pet createPet(Pet petAdd, UserAuth user) {
+        checkPet(petAdd);
         User userPet = userService.findById(user.id());
         petAdd.setUser(userPet);
         petAdd.setCreatedAt(LocalDateTime.now());
@@ -40,6 +41,7 @@ public class PetService {
     }
 
     public Pet upgradePet(UserAuth user, Pet pet, Integer id) {
+        checkPet(pet);
         Pet existingPet = petRepository.findById(id).orElseThrow(() -> new RuntimeException("Pet não encontrado"));
 
         Boolean isOwner = existingPet.getUser().getId().equals(user.id());
@@ -88,6 +90,7 @@ public class PetService {
     }
 
     public Pet upgradePetAdmin(Pet pet, Integer id) {
+        checkPet(pet);
         Pet existingPet = petRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pet não encontrado"));
 
         existingPet.setName(pet.getName());
@@ -101,5 +104,32 @@ public class PetService {
         existingPet.setUpdatedAt(LocalDateTime.now());
 
         return petRepository.save(existingPet);
+    }
+
+    public void checkPet(Pet pet) {
+        if (pet.getName() == null || pet.getName().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Nome do pet é obrigatório");
+        }
+        if (pet.getName().length() > 100) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Nome do pet deve ter no máximo 100 caracteres");
+        }
+        if (pet.getSpecie() == null || (!pet.getSpecie().equals("Cachorro") && !pet.getSpecie().equals("Gato"))) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Espécie deve ser Cachorro ou Gato");
+        }
+        if (pet.getGender() == null || (!pet.getGender().equals("Macho") && !pet.getGender().equals("Fêmea"))) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Sexo deve ser Macho ou Fêmea");
+        }
+        if (pet.getRace() != null && pet.getRace().length() > 50) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Raça deve ter no máximo 50 caracteres");
+        }
+        if (pet.getWeight() != null && pet.getWeight() <= 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Peso deve ser maior que zero");
+        }
+        if (pet.getDateOfBirth() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Data de nascimento é obrigatória");
+        }
+        if (pet.getCastrated() == null) {
+            pet.setCastrated(false);
+        }
     }
 }
