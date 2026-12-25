@@ -54,6 +54,14 @@ public class UserService {
         return userRepository.existsByCadunico(cadunico);
     }
 
+    public boolean existsByEmailAndIdNot(String email, Integer id) {
+        return userRepository.existsByEmailAndIdNot(email, id);
+    }
+
+    public boolean existsByPhoneAndIdNot(String phone, Integer id) {
+        return userRepository.existsByPhoneAndIdNot(phone, id);
+    }
+
     public Optional<User> findByCpf(@NotBlank String cpf) {
         return userRepository.findByCpf(cpf);
     }

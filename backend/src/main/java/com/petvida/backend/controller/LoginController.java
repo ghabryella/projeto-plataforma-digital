@@ -112,6 +112,46 @@ public class LoginController {
 
     @PutMapping("/user/edit")
     public EditRegisterDto editUser(@AuthenticationPrincipal UserAuth user, @RequestBody EditRegisterDto userUpdate) {
+        if (userUpdate.getPhone() == null || userUpdate.getPhone().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Telefone é obrigatório");
+        }
+        if (userUpdate.getPhone().length() > 11) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Telefone deve ter no máximo 11 números");
+        }
+        if (userUpdate.getEmail() == null || userUpdate.getEmail().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "E-mail é obrigatório");
+        }
+        if (userUpdate.getEmail().length() > 100) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "E-mail deve ter no máximo 100 caracteres");
+        }
+        if (userUpdate.getCep() == null || userUpdate.getCep().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "CEP é obrigatório");
+        }
+        if (userUpdate.getCep().length() > 8) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "CEP deve ter 8 números");
+        }
+        if (userUpdate.getRoad() == null || userUpdate.getRoad().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Rua é obrigatória");
+        }
+        if (userUpdate.getRoad().length() > 100) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Rua deve ter no máximo 100 caracteres");
+        }
+        if (userUpdate.getHouseNumber() == null || userUpdate.getHouseNumber().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Número é obrigatório");
+        }
+        if (userUpdate.getHouseNumber().length() > 30) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Número deve ter no máximo 30 caracteres");
+        }
+        if (userUpdate.getComplement() != null && userUpdate.getComplement().length() > 200) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Complemento deve ter no máximo 200 caracteres");
+        }
+        if (userService.existsByEmailAndIdNot(userUpdate.getEmail(), user.id())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "E-mail já cadastrado em outra conta");
+        }
+        if (userService.existsByPhoneAndIdNot(userUpdate.getPhone(), user.id())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Telefone já cadastrado em outra conta");
+        }
+
         if (userUpdate.getPasswordHash() != null) {
             userUpdate.setPasswordHash(encoder.encode(userUpdate.getPasswordHash()));
         }

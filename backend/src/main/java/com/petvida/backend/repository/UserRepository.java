@@ -10,5 +10,7 @@ public interface UserRepository extends JpaRepository<User, Integer> {
     boolean existsByEmail(String email);
     boolean existsByPhone(String phone);
     boolean existsByCadunico(String cadunico);
+    boolean existsByEmailAndIdNot(String email, Integer id);
+    boolean existsByPhoneAndIdNot(String phone, Integer id);
 
 }
