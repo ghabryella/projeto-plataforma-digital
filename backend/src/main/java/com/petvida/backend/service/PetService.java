@@ -21,7 +21,7 @@ public class PetService {
     private final UserService userService;
 
     public Pet findById(Integer id) {
-        Pet pet = petRepository.findById(id).orElseThrow(() -> new RuntimeException("Pet não encontrado"));
+        Pet pet = petRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pet não encontrado"));
         return pet;
     }
 
@@ -42,11 +42,11 @@ public class PetService {
 
     public Pet upgradePet(UserAuth user, Pet pet, Integer id) {
         checkPet(pet);
-        Pet existingPet = petRepository.findById(id).orElseThrow(() -> new RuntimeException("Pet não encontrado"));
+        Pet existingPet = petRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pet não encontrado"));
 
         Boolean isOwner = existingPet.getUser().getId().equals(user.id());
         if (isOwner == false) {
-            throw new RuntimeException("Este pet não pertence a este usuário");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Este pet não pertence a este usuário");
         }
 
         existingPet.setName(pet.getName());
