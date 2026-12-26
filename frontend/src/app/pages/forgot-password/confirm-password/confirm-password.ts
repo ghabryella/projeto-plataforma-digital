@@ -77,11 +77,14 @@ export class ConfirmPassword implements OnInit {
         }, 1500);
       },
       error: (error: HttpErrorResponse) => {
-        if (error.status >= 400 && error.status < 500) {
-          this.showToast(error.error?.message || 'Não foi possível alterar a senha.', 'warning');
-        } else {
-          this.showToast('Não foi possível alterar a senha. Confira o CPF e tente de novo.', 'error');
+        let message = 'Não foi possível alterar a senha.';
+        if (error.error && error.error.message) {
+          message = error.error.message;
         }
+        if (error.status == 0 || error.status >= 500) {
+          message = 'Erro no servidor. Tente novamente mais tarde.';
+        }
+        this.showToast(message, 'error');
       },
     });
   }
