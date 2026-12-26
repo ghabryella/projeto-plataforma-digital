@@ -102,7 +102,8 @@
                 <button
                   *ngIf="date"
                   type="button"
-                  class="calendar-day available"
+                  class="calendar-day"
+                  [class.available]="hasAppointment(date)"
                   [class.selected]="selectedDate === formatDate(date)"
                   (click)="selectCalendarDate(date)">
                   {{ date.getDate() }}
@@ -112,6 +113,7 @@
 
             <div class="calendar-legend">
               <span><i class="legend-selected"></i> Dia selecionado</span>
+              <span><i class="legend-available"></i> Dias com agendamento</span>
             </div>
           </div>
 

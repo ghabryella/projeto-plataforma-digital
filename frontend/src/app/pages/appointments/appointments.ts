@@ -122,6 +122,10 @@ export class Appointments implements OnInit {
       this.currentMonth.getMonth() - 1,
       1,
     );
+
+    if (this.isAdmin) {
+      this.loadAdminMonth();
+    }
   }
 
   nextMonth(): void {
@@ -130,6 +134,10 @@ export class Appointments implements OnInit {
       this.currentMonth.getMonth() + 1,
       1,
     );
+
+    if (this.isAdmin) {
+      this.loadAdminMonth();
+    }
   }
 
   isAvailableDate(date: Date): boolean {
@@ -342,9 +350,43 @@ export class Appointments implements OnInit {
     if (this.isAdmin) {
       this.selectedDate = this.formatDate(new Date());
       this.loadAdminDay();
+      this.loadAdminMonth();
     } else {
       this.loadData();
     }
+  }
+
+  daysWithAppointment: string[] = [];
+
+  loadAdminMonth(): void {
+    const year = this.currentMonth.getFullYear();
+    const month = this.currentMonth.getMonth() + 1;
+
+    this.adminService.getAppointmentsOfMonth(year, month).subscribe({
+      next: (list) => {
+        const days: string[] = [];
+
+        for (let i = 0; i < list.length; i++) {
+          const day = list[i].scheduledAt.split('T')[0];
+          if (days.indexOf(day) == -1) {
+            days.push(day);
+          }
+        }
+
+        this.daysWithAppointment = days;
+        this.changeDetector.detectChanges();
+      },
+      error: (error: HttpErrorResponse) => {
+        this.showError(error, 'Não foi possível carregar os dias com agendamento.');
+      },
+    });
+  }
+
+  hasAppointment(date: Date): boolean {
+    if (this.daysWithAppointment.indexOf(this.formatDate(date)) != -1) {
+      return true;
+    }
+    return false;
   }
 
   loadAdminDay(): void {
@@ -391,6 +433,7 @@ export class Appointments implements OnInit {
         this.modalType = null;
         this.showToast('Agendamento cancelado!');
         this.loadAdminDay();
+        this.loadAdminMonth();
       },
       error: (error: HttpErrorResponse) => {
         this.modalType = null;

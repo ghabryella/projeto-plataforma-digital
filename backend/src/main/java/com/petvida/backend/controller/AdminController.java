@@ -23,6 +23,11 @@ public class AdminController {
         return appointmentService.listAppointmentsOfDay(date);
     }
 
+    @GetMapping("/appointments/month")
+    List<Appointment> listAppointmentsOfMonth(@RequestParam("year") Integer year, @RequestParam("month") Integer month) {
+        return appointmentService.listAppointmentsOfMonth(year, month);
+    }
+
     @DeleteMapping("/appointments/{id}")
     void deleteAppointment(@PathVariable Integer id) {
         appointmentService.deleteAppointmentAdmin(id);
