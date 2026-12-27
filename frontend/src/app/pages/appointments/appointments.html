@@ -33,7 +33,7 @@
             <p>Nenhum pet agendado para este dia.</p>
           </div>
 
-          <div class="pet-card" *ngFor="let appointment of adminAppointments">
+          <div class="pet-card" *ngFor="let appointment of adminAppointments" style="cursor: pointer" (click)="goToPet(appointment)">
             <img
               [src]="appointment.pet.specie === 'Gato' ? '/images/pets/gato.svg' : '/images/pets/cachorro.svg'"
               alt=""
@@ -73,7 +73,7 @@
               type="button"
               class="pet-action cancel-button"
               style="width: auto; padding: 8px 14px"
-              (click)="openAdminCancel(appointment)">
+              (click)="openAdminCancel(appointment); $event.stopPropagation()">
               Cancelar
             </button>
           </div>
